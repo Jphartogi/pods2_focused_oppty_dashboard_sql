@@ -19,6 +19,8 @@ Send `Authorization: Bearer <token>`. Two kinds of token:
 | `GET /api/visit/overview` | accounts with visit status, plan check, yesterday/next-day tasks, ongoing opportunities, relationship status; AM totals; dropdown options |
 | `GET /api/visit/tasks?am_id=&account_id=&status=&activity=&date_from=&date_to=` | daily log / plan |
 | `GET /api/visit/blockers` | blockers |
+| `GET /api/weekly_meeting?week_start=` | weekly meeting readiness per AM (attendance, last-week update, week plan, priority coverage, blocker state) |
+| `GET /api/weekly_meeting/sheet?am_id=&week_start=` | one AM's Review / Plan / Blocker sheet |
 | `GET /api/visit/analytics` | weekly visits, activity mix, daily logging |
 | `GET /api/weekly_plan?week_start=YYYY-MM-DD&am=` | My Weekly Plan entries |
 | `GET /api/account_coverage` | account coverage / relationship tags |
@@ -30,7 +32,9 @@ What an AM-linked key sees is limited to that AM's accounts/tasks; admin and man
 | | |
 |---|---|
 | `POST /api/visit/tasks` `{task_date, am_id, account_id, activity, status, topic, outcome}` | log / plan a task (`PUT`/`DELETE /api/visit/tasks/<id>` to change) |
-| `POST /api/visit/blockers` `{text, escalate_to, due_date, status, am_id?}` | raise a blocker |
+| `POST /api/visit/blockers` `{text, escalate_to, due_date (required), status, am_id?}` | raise a blocker |
+| `PUT /api/weekly_meeting/check` `{am_id, week_start, key, checked}` | tick a before/after-meeting checklist item or `no_blocker` |
+| `PUT /api/weekly_meeting/update` `{am_id, week_start, review, plan, blocker_ask}` | send the written update |
 | `POST /api/visit/accounts` `{name, type?, cadence?, am_id?}` | add an account by hand |
 | `PUT /api/visit/priority` `{am_id?, priority_ids: [...]}` | set an AM's priority accounts |
 | `POST /api/deals`, `PUT /api/deals/<id>` | create / update opportunities |

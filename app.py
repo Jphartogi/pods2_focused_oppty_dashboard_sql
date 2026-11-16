@@ -29,7 +29,7 @@ from werkzeug.utils import secure_filename
 # Semantic version (MAJOR.MINOR.PATCH) for this deployment - bump on every
 # feature/fix and record it in CHANGELOG.md, so "which version is live" is
 # always answerable from the UI (bottom of the nav rail) or GET /api/version.
-APP_VERSION = "2.18.0"
+APP_VERSION = "2.19.0"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_URL = os.environ.get(
@@ -605,6 +605,36 @@ def _init_schema_and_seed(db):
                 revoked BOOLEAN NOT NULL DEFAULT false
             );
 
+            CREATE TABLE IF NOT EXISTS weekly_checks (
+                am_id INTEGER NOT NULL REFERENCES visit_account_managers(id) ON DELETE CASCADE,
+                week_start TEXT NOT NULL,
+                key TEXT NOT NULL,
+                checked BOOLEAN NOT NULL DEFAULT false,
+                PRIMARY KEY (am_id, week_start, key)
+            );
+
+            CREATE TABLE IF NOT EXISTS weekly_updates (
+                am_id INTEGER NOT NULL REFERENCES visit_account_managers(id) ON DELETE CASCADE,
+                week_start TEXT NOT NULL,
+                review TEXT DEFAULT '',
+                plan TEXT DEFAULT '',
+                blocker_ask TEXT DEFAULT '',
+                submitted_at TEXT DEFAULT '',
+                PRIMARY KEY (am_id, week_start)
+            );
+
+            CREATE TABLE IF NOT EXISTS weekly_attendance (
+                am_id INTEGER NOT NULL REFERENCES visit_account_managers(id) ON DELETE CASCADE,
+                week_start TEXT NOT NULL,
+                status TEXT NOT NULL CHECK(status IN ('attended', 'written', 'absent')),
+                PRIMARY KEY (am_id, week_start)
+            );
+
+            CREATE TABLE IF NOT EXISTS weekly_meetings (
+                week_start TEXT PRIMARY KEY,
+                notes TEXT DEFAULT ''
+            );
+
             CREATE TABLE IF NOT EXISTS visit_options (
                 id SERIAL PRIMARY KEY,
                 kind TEXT NOT NULL CHECK(kind IN ('activity', 'status')),
@@ -638,6 +668,9 @@ def _init_schema_and_seed(db):
             ALTER TABLE visit_accounts ADD COLUMN IF NOT EXISTS logo BYTEA;
             ALTER TABLE visit_accounts ADD COLUMN IF NOT EXISTS logo_type TEXT DEFAULT '';
             ALTER TABLE visit_accounts ADD COLUMN IF NOT EXISTS is_manual BOOLEAN DEFAULT false;
+            ALTER TABLE visit_tasks ADD COLUMN IF NOT EXISTS goal TEXT DEFAULT '';
+            ALTER TABLE visit_tasks ADD COLUMN IF NOT EXISTS deal_id INTEGER REFERENCES deals(id) ON DELETE SET NULL;
+            ALTER TABLE visit_tasks ADD COLUMN IF NOT EXISTS moved_to TEXT DEFAULT '';
             """
         )
 
@@ -1924,10 +1957,13 @@ def _visit_task_dict(t, today):
     return {"id": t["id"], "task_date": t["task_date"], "am_id": t["am_id"], "am_name": t["am_name"],
             "account_id": t["account_id"], "account_name": t["account_name"], "activity": t["activity"],
             "topic": t["topic"] or "", "status": t["status"], "outcome": t["outcome"] or "",
+            "goal": (t["goal"] if "goal" in t.keys() else "") or "", "deal_id": t["deal_id"] if "deal_id" in t.keys() else None,
+            "moved_to": (t["moved_to"] if "moved_to" in t.keys() else "") or "",
             "not_updated": bool(d and d < today and t["status"] in _visit_opts()["planned"])}
 
 
-_VISIT_TASK_SELECT = """SELECT t.*, a.name AS account_name, m.name AS am_name FROM visit_tasks t
+_VISIT_TASK_SELECT = """SELECT t.*, a.name AS account_name, m.name AS am_name, d.deal_name AS deal_name FROM visit_tasks t
+    LEFT JOIN deals d ON d.id = t.deal_id
     JOIN visit_accounts a ON a.id = t.account_id JOIN visit_account_managers m ON m.id = t.am_id"""
 
 
@@ -1983,8 +2019,30 @@ def _validate_visit_task(db, data, am_id):
     acct = db.execute("SELECT * FROM visit_accounts WHERE id = %s", (data.get("account_id"),)).fetchone()
     if not acct or acct["am_id"] != am_id:
         return None, "Pick one of this account manager's own accounts"
+    deal_id = data.get("deal_id") or None
+    if deal_id and not db.execute("SELECT 1 FROM deals WHERE id = %s", (deal_id,)).fetchone():
+        return None, "That opportunity doesn't exist"
+    moved_to = (data.get("moved_to") or "").strip()
+    if moved_to and not _parse_iso_date(moved_to):
+        return None, "The new date is not a valid date"
     return {"task_date": task_date, "activity": activity, "status": status, "account_id": acct["id"],
-            "topic": (data.get("topic") or "").strip(), "outcome": (data.get("outcome") or "").strip()}, None
+            "topic": (data.get("topic") or "").strip(), "outcome": (data.get("outcome") or "").strip(),
+            "goal": (data.get("goal") or "").strip(), "deal_id": deal_id, "moved_to": moved_to}, None
+
+
+def _roll_moved_task(db, am_id, v):
+    """A task marked Moved with a new date gets a fresh Planned copy on that date (once)."""
+    o = _visit_opts()
+    beh = next((s["behavior"] for s in o["statuses"] if s["label"] == v["status"]), "")
+    if beh != "moved" or not v["moved_to"]:
+        return
+    if db.execute("""SELECT 1 FROM visit_tasks WHERE task_date=%s AND am_id=%s AND account_id=%s AND activity=%s AND topic=%s""",
+                  (v["moved_to"], am_id, v["account_id"], v["activity"], v["topic"])).fetchone():
+        return
+    db.execute(
+        """INSERT INTO visit_tasks (task_date, am_id, account_id, activity, topic, status, outcome, goal, deal_id)
+           VALUES (%s, %s, %s, %s, %s, %s, '', %s, %s)""",
+        (v["moved_to"], am_id, v["account_id"], v["activity"], v["topic"], o["default_planned"], v["goal"], v["deal_id"]))
 
 
 @app.route("/api/visit/tasks", methods=["POST"])
@@ -1999,10 +2057,12 @@ def visit_create_task():
     if msg:
         return jsonify({"error": msg}), 400
     new_id = db.execute(
-        """INSERT INTO visit_tasks (task_date, am_id, account_id, activity, topic, status, outcome)
-           VALUES (%s, %s, %s, %s, %s, %s, %s) RETURNING id""",
-        (v["task_date"].isoformat(), am_id, v["account_id"], v["activity"], v["topic"], v["status"], v["outcome"]),
+        """INSERT INTO visit_tasks (task_date, am_id, account_id, activity, topic, status, outcome, goal, deal_id, moved_to)
+           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s) RETURNING id""",
+        (v["task_date"].isoformat(), am_id, v["account_id"], v["activity"], v["topic"], v["status"], v["outcome"],
+         v["goal"], v["deal_id"], v["moved_to"]),
     ).fetchone()["id"]
+    _roll_moved_task(db, am_id, v)
     db.commit()
     row = db.execute(_VISIT_TASK_SELECT + " WHERE t.id = %s", (new_id,)).fetchone()
     resp = _visit_task_dict(row, visit_today())
@@ -2036,8 +2096,10 @@ def visit_update_task(task_id):
         return jsonify({"error": msg}), 400
     db.execute(
         """UPDATE visit_tasks SET task_date=%s, account_id=%s, activity=%s, topic=%s, status=%s,
-           outcome=%s, updated_at=CURRENT_TIMESTAMP::text WHERE id=%s""",
-        (v["task_date"].isoformat(), v["account_id"], v["activity"], v["topic"], v["status"], v["outcome"], task_id))
+           outcome=%s, goal=%s, deal_id=%s, moved_to=%s, updated_at=CURRENT_TIMESTAMP::text WHERE id=%s""",
+        (v["task_date"].isoformat(), v["account_id"], v["activity"], v["topic"], v["status"], v["outcome"],
+         v["goal"], v["deal_id"], v["moved_to"], task_id))
+    _roll_moved_task(db, row["am_id"], v)
     db.commit()
     r = db.execute(_VISIT_TASK_SELECT + " WHERE t.id = %s", (task_id,)).fetchone()
     resp = _visit_task_dict(r, visit_today())
@@ -2083,8 +2145,8 @@ def _validate_visit_blocker(data):
     if status not in VISIT_BLOCKER_STATUSES:
         return None, "Pick a status from the list"
     due = (data.get("due_date") or "").strip()
-    if due and not _parse_iso_date(due):
-        return None, "Due date is not a valid date"
+    if not due or not _parse_iso_date(due):
+        return None, "Every blocker needs a due date"
     return {"text": text, "escalate_to": esc, "status": status, "due_date": due}, None
 
 
@@ -2471,6 +2533,233 @@ def visit_set_priority():
         changed += 1
     db.commit()
     return jsonify({"ok": True, "changed": changed, "priority": len(chosen)})
+
+
+# --------------------------------------------------------------------------
+# Weekly plan meeting (Mon 09:00, 60 min): Review last week, Plan Mon-Fri, Blocker & escalation.
+# One sheet per account manager; the board shows who is ready before the meeting.
+# --------------------------------------------------------------------------
+WEEKLY_CHECK_KEYS = ("b_dashboard", "b_salesforce", "b_plan", "b_blocker",
+                     "a_plan", "a_calendar", "a_blocker", "a_changes", "no_blocker")
+WEEKLY_ATTENDANCE = ("attended", "written", "absent")
+
+
+def _week_monday(value):
+    d = _parse_iso_date(value) or visit_today()
+    return d - timedelta(days=d.weekday())
+
+
+def _week_required_days(mon):
+    return [mon + timedelta(days=i) for i in range(5)
+            if (mon + timedelta(days=i)) not in VISIT_SETTINGS["holidays"]]
+
+
+def _weekly_scope_ams(db, user):
+    my_am, sees_all, may_write_any = _visit_scope(db, user)
+    ams = db.execute("SELECT * FROM visit_account_managers ORDER BY id").fetchall()
+    if not sees_all:
+        ams = [a for a in ams if my_am and a["id"] == my_am["id"]]
+    return ams, my_am, sees_all, may_write_any
+
+
+def _weekly_signals(am, mon, today, tasks, accounts, blockers, checks, attendance, update):
+    o = _visit_opts()
+    last_mon = mon - timedelta(days=7)
+    iso = lambda d: d.isoformat()
+    lw = [t for t in tasks if iso(last_mon) <= t["task_date"] < iso(mon)]
+    tw = [t for t in tasks if iso(mon) <= t["task_date"] < iso(mon + timedelta(days=7))]
+    done = sum(1 for t in lw if t["status"] in o["done"])
+    unupdated = sum(1 for t in lw if t["status"] in o["planned"])
+    required = _week_required_days(mon)
+    planned_days = {t["task_date"] for t in tw}
+    days_planned = sum(1 for d in required if iso(d) in planned_days)
+    pri = [a for a in accounts if a["type"] == "Priority"]
+    pri_ok = 0
+    for a in pri:
+        if any(t["account_id"] == a["id"] and t["activity"] in o["visit_acts"] and
+               (t["status"] in o["planned"] or t["status"] in o["done"]) for t in tw):
+            pri_ok += 1
+    open_b = [b for b in blockers if b["status"] != "Resolved"]
+    no_blocker = checks.get("no_blocker", False)
+    if open_b:
+        blocker_state = "ready" if all(b["due_date"] and b["escalate_to"] for b in open_b) else "missing"
+    else:
+        blocker_state = "none_declared" if no_blocker else "not_declared"
+    return {
+        "am_id": am["id"], "name": am["name"],
+        "last_week": {"total": len(lw), "done": done, "unupdated": unupdated,
+                      "moved": sum(1 for t in lw if any(s["label"] == t["status"] and s["behavior"] == "moved" for s in o["statuses"])),
+                      "updated": bool(lw) and unupdated == 0},
+        "week_plan": {"days_planned": days_planned, "days_required": len(required), "tasks": len(tw),
+                      "ready": days_planned == len(required) and len(required) > 0},
+        "priority": {"total": len(pri), "planned_or_done": pri_ok, "ready": len(pri) == pri_ok},
+        "blockers": {"open": len(open_b), "state": blocker_state},
+        "checks": checks, "attendance": attendance, "written_update_at": update.get("submitted_at", "") if update else "",
+    }
+
+
+def _weekly_load(db, ams, mon):
+    am_ids = [a["id"] for a in ams]
+    last_mon = mon - timedelta(days=7)
+    tasks = db.execute(
+        _VISIT_TASK_SELECT + " WHERE t.am_id = ANY(%s) AND t.task_date >= %s AND t.task_date <= %s ORDER BY t.task_date, t.id",
+        (am_ids, last_mon.isoformat(), (mon + timedelta(days=6)).isoformat())).fetchall() if am_ids else []
+    accounts = db.execute("SELECT id, am_id, name, type FROM visit_accounts WHERE am_id = ANY(%s)", (am_ids,)).fetchall() if am_ids else []
+    blockers = db.execute("SELECT * FROM visit_blockers WHERE am_id = ANY(%s)", (am_ids,)).fetchall() if am_ids else []
+    checks = {}
+    for r in db.execute("SELECT * FROM weekly_checks WHERE week_start = %s AND am_id = ANY(%s)", (mon.isoformat(), am_ids)).fetchall():
+        checks.setdefault(r["am_id"], {})[r["key"]] = bool(r["checked"])
+    att = {r["am_id"]: r["status"] for r in db.execute(
+        "SELECT * FROM weekly_attendance WHERE week_start = %s", (mon.isoformat(),)).fetchall()}
+    upd = {r["am_id"]: r for r in db.execute("SELECT * FROM weekly_updates WHERE week_start = %s", (mon.isoformat(),)).fetchall()}
+    return tasks, accounts, blockers, checks, att, upd
+
+
+@app.route("/api/weekly_meeting", methods=["GET"])
+@login_required(roles=VISIT_ROLES)
+def weekly_board():
+    db = get_db()
+    ams, my_am, sees_all, may_write_any = _weekly_scope_ams(db, g.current_user)
+    mon = _week_monday(request.args.get("week_start"))
+    tasks, accounts, blockers, checks, att, upd = _weekly_load(db, ams, mon)
+    today = visit_today()
+    rows = [_weekly_signals(a, mon, today, [t for t in tasks if t["am_id"] == a["id"]],
+                            [x for x in accounts if x["am_id"] == a["id"]], [b for b in blockers if b["am_id"] == a["id"]],
+                            checks.get(a["id"], {}), att.get(a["id"], ""), upd.get(a["id"])) for a in ams]
+    notes = db.execute("SELECT notes FROM weekly_meetings WHERE week_start = %s", (mon.isoformat(),)).fetchone()
+    return jsonify({"week_start": mon.isoformat(), "last_week_start": (mon - timedelta(days=7)).isoformat(),
+                    "today": today.isoformat(), "notes": notes["notes"] if notes else "",
+                    "me": {"am_id": my_am["id"] if my_am else None, "sees_all": sees_all,
+                           "is_admin": g.current_user["role"] == "admin", "can_write": bool(my_am) or may_write_any},
+                    "ams": rows})
+
+
+@app.route("/api/weekly_meeting/sheet", methods=["GET"])
+@login_required(roles=VISIT_ROLES)
+def weekly_sheet():
+    db = get_db()
+    ams, my_am, sees_all, may_write_any = _weekly_scope_ams(db, g.current_user)
+    am = next((a for a in ams if str(a["id"]) == str(request.args.get("am_id") or (my_am["id"] if my_am else ""))), None)
+    if not am:
+        return jsonify({"error": "Account manager not found"}), 404
+    mon = _week_monday(request.args.get("week_start"))
+    tasks, accounts, blockers, checks, att, upd = _weekly_load(db, [am], mon)
+    today = visit_today()
+    sig = _weekly_signals(am, mon, today, tasks, accounts, blockers, checks.get(am["id"], {}), att.get(am["id"], ""), upd.get(am["id"]))
+    last_mon = mon - timedelta(days=7)
+    td = lambda t: _visit_task_dict(t, today) | {"deal_name": t["deal_name"] or ""}
+    lw = [td(t) for t in tasks if last_mon.isoformat() <= t["task_date"] < mon.isoformat()]
+    tw = [td(t) for t in tasks if t["task_date"] >= mon.isoformat()]
+    o = _visit_opts()
+    pri = []
+    for a in accounts:
+        if a["type"] != "Priority":
+            continue
+        mine = [t for t in tasks if t["account_id"] == a["id"] and t["task_date"] >= mon.isoformat() and t["activity"] in o["visit_acts"]]
+        pri.append({"id": a["id"], "name": a["name"],
+                    "planned": sum(1 for t in mine if t["status"] in o["planned"]),
+                    "done": sum(1 for t in mine if t["status"] in o["done"])})
+    deals = [{"id": d["id"], "name": d["deal_name"], "customer": d["customer"]} for d in db.execute(
+        "SELECT id, deal_name, customer, assigned_am FROM deals ORDER BY deal_name").fetchall()
+        if _names_match(am["name"], d["assigned_am"])]
+    u = upd.get(am["id"])
+    return jsonify({
+        "week_start": mon.isoformat(), "last_week_start": last_mon.isoformat(), "today": today.isoformat(),
+        "am": {"id": am["id"], "name": am["name"]}, "signals": sig,
+        "last_week": lw, "this_week": tw, "priority": pri, "deals": deals,
+        "required_days": [d.isoformat() for d in _week_required_days(mon)],
+        "blockers": [_visit_blocker_dict(b, am["name"], today) for b in blockers if b["status"] != "Resolved"],
+        "checks": checks.get(am["id"], {}), "attendance": att.get(am["id"], ""),
+        "update": ({"review": u["review"], "plan": u["plan"], "blocker_ask": u["blocker_ask"], "submitted_at": u["submitted_at"]} if u else None),
+        "can_write": g.current_user["role"] == "admin" or (bool(my_am) and my_am["id"] == am["id"]),
+    })
+
+
+def _weekly_target_am(db, user, am_id):
+    """-> (am_id, error). An AM acts only for themselves; the admin for anyone; management never."""
+    if user["role"] == "management":
+        return None, (jsonify({"error": "Management is read-only here"}), 403)
+    if user["role"] == "account_manager":
+        my = _visit_am_for_user(db, user)
+        if not my:
+            return None, (jsonify({"error": "Your login isn't linked to an account manager yet"}), 403)
+        return my["id"], None
+    if not am_id:
+        return None, (jsonify({"error": "am_id is required"}), 400)
+    return int(am_id), None
+
+
+@app.route("/api/weekly_meeting/check", methods=["PUT"])
+@login_required(roles=("admin", "account_manager"))
+def weekly_set_check():
+    db = get_db()
+    data = request.get_json(force=True) or {}
+    am_id, err = _weekly_target_am(db, g.current_user, data.get("am_id"))
+    if err:
+        return err
+    key = data.get("key")
+    if key not in WEEKLY_CHECK_KEYS:
+        return jsonify({"error": "Unknown checklist item"}), 400
+    mon = _week_monday(data.get("week_start"))
+    db.execute("""INSERT INTO weekly_checks (am_id, week_start, key, checked) VALUES (%s, %s, %s, %s)
+                  ON CONFLICT (am_id, week_start, key) DO UPDATE SET checked = EXCLUDED.checked""",
+               (am_id, mon.isoformat(), key, bool(data.get("checked"))))
+    db.commit()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/weekly_meeting/update", methods=["PUT"])
+@login_required(roles=("admin", "account_manager"))
+def weekly_submit_update():
+    """Written update for an AM who can't attend: review / plan this week / blocker and ask."""
+    db = get_db()
+    data = request.get_json(force=True) or {}
+    am_id, err = _weekly_target_am(db, g.current_user, data.get("am_id"))
+    if err:
+        return err
+    mon = _week_monday(data.get("week_start"))
+    f = lambda k: (data.get(k) or "").strip()[:4000]
+    db.execute("""INSERT INTO weekly_updates (am_id, week_start, review, plan, blocker_ask, submitted_at)
+                  VALUES (%s, %s, %s, %s, %s, %s)
+                  ON CONFLICT (am_id, week_start) DO UPDATE SET review = EXCLUDED.review, plan = EXCLUDED.plan,
+                  blocker_ask = EXCLUDED.blocker_ask, submitted_at = EXCLUDED.submitted_at""",
+               (am_id, mon.isoformat(), f("review"), f("plan"), f("blocker_ask"), jakarta_now_str()))
+    db.commit()
+    return jsonify({"ok": True, "submitted_at": jakarta_now_str()})
+
+
+@app.route("/api/weekly_meeting/attendance", methods=["PUT"])
+@login_required(roles=("admin",))
+def weekly_set_attendance():
+    db = get_db()
+    data = request.get_json(force=True) or {}
+    status = data.get("status") or ""
+    mon = _week_monday(data.get("week_start"))
+    if not data.get("am_id"):
+        return jsonify({"error": "am_id is required"}), 400
+    if status == "":
+        db.execute("DELETE FROM weekly_attendance WHERE am_id = %s AND week_start = %s", (data["am_id"], mon.isoformat()))
+    elif status in WEEKLY_ATTENDANCE:
+        db.execute("""INSERT INTO weekly_attendance (am_id, week_start, status) VALUES (%s, %s, %s)
+                      ON CONFLICT (am_id, week_start) DO UPDATE SET status = EXCLUDED.status""",
+                   (data["am_id"], mon.isoformat(), status))
+    else:
+        return jsonify({"error": "Invalid attendance"}), 400
+    db.commit()
+    return jsonify({"ok": True})
+
+
+@app.route("/api/weekly_meeting/notes", methods=["PUT"])
+@login_required(roles=("admin",))
+def weekly_set_notes():
+    db = get_db()
+    data = request.get_json(force=True) or {}
+    mon = _week_monday(data.get("week_start"))
+    db.execute("""INSERT INTO weekly_meetings (week_start, notes) VALUES (%s, %s)
+                  ON CONFLICT (week_start) DO UPDATE SET notes = EXCLUDED.notes""",
+               (mon.isoformat(), (data.get("notes") or "")[:8000]))
+    db.commit()
+    return jsonify({"ok": True})
 
 
 @app.route("/api/visit/accounts", methods=["POST"])
