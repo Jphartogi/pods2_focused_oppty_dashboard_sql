@@ -394,6 +394,16 @@
   body.vt-present main { max-height:100vh !important; }
   body.vt-present #tab-visits { padding:18px 28px; }
   body.vt-present .cad-colhead { font-size:19px; } body.vt-present .cad-name { font-size:19px; } body.vt-present .cad-acct { font-size:15px; } body.vt-present .cad-act { font-size:14px; } body.vt-present .cad-out { font-size:13px; } body.vt-present .cad-empty { font-size:14px; } body.vt-present .cad-big { font-size:34px; }
+  .wk-num { font-size:26px; font-weight:800; color:var(--text-faint); line-height:1; } .wk-title { font-size:17px; font-weight:700; color:var(--text); margin-top:4px; }
+  .wk-meta { font-size:10px; letter-spacing:.08em; color:var(--text-muted); margin-top:2px; } .wk-q { font-size:13px; font-style:italic; color:var(--text-muted); margin-top:6px; }
+  .wk-item { background:var(--surface-2); border-radius:8px; padding:7px 9px; border:1px solid transparent; } .wk-stale { border-color:var(--warning); }
+  .wk-acct { font-size:13px; font-weight:700; color:var(--text); line-height:1.25; } .wk-day { font-size:10px; font-weight:500; color:var(--text-faint); margin-left:4px; }
+  .wk-sub { font-size:12px; color:var(--text-muted); line-height:1.3; } .wk-dayhead { font-size:11px; font-weight:700; color:var(--primary); margin:6px 0 3px; text-transform:uppercase; letter-spacing:.04em; }
+  .wk-sig { display:inline-block; font-size:11px; padding:2px 9px; border-radius:9999px; } .wk-sig-ok { background:rgba(46,160,106,.16); color:var(--success); } .wk-sig-no { background:var(--surface-2); color:var(--text-muted); }
+  .wk-chead { font-size:11px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--text); margin-bottom:8px; } .wk-chead span { float:right; color:var(--primary); font-weight:600; }
+  .wk-check { display:flex; align-items:flex-start; gap:8px; font-size:13px; color:var(--text); padding:5px 0; } .wk-check input { margin-top:3px; } .wk-check span:first-of-type { flex:1; }
+  .wk-clock { font-size:22px; font-weight:800; font-variant-numeric:tabular-nums; color:var(--text); padding:2px 12px; border-radius:8px; background:var(--surface-2); } .wk-over { color:var(--danger); }
+  body.vt-present .wk-title { font-size:21px; } body.vt-present .wk-acct { font-size:15px; } body.vt-present .wk-sub { font-size:14px; }
   .vt-link { color:var(--primary); cursor:pointer; text-decoration:underline; }
   .metric-context-item { display:inline-flex; align-items:center; gap:7px; font-size:12px; padding:5px 12px; border-radius:9999px; background:var(--surface-2); }
 </style>
@@ -895,7 +905,10 @@
               <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Status</label><select id="vtTaskStatus" class="field w-full px-3 py-2 text-sm"></select></div>
             </div>
             <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Task / topic</label><input id="vtTaskTopic" type="text" class="field w-full px-3 py-2 text-sm"></div>
-            <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Outcome / next step</label><textarea id="vtTaskOutcome" rows="2" class="field w-full px-3 py-2 text-sm"></textarea></div>
+            <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Goal of the visit / call</label><input id="vtTaskGoal" type="text" class="field w-full px-3 py-2 text-sm"></div>
+            <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Opportunity it moves forward <span style="color:var(--text-faint)">(optional)</span></label><select id="vtTaskDeal" class="field w-full px-3 py-2 text-sm"></select></div>
+            <div id="vtTaskMovedWrap" style="display:none"><label class="block text-xs mb-1" style="color:var(--text-muted)">New date <span style="color:var(--text-faint)">(a fresh planned task is created on it)</span></label><input id="vtTaskMoved" type="date" class="field w-full px-3 py-2 text-sm"></div>
+            <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Outcome / next step / reason</label><textarea id="vtTaskOutcome" rows="2" class="field w-full px-3 py-2 text-sm"></textarea></div>
             <p class="text-[10px]" style="color:var(--text-faint)">Only a Done visit (in person) or video meeting counts as a visit - calls and WhatsApp are logged but don't reset the clock.</p>
             <div class="flex items-center gap-2 pt-1">
               <button type="button" id="vtTaskDeleteBtn" class="text-sm px-3 py-2 rounded-lg" style="color:var(--danger);display:none"><i class="fa-solid fa-trash mr-1"></i>Delete</button>
@@ -913,7 +926,7 @@
             <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Blocker <span style="color:var(--text-faint)">(one sentence, include the account)</span></label><textarea id="vtBlockerText" rows="2" required class="field w-full px-3 py-2 text-sm"></textarea></div>
             <div class="grid grid-cols-3 gap-3">
               <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Escalate to</label><select id="vtBlockerEsc" class="field w-full px-3 py-2 text-sm"></select></div>
-              <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Due date</label><input id="vtBlockerDue" type="date" class="field w-full px-3 py-2 text-sm"></div>
+              <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Due date</label><input id="vtBlockerDue" type="date" required class="field w-full px-3 py-2 text-sm"></div>
               <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Status</label><select id="vtBlockerStatus" class="field w-full px-3 py-2 text-sm"></select></div>
             </div>
             <div class="flex items-center gap-2 pt-1">
@@ -3463,7 +3476,7 @@ document.getElementById('wpTodayBtn').addEventListener('click', ()=>{ WP_WEEK_ST
 document.getElementById('wpAmFilter').addEventListener('change', renderWeeklyPlan);
 
 /* ================= ACCOUNTS & VISITS ================= */
-const VT = {data:null, tab:'cadence', amId:null, month:null, day:null, monthTasks:[], blockers:[], an:null,
+const VT = {data:null, tab:'weekly', amId:null, month:null, day:null, monthTasks:[], blockers:[], an:null,
             acc:{am:'',type:'',q:'',fin:false}, editTask:null, editBlocker:null, editAcc:null, logoV:Date.now()};
 const VT_STATUS_CLS = {'On track':'vt-ok','Slipping':'vt-warn','Overdue':'vt-bad'};
 const VT_PLAN_CLS = {'OK':'vt-ok','No visit planned':'vt-warn','Beyond limit':'vt-bad'};
@@ -3495,7 +3508,7 @@ async function renderVisits(){
   catch(e){ body.innerHTML=`<p class="text-sm" style="color:var(--danger)">${escapeHtml(e.message)}</p>`; return; }
   const d=VT.data, me=d.me;
   document.getElementById('vtAsOf').textContent = `Today ${vtDate(d.today)} · yesterday ${vtDate(d.prev_day)} · tomorrow ${vtDate(d.next_day)}`;
-  const tabs = me.sees_all ? [['cadence','Daily cadence'],['overview','Overview'],['team','Team week'],['am','AM page'],['accounts','Accounts'],['blockers','Blockers']] : [['am','My page'],['accounts','My accounts'],['blockers','Blockers']];
+  const tabs = me.sees_all ? [['weekly','Weekly meeting'],['overview','Overview'],['team','Team week'],['cadence','Daily cadence'],['am','AM page'],['accounts','Accounts'],['blockers','Blockers']] : [['weekly','Weekly plan'],['am','My page'],['accounts','My accounts'],['blockers','Blockers']];
   if(!tabs.some(t=>t[0]===VT.tab)) VT.tab=tabs[0][0];
   if(!VT.amId || !d.ams.some(a=>a.id===VT.amId)) VT.amId = me.am_id || (d.ams[0] && d.ams[0].id) || null;
   if(!VT.month) VT.month=d.today.slice(0,7);
@@ -3506,6 +3519,7 @@ async function renderVisits(){
     body.innerHTML=`<div class="card elev p-5 text-sm" style="color:var(--text-muted)">Your login isn't linked to an account manager here yet. Ask the admin to link it (Accounts &amp; Visits → Accounts).</div>`; return;
   }
   if(VT.tab==='overview') await vtOverview(body);
+  else if(VT.tab==='weekly') await vtWeekly(body);
   else if(VT.tab==='cadence') await vtCadence(body);
   else if(VT.tab==='team') await vtTeamWeek(body);
   else if(VT.tab==='am') await vtAmPage(body);
@@ -3604,6 +3618,160 @@ function vtDetail(kind,opt){
       <td>${a.next_planned_visit?vtDate(a.next_planned_visit):vtNone('none')}</td><td>${vtDayCell(a.prev_day_tasks,'—')}</td><td>${vtDayCell(a.next_day_tasks,'—')}</td></tr>`).join('')||'<tr><td colspan="9" style="color:var(--text-faint)">Nothing here.</td></tr>'}</tbody></table>`;
   document.querySelectorAll('#vtDetailBody .vt-d-row').forEach(r=>r.addEventListener('dblclick',()=>{ VT.amId=parseInt(r.dataset.am); VT.tab='am'; closeModal('vtDetailModal'); renderVisits(); }));
   openModal('vtDetailModal');
+}
+
+/* ---------------- Weekly meeting: Review / Plan / Blocker, per account manager ---------------- */
+const WK = {week:null, amId:null, view:'board', timer:null, secs:420, running:false};
+const WK_BEFORE=[['b_dashboard','Dashboard updated: last week\'s plan marked Done, Not done or Moved'],['b_salesforce','Salesforce updated with last week\'s activity, nothing only in Excel or WhatsApp'],['b_plan','Week plan ready: day, customer, topic, goal'],['b_blocker','Blocker has a clear ask: who, what, by when']];
+const WK_AFTER=[['a_plan','Plan entered in the dashboard for Monday to Friday'],['a_calendar','Visits and calls are in my calendar and confirmed with the customer'],['a_blocker','Blocker actions I own have started, with the due date noted'],['a_changes','Plan changes during the week: update the dashboard, tell the PODS Lead']];
+const WK_RULES=[['Start at 09:00 sharp','The meeting starts on time. Late joiners slip in quietly, nothing restarts.'],['Attendance is mandatory','All sales attend. If you cannot, send the written update before 08:45.'],['Seven minutes per person','Timer visible. If it runs over, the PODS Lead calls time and the topic moves to a follow-up.'],['Facts, not stories','Results, numbers and dates. Keep the background for after the meeting.'],['Report, do not solve','Problem-solving happens after the meeting, only with the people involved.'],['Dashboard is the evidence','Plans and results are logged in the dashboard for proof, documentation and administration.'],['Every blocker has an owner and a date','No open blocker without a name and a due date.'],['Salesforce is the source','Pipeline numbers must match Salesforce. Deal detail belongs to the Wednesday meeting.']];
+function wkClearTimer(){ if(WK.timer){ clearInterval(WK.timer); WK.timer=null; } WK.running=false; }
+const wkFmt=s=>`${String(Math.floor(Math.abs(s)/60)).padStart(2,'0')}:${String(Math.abs(s)%60).padStart(2,'0')}`;
+function wkWeekLabel(){ const m=WK.week; const e=new Date(m+'T00:00:00'); e.setDate(e.getDate()+4); return `${vtDate(m)} – ${vtDate(vtIso(e))}`; }
+async function vtWeekly(body){
+  const D=VT.data; if(!WK.week) WK.week=vtIso(vtMonday(D.today));
+  if(!D.me.sees_all){ WK.view='sheet'; WK.amId=D.me.am_id; }
+  if(WK.view==='sheet'&&WK.amId) return wkSheet(body);
+  WK.view='board'; wkClearTimer();
+  const B=await api('/api/weekly_meeting?week_start='+WK.week);
+  const admin=B.me.is_admin;
+  const seg=(w,l,c)=>`<div style="flex:${w};background:${c};color:#fff;font-size:12px;font-weight:600;padding:9px 8px;text-align:center;border-radius:6px">${l}</div>`;
+  const yn=(ok,t)=>vtChip(t,ok?'vt-ok':'vt-warn');
+  body.innerHTML=`
+    <div class="card elev p-5 mb-4"><div class="flex flex-wrap items-start gap-4"><div class="flex-1" style="min-width:260px"><p class="text-[11px] font-semibold tracking-wide" style="color:var(--primary)">WEEKLY PLAN MEETING · MANDATORY</p>
+        <p class="text-xl font-bold" style="color:var(--text)">1 hour every Monday, three questions</p>
+        <div class="flex flex-wrap gap-2 mt-2 text-[12px]" style="color:var(--text-muted)"><span class="vt-chip" style="background:var(--surface-2)">1 · Did I do what I planned?</span><span class="vt-chip" style="background:var(--surface-2)">2 · What will I achieve this week?</span><span class="vt-chip" style="background:var(--surface-2)">3 · What is stopping me, and who do I need?</span></div></div>
+        <div class="text-right"><p class="text-[10px]" style="color:var(--text-faint)">TIME · DURATION · CADENCE</p><p class="text-lg font-bold" style="color:var(--text)">Mon 09:00 · 60 min · Weekly</p></div></div>
+      <div class="flex gap-1 mt-4">${seg(5,"5' Open",'#3D5A80')}${seg(42,"42' Round-robin: Review · Plan · Blocker (7 min per person)",'#0A2342')}${seg(8,"8' Discuss",'#1d6e92')}${seg(5,"5' Close",'#00A3C4')}</div></div>
+    <div class="flex flex-wrap items-center gap-2 mb-3"><button type="button" id="wkPrev" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+      <button type="button" id="wkThis" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">This week</button>
+      <button type="button" id="wkNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
+      <p class="text-sm font-semibold ml-1" style="color:var(--text)">Week of ${wkWeekLabel()}</p><p class="text-xs" style="color:var(--text-faint)">reviewing ${vtDate(B.last_week_start)} onward</p><div class="flex-1"></div>
+      <button type="button" id="wkStart" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-play mr-1.5"></i>Start round-robin</button></div>
+    <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-[11px] font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
+      <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account manager</th><th>Attendance</th><th>Last week updated</th><th>Salesforce</th><th>Week plan Mon–Fri</th><th>Priority accounts planned</th><th>Blocker</th><th>Written update</th><th>After meeting</th></tr></thead><tbody>
+      ${B.ams.map(a=>{ const bs=a.blockers.state, after=['a_plan','a_calendar','a_blocker','a_changes'].filter(k=>a.checks[k]).length;
+        return `<tr><td><span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></td>
+        <td>${admin?`<select class="wk-att field text-xs px-2 py-1" data-am="${a.am_id}"><option value="">—</option><option value="attended" ${a.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${a.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${a.attendance==='absent'?'selected':''}>Absent</option></select>`:escapeHtml(({attended:'Attended',written:'Written update',absent:'Absent'})[a.attendance]||'—')}</td>
+        <td>${yn(a.last_week.updated,a.last_week.total?`${a.last_week.done}/${a.last_week.total} done${a.last_week.unupdated?` · ${a.last_week.unupdated} not updated`:''}`:'nothing logged')}</td>
+        <td>${a.checks.b_salesforce?vtChip('ticked','vt-ok'):vtChip('not yet','vt-warn')}</td>
+        <td>${yn(a.week_plan.ready,`${a.week_plan.days_planned}/${a.week_plan.days_required} days`)}</td>
+        <td>${yn(a.priority.ready,`${a.priority.planned_or_done}/${a.priority.total}`)}</td>
+        <td>${bs==='ready'?vtChip(a.blockers.open+' open · ready','vt-ok'):bs==='none_declared'?vtChip('no blocker','vt-ok'):bs==='missing'?vtChip('needs owner/date','vt-bad'):vtChip('not declared','vt-warn')}</td>
+        <td>${a.written_update_at?vtChip(a.written_update_at.slice(5,16),(a.written_update_at.slice(0,10)<WK.week||a.written_update_at.slice(0,10)===WK.week&&a.written_update_at.slice(11,16)<='08:45')?'vt-ok':'vt-warn'):'—'}</td>
+        <td>${after}/4</td></tr>`; }).join('')}</tbody></table></div></div>
+    <div class="grid lg:grid-cols-2 gap-4"><div class="card elev p-4"><p class="text-sm font-medium mb-2" style="color:var(--text)">Discuss &amp; follow-ups <span class="text-[11px] font-normal" style="color:var(--text-faint)">(8 min)</span></p>
+        <textarea id="wkNotes" rows="5" class="field w-full px-3 py-2 text-sm" placeholder="Topics parked for the discuss slot, follow-ups, who owns them…" ${admin?'':'readonly'}>${escapeHtml(B.notes)}</textarea>${admin?'<button type="button" id="wkNotesSave" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2">Save notes</button>':''}</div>
+      <details class="card elev p-4"><summary class="text-sm font-medium clickable" style="color:var(--text)">Meeting rules &amp; escalation path</summary>
+        <div class="grid sm:grid-cols-2 gap-x-4 gap-y-2 mt-3">${WK_RULES.map(([t,d],i)=>`<div class="text-[12px]"><b style="color:var(--text)">${i+1}. ${t}</b><p style="color:var(--text-muted)">${d}</p></div>`).join('')}</div>
+        <p class="text-[12px] mt-3" style="color:var(--text-muted)"><b style="color:var(--text)">Escalation path (same day):</b> raised in the meeting → owner and date logged → escalated today → tracked to closure, status checked every Monday. Counts as an escalation: deal at risk of slipping, approval needed (pricing, financing, discount, contract), customer issue needing senior involvement, support from another team.</p></details></div>`;
+  const go=n=>{ const x=new Date(WK.week+'T00:00:00'); x.setDate(x.getDate()+7*n); WK.week=vtIso(x); vtWeekly(body); };
+  document.getElementById('wkPrev').addEventListener('click',()=>go(-1)); document.getElementById('wkNext').addEventListener('click',()=>go(1));
+  document.getElementById('wkThis').addEventListener('click',()=>{ WK.week=vtIso(vtMonday(D.today)); vtWeekly(body); });
+  body.querySelectorAll('.wk-open').forEach(el=>el.addEventListener('click',()=>{ WK.amId=parseInt(el.dataset.am); WK.view='sheet'; vtWeekly(body); }));
+  document.getElementById('wkStart').addEventListener('click',()=>{ WK.amId=B.ams[0]&&B.ams[0].am_id; WK.view='sheet'; vtWeekly(body); });
+  body.querySelectorAll('.wk-att').forEach(sel=>sel.addEventListener('change',async()=>{ try{ await api('/api/weekly_meeting/attendance',{method:'PUT',body:JSON.stringify({am_id:parseInt(sel.dataset.am),week_start:WK.week,status:sel.value})}); showToast('Saved'); }catch(e){ showToast(e.message,true); } }));
+  const ns=document.getElementById('wkNotesSave'); if(ns) ns.addEventListener('click',async()=>{ try{ await api('/api/weekly_meeting/notes',{method:'PUT',body:JSON.stringify({week_start:WK.week,notes:document.getElementById('wkNotes').value})}); showToast('Notes saved'); }catch(e){ showToast(e.message,true); } });
+}
+
+async function wkSheet(body){
+  const D=VT.data;
+  const S=await api(`/api/weekly_meeting/sheet?week_start=${WK.week}&am_id=${WK.amId}`);
+  const me=D.me, ams=D.ams, can=S.can_write, sig=S.signals;
+  const idx=ams.findIndex(a=>a.id===S.am.id);
+  const beh=l=>vtBeh(l);
+  const statusOpts=(sel)=>D.enums.task_statuses.map(l=>`<option value="${escapeHtml(l)}" ${l===sel?'selected':''}>${escapeHtml(l)}</option>`).join('');
+  const days=S.required_days;
+  const rrBar = me.sees_all ? `<div class="flex flex-wrap items-center gap-2 mb-3">
+      <button type="button" id="wkBack" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-table-list mr-1"></i>Readiness board</button>
+      <button type="button" id="wkPrevAm" class="px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+      <span class="text-xs" style="color:var(--text-muted)">${idx+1} of ${ams.length}</span>
+      <button type="button" id="wkNextAm" class="px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
+      <div class="flex-1"></div>
+      <span id="wkClock" class="wk-clock">${wkFmt(WK.secs)}</span>
+      <button type="button" id="wkTStart" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)">${WK.running?'Pause':'Start 7:00'}</button>
+      <button type="button" id="wkTReset" class="text-xs px-2.5 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text-muted)">Reset</button>
+      <button type="button" id="wkPresent" class="btn-primary text-xs px-3 py-1.5 rounded-lg"><i class="fa-solid fa-display mr-1"></i>Present</button></div>` : '';
+  const taskRow=t=>{ const stale=t.not_updated; return `<div class="wk-item ${stale?'wk-stale':''}"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="wk-acct">${escapeHtml(vtShort(t.account_name))} <span class="wk-day">${vtLong(t.task_date)}</span></p>
+      <p class="wk-sub">${escapeHtml(t.activity)}${t.topic?' — '+escapeHtml(t.topic):''}</p>${t.goal?`<p class="wk-sub" style="color:var(--text-faint)">Goal: ${escapeHtml(t.goal)}</p>`:''}${t.deal_name?`<p class="wk-sub"><i class="fa-solid fa-handshake text-[9px]"></i> ${escapeHtml(t.deal_name)}</p>`:''}</div>${stale?vtChip('not updated','vt-warn'):''}</div>
+      ${can?`<div class="flex flex-wrap items-center gap-1.5 mt-1.5"><select class="wk-st field text-[11px] px-1.5 py-1" data-id="${t.id}">${statusOpts(t.status)}</select>
+        <input type="text" class="wk-out field text-[11px] px-2 py-1 flex-1" style="min-width:120px" data-id="${t.id}" placeholder="Result / reason" value="${escapeHtml(t.outcome)}">
+        <input type="date" class="wk-moved field text-[11px] px-1.5 py-1" data-id="${t.id}" value="${t.moved_to}" title="New date" style="${beh(t.status)==='moved'?'':'display:none'}"></div>`
+       :`<div class="mt-1 flex gap-1.5">${vtChip(t.status,vtStatusCls(t.status))}${t.outcome?`<span class="wk-sub">→ ${escapeHtml(t.outcome)}</span>`:''}</div>`}</div>`; };
+  const lw=S.last_week, tw=S.this_week;
+  const done=lw.filter(t=>beh(t.status)==='done').length;
+  const byDay=d=>tw.filter(t=>t.task_date===d);
+  const accts=D.accounts.filter(a=>a.am_id===S.am.id);
+  const firstVisit=(D.enums.activity_opts.find(a=>a.behavior==='visit')||D.enums.activity_opts[0]).label;
+  const openB=S.blockers;
+  const ok=(b,t)=>`<span class="wk-sig ${b?'wk-sig-ok':'wk-sig-no'}">${b?'✓':'•'} ${t}</span>`;
+  const submittedOnTime=S.update&&(S.update.submitted_at.slice(0,10)<WK.week||(S.update.submitted_at.slice(0,10)===WK.week&&S.update.submitted_at.slice(11,16)<='08:45'));
+  body.innerHTML=`${rrBar}
+    <div class="flex flex-wrap items-center gap-3 mb-3"><p class="cad-big">${escapeHtml(S.am.name)}</p><span class="text-xs" style="color:var(--text-faint)">Week of ${wkWeekLabel()}</span>
+      ${me.is_admin?`<select id="wkAtt" class="field text-xs px-2 py-1.5"><option value="">Attendance…</option><option value="attended" ${S.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${S.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${S.attendance==='absent'?'selected':''}>Absent</option></select>`:''}</div>
+    <div class="grid lg:grid-cols-3 gap-4 mb-4">
+      <div class="card elev p-4"><p class="wk-num">01</p><p class="wk-title">Review: plan vs actual</p><p class="wk-meta">LAST WEEK · ABOUT 2 MIN</p><p class="wk-q">"Did I do what I planned?"</p>
+        <div class="flex flex-wrap gap-1.5 my-2">${lw.length?vtChip(`${done} of ${lw.length} done`,done===lw.length?'vt-ok':'vt-warn'):vtChip('nothing was planned last week','vt-warn')}${sig.last_week.unupdated?vtChip(sig.last_week.unupdated+' not updated','vt-bad'):''}</div>
+        <p class="text-[10px] mb-2" style="color:var(--text-faint)">Mark each as Done, Not done or Moved · the result · for not done: the reason and the new date.</p>
+        <div class="space-y-2">${lw.map(taskRow).join('')||'<p class="cad-empty cad-warn">Nothing to review.</p>'}</div></div>
+      <div class="card elev p-4"><p class="wk-num">02</p><p class="wk-title">Plan: Monday to Friday</p><p class="wk-meta">THIS WEEK · ABOUT 3 MIN</p><p class="wk-q">"What will I achieve this week?"</p>
+        <div class="flex flex-wrap gap-1.5 my-2">${ok(sig.week_plan.ready,`${sig.week_plan.days_planned}/${sig.week_plan.days_required} days planned`)}${ok(sig.priority.ready,`${sig.priority.planned_or_done}/${sig.priority.total} priority accounts visited this week`)}</div>
+        <div class="space-y-2">${days.map(d=>{ const l=byDay(d); return `<div><p class="wk-dayhead">${vtLong(d)}</p>${l.length?l.map(taskRow).join(''):'<p class="cad-empty cad-warn">No plan yet</p>'}</div>`; }).join('')}</div>
+        ${S.priority.filter(p=>!p.planned&&!p.done).length?`<p class="text-[11px] mt-2" style="color:var(--warning)">Priority accounts with no visit planned this week: ${S.priority.filter(p=>!p.planned&&!p.done).map(p=>escapeHtml(vtShort(p.name))).join(', ')}</p>`:''}
+        ${can?`<div class="rounded-lg p-3 mt-3" style="border:1px dashed var(--border)"><p class="text-[11px] font-medium mb-2" style="color:var(--text-muted)">Add to the plan</p>
+          <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkAddDay" class="field text-xs px-2 py-1.5">${days.map(d=>`<option value="${d}">${vtLong(d)}</option>`).join('')}</select><select id="wkAddAct" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.activities,firstVisit)}</select></div>
+          <select id="wkAddAcc" class="field w-full text-xs px-2 py-1.5 mb-1.5">${accts.map(a=>`<option value="${a.id}">${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('')}</select>
+          <input id="wkAddTopic" type="text" placeholder="Topic" class="field w-full text-xs px-2 py-1.5 mb-1.5"><input id="wkAddGoal" type="text" placeholder="Goal of the visit / call" class="field w-full text-xs px-2 py-1.5 mb-1.5">
+          <select id="wkAddDeal" class="field w-full text-xs px-2 py-1.5 mb-1.5"><option value="">Opportunity it moves forward (optional)</option>${S.deals.map(d=>`<option value="${d.id}">${escapeHtml(d.name)} · ${escapeHtml(d.customer||'')}</option>`).join('')}</select>
+          <button type="button" id="wkAddBtn" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Add</button></div>`:''}</div>
+      <div class="card elev p-4"><p class="wk-num">03</p><p class="wk-title">Blocker &amp; escalation</p><p class="wk-meta">WHAT I NEED FROM OTHERS · ABOUT 2 MIN</p><p class="wk-q">"What is stopping me, and who do I need?"</p>
+        <p class="text-[10px] my-2" style="color:var(--text-faint)">Name the deal and the blocker in one sentence · state the ask: who, what and by when · no blocker? Say "no blocker" and hand over.</p>
+        <div class="space-y-2">${openB.map(b=>`<div class="wk-item"><p class="wk-acct" style="font-weight:600">${escapeHtml(b.text)}</p><p class="wk-sub">→ ${escapeHtml(b.escalate_to)} · due ${vtDate(b.due_date)} ${b.overdue?vtChip('overdue','vt-bad'):''} ${vtChip(b.status,b.status==='Escalated'?'vt-warn':'')}</p></div>`).join('')||`<p class="cad-empty ${S.checks.no_blocker?'':'cad-warn'}">${S.checks.no_blocker?'No blocker this week.':'No blocker raised yet.'}</p>`}</div>
+        ${can?`<label class="flex items-center gap-2 text-xs mt-2" style="color:var(--text)"><input type="checkbox" id="wkNoBlocker" ${S.checks.no_blocker?'checked':''}> No blocker this week</label>
+          <div class="rounded-lg p-3 mt-2" style="border:1px dashed var(--border)"><p class="text-[11px] font-medium mb-2" style="color:var(--text-muted)">Raise a blocker</p>
+          <textarea id="wkBText" rows="2" class="field w-full text-xs px-2 py-1.5 mb-1.5" placeholder="Deal + blocker in one sentence"></textarea>
+          <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkBEsc" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.escalate_to,'PODS Lead')}</select><input id="wkBDue" type="date" class="field text-xs px-2 py-1.5" title="Due date (required)"></div>
+          <button type="button" id="wkBAdd" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Raise blocker</button></div>`:''}</div></div>
+    <div class="grid lg:grid-cols-2 gap-4 mb-4">
+      <div class="card elev p-4"><p class="wk-chead">Before the meeting <span>ready by Mon 08:45</span></p>${WK_BEFORE.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span>${k==='b_dashboard'?ok(sig.last_week.updated,'dashboard agrees'):k==='b_plan'?ok(sig.week_plan.ready,'plan agrees'):k==='b_blocker'?ok(sig.blockers.state==='ready'||sig.blockers.state==='none_declared','blocker agrees'):''}</label>`).join('')}</div>
+      <div class="card elev p-4"><p class="wk-chead">After the meeting <span>same day</span></p>${WK_AFTER.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="card elev p-4"><p class="wk-chead">Written update <span>if you cannot attend — send before Mon 08:45</span></p>
+      ${S.update?`<p class="text-[11px] mb-2">${vtChip('sent '+S.update.submitted_at.slice(0,16),submittedOnTime?'vt-ok':'vt-warn')}</p>`:''}
+      <div class="grid md:grid-cols-3 gap-3"><div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Review — plan vs actual, with reasons</label><textarea id="wkUR" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.review:'')}</textarea></div>
+        <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Plan this week — day, customer, topic</label><textarea id="wkUP" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.plan:'')}</textarea></div>
+        <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Blocker and ask — who, what, by when</label><textarea id="wkUB" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.blocker_ask:'')}</textarea></div></div>
+      ${can?'<button type="button" id="wkUSend" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2"><i class="fa-solid fa-paper-plane mr-1"></i>Send written update</button>':''}</div>`;
+  // wiring
+  const again=()=>vtWeekly(body);
+  const bk=document.getElementById('wkBack'); if(bk) bk.addEventListener('click',()=>{ WK.view='board'; wkClearTimer(); again(); });
+  const stepAm=n=>{ WK.amId=ams[(idx+n+ams.length)%ams.length].id; WK.secs=420; wkClearTimer(); again(); };
+  const pa=document.getElementById('wkPrevAm'); if(pa){ pa.addEventListener('click',()=>stepAm(-1)); document.getElementById('wkNextAm').addEventListener('click',()=>stepAm(1)); }
+  const clock=document.getElementById('wkClock');
+  const paint=()=>{ if(!clock) return; clock.textContent=(WK.secs<0?'+':'')+wkFmt(WK.secs); clock.classList.toggle('wk-over',WK.secs<0); };
+  const ts=document.getElementById('wkTStart'); if(ts){ paint();
+    ts.addEventListener('click',()=>{ if(WK.running){ wkClearTimer(); ts.textContent='Start 7:00'; } else { WK.running=true; ts.textContent='Pause'; WK.timer=setInterval(()=>{ if(VT.tab!=='weekly'){ wkClearTimer(); return; } WK.secs--; paint(); },1000); } });
+    document.getElementById('wkTReset').addEventListener('click',()=>{ wkClearTimer(); WK.secs=420; ts.textContent='Start 7:00'; paint(); });
+    if(WK.running&&!WK.timer){ WK.timer=setInterval(()=>{ if(VT.tab!=='weekly'){ wkClearTimer(); return; } WK.secs--; paint(); },1000); }
+    document.getElementById('wkPresent').addEventListener('click',vtPresent);
+    if(!WK.kbd){ WK.kbd=true; document.addEventListener('keydown',e=>{ if(VT.tab!=='weekly'||WK.view!=='sheet'||!VT.data.me.sees_all||!document.getElementById('tab-visits').classList.contains('active')) return;
+      if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName||'')) return;
+      const L=VT.data.ams; const i=L.findIndex(a=>a.id===WK.amId); if(i<0) return;
+      if(e.key==='ArrowRight'){ WK.amId=L[(i+1)%L.length].id; WK.secs=420; wkClearTimer(); vtWeekly(document.getElementById('vtBody')); }
+      if(e.key==='ArrowLeft'){ WK.amId=L[(i-1+L.length)%L.length].id; WK.secs=420; wkClearTimer(); vtWeekly(document.getElementById('vtBody')); } }); } }
+  const att=document.getElementById('wkAtt'); if(att) att.addEventListener('change',async()=>{ try{ await api('/api/weekly_meeting/attendance',{method:'PUT',body:JSON.stringify({am_id:S.am.id,week_start:WK.week,status:att.value})}); showToast('Saved'); }catch(e){ showToast(e.message,true); } });
+  const save=async(id,patch)=>{ const t=[...lw,...tw].find(x=>String(x.id)===String(id));
+    try{ await api('/api/visit/tasks/'+id,{method:'PUT',body:JSON.stringify({...t,am_id:S.am.id,...patch})}); showToast('Saved'); again(); }catch(e){ showToast(e.message,true); } };
+  body.querySelectorAll('.wk-st').forEach(el=>el.addEventListener('change',()=>{ const mv=beh(el.value)==='moved'; if(mv){ const d=el.parentElement.querySelector('.wk-moved'); d.style.display=''; d.focus(); if(!d.value){ showToast('Pick the new date for the moved task'); el.dataset.pending='1'; } } save(el.dataset.id,{status:el.value}); }));
+  body.querySelectorAll('.wk-out').forEach(el=>el.addEventListener('change',()=>save(el.dataset.id,{outcome:el.value})));
+  body.querySelectorAll('.wk-moved').forEach(el=>el.addEventListener('change',()=>save(el.dataset.id,{moved_to:el.value})));
+  body.querySelectorAll('.wk-cb').forEach(el=>el.addEventListener('change',async()=>{ try{ await api('/api/weekly_meeting/check',{method:'PUT',body:JSON.stringify({am_id:S.am.id,week_start:WK.week,key:el.dataset.k,checked:el.checked})}); }catch(e){ showToast(e.message,true); el.checked=!el.checked; } }));
+  const nb=document.getElementById('wkNoBlocker'); if(nb) nb.addEventListener('change',async()=>{ try{ await api('/api/weekly_meeting/check',{method:'PUT',body:JSON.stringify({am_id:S.am.id,week_start:WK.week,key:'no_blocker',checked:nb.checked})}); showToast('Saved'); again(); }catch(e){ showToast(e.message,true); } });
+  const ab=document.getElementById('wkAddBtn'); if(ab) ab.addEventListener('click',async()=>{
+    const body2={task_date:vtv('wkAddDay'),am_id:S.am.id,account_id:parseInt(vtv('wkAddAcc')),activity:vtv('wkAddAct'),status:D.enums.default_planned,topic:vtv('wkAddTopic'),goal:vtv('wkAddGoal'),deal_id:vtv('wkAddDeal')?parseInt(vtv('wkAddDeal')):null};
+    try{ await api('/api/visit/tasks',{method:'POST',body:JSON.stringify(body2)}); showToast('Added to the plan'); again(); }catch(e){ showToast(e.message,true); } });
+  const bb=document.getElementById('wkBAdd'); if(bb) bb.addEventListener('click',async()=>{
+    try{ await api('/api/visit/blockers',{method:'POST',body:JSON.stringify({am_id:S.am.id,text:vtv('wkBText'),escalate_to:vtv('wkBEsc'),due_date:vtv('wkBDue'),status:'Open'})}); showToast('Blocker raised'); again(); }catch(e){ showToast(e.message,true); } });
+  const us=document.getElementById('wkUSend'); if(us) us.addEventListener('click',async()=>{ try{ await api('/api/weekly_meeting/update',{method:'PUT',body:JSON.stringify({am_id:S.am.id,week_start:WK.week,review:vtv('wkUR'),plan:vtv('wkUP'),blocker_ask:vtv('wkUB')})}); showToast('Written update sent'); again(); }catch(e){ showToast(e.message,true); } });
 }
 
 /* ---------------- Daily cadence: yesterday / today / tomorrow, AM by AM (built for screen-sharing) ---------------- */
@@ -3974,13 +4142,19 @@ function vtOpenTask(t){
   document.getElementById('vtTaskActivity').innerHTML=vtOpts(d.enums.activities,t.activity);
   document.getElementById('vtTaskStatus').innerHTML=vtOpts(d.enums.task_statuses,t.status);
   document.getElementById('vtTaskTopic').value=t.topic; document.getElementById('vtTaskOutcome').value=t.outcome;
+  document.getElementById('vtTaskGoal').value=t.goal||'';
+  const amName=vtAmName(t.am_id);
+  document.getElementById('vtTaskDeal').innerHTML='<option value="">— none —</option>'+(ALL_DEALS||[]).filter(x=>am_matches(x.assigned_am,amName)||x.id===t.deal_id).map(x=>`<option value="${x.id}" ${x.id===t.deal_id?'selected':''}>${escapeHtml(x.deal_name)} · ${escapeHtml(x.customer||'')}</option>`).join('');
+  document.getElementById('vtTaskMoved').value=t.moved_to||'';
+  document.getElementById('vtTaskMovedWrap').style.display=vtBeh(t.status)==='moved'?'':'none';
   document.getElementById('vtTaskDeleteBtn').style.display='';
   openModal('vtTaskModal');
 }
+document.getElementById('vtTaskStatus').addEventListener('change',e=>{ document.getElementById('vtTaskMovedWrap').style.display=vtBeh(e.target.value)==='moved'?'':'none'; });
 document.getElementById('vtTaskForm').addEventListener('submit',async ev=>{
   ev.preventDefault();
   const body={task_date:vtv('vtTaskDate'), am_id:parseInt(vtv('vtTaskAm')), account_id:parseInt(vtv('vtTaskAccount')), activity:vtv('vtTaskActivity'),
-              status:vtv('vtTaskStatus'), topic:vtv('vtTaskTopic'), outcome:vtv('vtTaskOutcome')};
+              status:vtv('vtTaskStatus'), topic:vtv('vtTaskTopic'), outcome:vtv('vtTaskOutcome'), goal:vtv('vtTaskGoal'), deal_id:vtv('vtTaskDeal')?parseInt(vtv('vtTaskDeal')):null, moved_to:vtv('vtTaskMoved')};
   try{ const r=await api('/api/visit/tasks/'+VT.editTask.id,{method:'PUT',body:JSON.stringify(body)});
     closeModal('vtTaskModal'); showToast(r.warning||'Task saved',!!r.warning); vtAfterChange();
   }catch(e){ showToast(e.message,true); }

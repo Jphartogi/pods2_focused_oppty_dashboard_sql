@@ -6,6 +6,16 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.19.0] - 2026-11-16 (branch: v2.0)
+### Added
+- **Weekly meeting** (first tab of Accounts & Visits; "Weekly plan" for account managers) - supports the Monday weekly plan meeting (09:00, 60 min, three questions). The daily cadence tab stays available but is no longer the default.
+  - **Readiness board** (admin / management): per AM - attendance (attended / written update / absent), last week's plan updated (X of Y done, how many not updated), Salesforce ticked, Mon-Fri plan complete (days planned), priority accounts planned, blocker state (ready / no blocker / needs owner and date / not declared), written update time vs Mon 08:45, after-meeting checklist progress. Plus the agenda strip (5' open / 42' round-robin / 8' discuss / 5' close), meeting rules and escalation path, and a notes box for the discuss slot.
+  - **Round-robin sheet** per AM, matching the format: **01 Review** last week's plan vs actual (mark each Done / Not done / Moved, result, reason + new date), **02 Plan** Monday-Friday (day, customer, topic, goal, the opportunity it moves forward; priority accounts still without a visit this week are flagged), **03 Blocker & escalation** (one sentence, who to escalate to, due date; or "no blocker"). 7:00 timer that turns red when over, arrow keys / buttons to move through the team, Present mode for screen-sharing.
+  - **Every sales can do the weekly plan themselves**: the same sheet, editable for their own plan, with the before-the-meeting (ready by Mon 08:45) and after-the-meeting checklists, and a written update (review / plan / blocker and ask) for when they cannot attend.
+- Tasks now carry a **goal**, an optional **opportunity** link, and a **new date** when moved (a Moved task with a new date automatically creates a Planned task on that date).
+### Changed
+- A blocker now **requires a due date** ("no open blocker without a name and a due date").
+
 ## [2.18.0] - 2026-11-02 (branch: v2.0)
 ### Added
 - **Daily cadence** view (first tab of Accounts & Visits, admin / management) - built for running and screen-sharing the daily sales check. For every account manager it shows **Yesterday / Today / Tomorrow** (previous and next *working* day) side by side: who visited or is doing what, with outcomes, status and a flag on planned tasks that were never updated; an amber "Nothing logged / Nothing planned" for gaps; and a health line per AM (priority accounts on track / slipping / overdue, no visit planned, open blockers).

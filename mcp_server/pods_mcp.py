@@ -224,7 +224,7 @@ def log_visit_task(account: str, date: str, activity: str = "Visit (in person)",
 
 
 @mcp.tool()
-def raise_blocker(text: str, escalate_to: str = "PODS Lead", due_date: str = "", am: str = "") -> dict:
+def raise_blocker(text: str, due_date: str, escalate_to: str = "PODS Lead", am: str = "") -> dict:
     """Raise a blocker that needs escalation (one sentence, include the account). Needs a read &
     write key. escalate_to: PODS Lead, Group Head, Management / BOD, Solution team, Pricing / finance, Other."""
     body = {"text": text, "escalate_to": escalate_to, "due_date": due_date}
