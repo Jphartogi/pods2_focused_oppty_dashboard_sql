@@ -6,6 +6,11 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.19.1] - 2026-11-18 (branch: v2.0)
+### Fixed
+- **Performance upload showed no/wrong data** with the "PODS 2 - Up to October 2026" workbook. The importer read fixed column positions, and this file's layout had moved: `byAccount (BP)` has its header on row 2 (not 3) and gained *Renewal Flag / Traffic Flag* columns (account, PODS, AM and the month columns each shifted right), so every account was filtered out (0 imported); on `PODS (2)` the *Current Pipeline* column moved one to the right, and Jul-Oct were wrongly flagged as forecast.
+- The importer now finds columns by their **header text** (old positions kept only as a fallback) and decides actual vs forecast from the "Actual"/"Forecast" label under each month, so future column changes do not break it. Verified against the real file: 6 AMs and 224 PODS 2 accounts, Jan-Oct actual, Nov-Dec forecast.
+
 ## [2.19.0] - 2026-11-16 (branch: v2.0)
 ### Added
 - **Weekly meeting** (first tab of Accounts & Visits; "Weekly plan" for account managers) - supports the Monday weekly plan meeting (09:00, 60 min, three questions). The daily cadence tab stays available but is no longer the default.

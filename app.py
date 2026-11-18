@@ -29,7 +29,7 @@ from werkzeug.utils import secure_filename
 # Semantic version (MAJOR.MINOR.PATCH) for this deployment - bump on every
 # feature/fix and record it in CHANGELOG.md, so "which version is live" is
 # always answerable from the UI (bottom of the nav rail) or GET /api/version.
-APP_VERSION = "2.19.0"
+APP_VERSION = "2.19.1"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_URL = os.environ.get(
@@ -4045,8 +4045,18 @@ def am_matches(perf_name, dash_name):
     return a == b or a.startswith(b) or b.startswith(a)
 
 
+def _hdr(v):
+    """Header cell -> lower-case single-spaced text ('Target\nFY 2026' -> 'target fy 2026')."""
+    return " ".join(str(v or "").lower().split())
+
+
 def parse_performance_workbook(wb):
-    """Read the 'PODS (2)' and 'byAccount (BP)' sheets into plain dicts."""
+    """Read the 'PODS (2)' and 'byAccount (BP)' sheets into plain dicts.
+
+    Columns are found by their header text, not fixed positions: the performance
+    team adds/moves columns between monthly files (e.g. Traffic Flag, an Ach%
+    column, which months are actual vs forecast). The old fixed positions are
+    only a fallback when a header is not found."""
     am_rows, accounts = [], []
 
     # ---- Sheet 1: per-AM monthly target/actual/forecast + MRC/pipeline/PO + summary
@@ -4056,7 +4066,48 @@ def parse_performance_workbook(wb):
             sheet = wb[nm]
             break
     if sheet is not None:
-        # Monthly triplets start at col D (index 4, 1-based); 3 cols per month.
+        maxc = min(sheet.max_column, 120)
+        h2 = {c: _hdr(sheet.cell(row=2, column=c).value) for c in range(1, maxc + 1)}
+        h3 = {c: _hdr(sheet.cell(row=3, column=c).value) for c in range(1, maxc + 1)}
+        h1 = {c: _hdr(sheet.cell(row=1, column=c).value) for c in range(1, maxc + 1)}
+
+        # summary block starts at the "AM" header (CE); monthly/series blocks are left of it
+        sum_start = next((c for c in range(40, maxc + 1) if h2[c] == "am"), 83)
+
+        # monthly Target / Actual-or-Forecast pairs: the month name sits over its Target column
+        month_cols = {}
+        for c in range(4, sum_start):
+            m = h2[c][:3].title()
+            if m in MONTHS and m not in month_cols and h3.get(c, "").startswith("target"):
+                month_cols[m] = c
+        if len(month_cols) < 12:  # fall back to the old fixed layout for any month not found
+            for mi, m in enumerate(MONTHS):
+                month_cols.setdefault(m, 4 + mi * 3)
+
+        def block_start(label, default):
+            return next((c for c in range(4, sum_start) if h2[c] == label), default)
+
+        mrc0 = block_start("mrc actual", 41)
+        pipe0 = block_start("pipeline", 55)
+        po0 = block_start("po on hand", 69)
+
+        def summ(prefix, default, exact=False):
+            for c in range(sum_start, maxc + 1):
+                for h in (h2[c], h1[c]):
+                    if (h == prefix) if exact else h.startswith(prefix):
+                        return c
+            return default
+
+        c_target = summ("target", 84)
+        c_actual = next((c for c in range(sum_start, maxc + 1)
+                         if h2[c].startswith(("forecast ytd", "actual ytd"))), 85)
+        c_mrc = summ("mrc", 86)
+        c_po = summ("po on hand", 87)
+        c_fc = summ("total forecast", 88)
+        c_gap = summ("gap", 89, exact=True)
+        c_cons = summ("conservative", 90)
+        c_pipe = summ("current pipeline", 92)
+
         # Only the first block (down to its "Total" row) carries the FY summary;
         # the YTD block further down repeats the AM names with a different layout.
         for r in range(4, 40):
@@ -4068,30 +4119,30 @@ def parse_performance_workbook(wb):
                 continue
             monthly = []
             for mi, mname in enumerate(MONTHS):
-                base = 4 + mi * 3
+                base = month_cols[mname]
                 monthly.append({
                     "month": mname,
                     "target": _num(sheet.cell(row=r, column=base).value),
-                    # Jan-Jun are actuals, Jul-Dec are forecast in this template
                     "value": _num(sheet.cell(row=r, column=base + 1).value),
-                    "is_forecast": mi >= 6,
+                    # the column under the month is labelled "Actual" or "Forecast"
+                    "is_forecast": h3.get(base + 1, "").startswith("forecast") if h3.get(base + 1) else mi >= 6,
                 })
             series = lambda start: [_num(sheet.cell(row=r, column=start + i).value)
                                     for i in range(12)]
             am_rows.append({
                 "am": str(am).strip(),
                 "monthly": monthly,
-                "mrc_monthly": series(41),        # AO..AZ
-                "pipeline_monthly": series(55),   # BC..BN
-                "po_monthly": series(69),         # BQ..CB
-                "target_fy": _num(sheet.cell(row=r, column=84).value),   # CF: Target FY 2026
-                "actual_ytd": _num(sheet.cell(row=r, column=85).value),  # CG: Actual YTD
-                "mrc_rest": _num(sheet.cell(row=r, column=86).value),    # CH: MRC (Sep-Dec)
-                "po_hand": _num(sheet.cell(row=r, column=87).value),     # CI: PO on Hand (Sep-Dec)
-                "forecast_fy": _num(sheet.cell(row=r, column=88).value),  # CJ: Total Forecast FY 2026
-                "gap": _num(sheet.cell(row=r, column=89).value),          # CK: Gap
-                "conservative_pipeline": _num(sheet.cell(row=r, column=90).value),  # CL: Conservative Pipeline
-                "current_pipeline": _num(sheet.cell(row=r, column=92).value),       # CN: Current Pipeline (CM/91 is a blank spacer column)
+                "mrc_monthly": series(mrc0),
+                "pipeline_monthly": series(pipe0),
+                "po_monthly": series(po0),
+                "target_fy": _num(sheet.cell(row=r, column=c_target).value),
+                "actual_ytd": _num(sheet.cell(row=r, column=c_actual).value),
+                "mrc_rest": _num(sheet.cell(row=r, column=c_mrc).value),
+                "po_hand": _num(sheet.cell(row=r, column=c_po).value),
+                "forecast_fy": _num(sheet.cell(row=r, column=c_fc).value),
+                "gap": _num(sheet.cell(row=r, column=c_gap).value),
+                "conservative_pipeline": _num(sheet.cell(row=r, column=c_cons).value),
+                "current_pipeline": _num(sheet.cell(row=r, column=c_pipe).value),
             })
 
     # ---- Sheet 2: account-level monthly revenue
@@ -4101,22 +4152,36 @@ def parse_performance_workbook(wb):
             acc_sheet = wb[nm]
             break
     if acc_sheet is not None:
-        # header row 3: month columns start at col K (11) and run while dated
+        # find the header row (it moves between files) by its "Mapping Account"/"AM Name" cells
+        hdr_row, cols = 3, {}
+        for r in range(1, 9):
+            row = {c: _hdr(acc_sheet.cell(row=r, column=c).value) for c in range(1, min(acc_sheet.max_column, 60) + 1)}
+            if "mapping account" in row.values() or "am name" in row.values():
+                hdr_row = r
+                for c, h in row.items():
+                    cols.setdefault(h, c)
+                break
+        c_acc = cols.get("mapping account", 7 if not cols else cols.get("account", 7))
+        c_pods = cols.get("pods", 9)
+        c_am = cols.get("am name", 10)
+        c_pillar = cols.get("6 product pillars", 1)
+        c_cat = cols.get("6 product pillars p4", 4)
+        c_mrc = cols.get("mrc finance", 5)
         month_cols = []
-        for c in range(11, acc_sheet.max_column + 1):
-            h = acc_sheet.cell(row=3, column=c).value
+        for c in range(max(c_am, c_pods) + 1, acc_sheet.max_column + 1):
+            h = acc_sheet.cell(row=hdr_row, column=c).value
             if hasattr(h, "strftime"):
                 month_cols.append((c, h.strftime("%Y-%m")))
             elif isinstance(h, str) and h[:4].isdigit() and "-" in h:
                 month_cols.append((c, h[:7]))
-        for r in range(4, acc_sheet.max_row + 1):
-            account = acc_sheet.cell(row=r, column=7).value
+        for r in range(hdr_row + 1, acc_sheet.max_row + 1):
+            account = acc_sheet.cell(row=r, column=c_acc).value
             if not account:
                 continue
             # This sheet carries every Business Engine 1 pod's accounts (Head 1/2/3),
             # not just PODS 2's (Head 2) - without this filter, Account Coverage gets
             # polluted with other teams' accounts and AMs.
-            pods_val = str(acc_sheet.cell(row=r, column=9).value or "")
+            pods_val = str(acc_sheet.cell(row=r, column=c_pods).value or "")
             if not _HEAD2_RE.search(pods_val):
                 continue
             months = {}
@@ -4125,12 +4190,12 @@ def parse_performance_workbook(wb):
             if not any(months.values()):
                 continue
             accounts.append({
-                "pillar": str(acc_sheet.cell(row=r, column=1).value or ""),
-                "revenue_category": str(acc_sheet.cell(row=r, column=4).value or ""),
-                "mrc_type": str(acc_sheet.cell(row=r, column=5).value or ""),
+                "pillar": str(acc_sheet.cell(row=r, column=c_pillar).value or ""),
+                "revenue_category": str(acc_sheet.cell(row=r, column=c_cat).value or ""),
+                "mrc_type": str(acc_sheet.cell(row=r, column=c_mrc).value or ""),
                 "account": str(account).strip(),
-                "pods": str(acc_sheet.cell(row=r, column=9).value or "").strip(),
-                "am": str(acc_sheet.cell(row=r, column=10).value or "").strip(),
+                "pods": pods_val.strip(),
+                "am": str(acc_sheet.cell(row=r, column=c_am).value or "").strip(),
                 "months": months,
             })
     return am_rows, accounts
