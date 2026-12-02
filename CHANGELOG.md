@@ -6,6 +6,17 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.21.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Changed
+- **Pipeline analytics redesigned as a weekly briefing** (one scrolling page instead of five numbered tabs). It answers four questions in order, each with a one-line answer at the top:
+  - *Are we on track to target?* A sentence verdict ("96% of the full-year target is covered, 3 of 4 account managers are behind...") with headline figures, then one coverage bar per account manager (achieved, recurring, 2026 pipeline, still to find), worst first, with an On track / Behind / At risk status.
+  - *Where is the pipeline stuck?* A strip of stage cards (deals, value, average progress, how many have not been updated in 14+ days; click a stage to filter), value by pillar, and the largest open opportunities.
+  - *When will revenue land?* Value by target quarter and by expected PO month, with deals that have no PO date flagged.
+  - *What needs attention?* Four queues: blocked, not updated in 14+ days, missing PO or revenue date, no closing strategy. Click any deal to open it.
+  - Plus a team table (pipeline, forecast, blocked, not updated, target coverage). A sticky menu jumps between sections; filters stay in the same bar. The AM target import moved to an Admin panel at the bottom.
+### Removed
+- **Execution Framework (the 8 Enterprise Proofs)** is no longer shown anywhere: deal form tab and Planned execution steps, detail panel, Analytics tab, Management "Framework Health" and proof deadlines in the action list, the Excel backup sheet and the PDF report section. The Strategy field stays (now on the Opportunity Details tab). Stored proof data is kept in the database so nothing is lost.
+
 ## [2.20.0] - 2026-12-03 (branch: design/impeccable-pass)
 ### Changed
 - **Full interface revamp in the standard enterprise style** (Google Cloud / AWS / Salesforce level of clarity), with **Inter** (the earlier IBM Plex experiment is reverted). 14px body, 13px data, sentence-case labels instead of tiny tracked capitals, real tabular figures.

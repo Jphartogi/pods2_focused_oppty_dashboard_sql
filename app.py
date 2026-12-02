@@ -29,7 +29,7 @@ from werkzeug.utils import secure_filename
 # Semantic version (MAJOR.MINOR.PATCH) for this deployment - bump on every
 # feature/fix and record it in CHANGELOG.md, so "which version is live" is
 # always answerable from the UI (bottom of the nav rail) or GET /api/version.
-APP_VERSION = "2.20.0"
+APP_VERSION = "2.21.0"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_URL = os.environ.get(
@@ -69,7 +69,7 @@ DEFAULT_SQUADS = ["Volume Squad", "Tender Squad", "Strategic Squad"]
 DEFAULT_STAGES = ["Lead", "Prospecting", "Negotiation", "Closed", "Blocked"]
 
 # --------------------------------------------------------------------------
-# Execution Framework - the 8 Enterprise Proofs (PODS 2 execution standard)
+# Legacy: the 8 Enterprise Proofs. No longer shown in the app; the stored data is kept so nothing is lost.
 # --------------------------------------------------------------------------
 PROOFS = [
     ("qualification", "Proof of Qualification",
@@ -3766,26 +3766,6 @@ def export_xlsx():
         row[13].alignment = Alignment(wrap_text=True, vertical="top")  # Strategy
         row[14].alignment = Alignment(wrap_text=True, vertical="top")  # Next Actions
 
-    # --- Execution Framework (8 Enterprise Proofs), one row per deal per proof ---
-    fw = wb.create_sheet("Execution Framework")
-    fw.append(["Deal ID", "Opportunity", "Account Manager", "#", "Proof",
-               "Status", "Target Date", "Evidence (one per line: YYYY-MM-DD | what was done)"])
-    for d in deals:
-        p = d["proofs"]
-        for idx, key in enumerate(PROOF_KEYS, start=1):
-            item = p.get(key, {})
-            evidence = "\n".join(
-                (f"{e['date']} | {e['text']}" if e.get("date") else e["text"])
-                for e in item.get("entries", [])
-            )
-            fw.append([d["id"], d["deal_name"], d["assigned_am"], idx, PROOF_NAMES[key],
-                       item.get("status", "not_started"), item.get("due", ""), evidence])
-    style_header(fw, 8)
-    for col, width in zip("ABCDEFGH", [8, 34, 18, 5, 24, 14, 14, 52]):
-        fw.column_dimensions[col].width = width
-    for row in fw.iter_rows(min_row=2):
-        row[7].alignment = Alignment(wrap_text=True, vertical="top")
-
     # --- Config ---
     cfg = wb.create_sheet("Config")
     cfg.append(["Key", "Value"])
@@ -3822,16 +3802,6 @@ def export_xlsx():
         ["                                        [ ] pending action"],
         ["    The @YYYY-MM-DD part is the target date and is optional."],
         ["  - Blocked column accepts Yes/No."],
-        [""],
-        ["Execution Framework sheet (the 8 Enterprise Proofs):"],
-        ["  - One row per opportunity per proof. Keep Deal ID and Proof name unchanged."],
-        ["  - Status accepts: not_started / in_progress / done / na"],
-        ["  - Target Date is YYYY-MM-DD."],
-        ["  - Evidence: one item per line. Optional date prefix, e.g."],
-        ["        2026-08-01 | Workshop held with DAOP ops team"],
-        ["        Budget letter received"],
-        ["  - Stage is auto-derived from how far the framework has progressed"],
-        ["    (configurable under Configuration > Stage automation)."],
         [""],
         ["Config sheet: JSON values - keep the JSON syntax valid."],
         ["Users sheet: passwords are never exported. New usernames on import are"],
@@ -3872,7 +3842,7 @@ def import_xlsx():
 
     db = get_db()
     summary = {"updated": 0, "created": 0, "deleted": 0, "users_created": 0,
-               "proofs_updated": 0, "config_updated": False}
+               "config_updated": False}
 
     # ---------------- Opportunities ----------------
     if "Opportunities" in wb.sheetnames:
@@ -3939,56 +3909,6 @@ def import_xlsx():
             cur = db.execute(f"DELETE FROM deals WHERE id NOT IN ({placeholders})",
                              tuple(seen_ids))
             summary["deleted"] = cur.rowcount
-
-    # ---------------- Execution Framework (8 Proofs) ----------------
-    if "Execution Framework" in wb.sheetnames:
-        by_deal = {}
-        for r in wb["Execution Framework"].iter_rows(min_row=2, values_only=True):
-            r = list(r) + [None] * (8 - len(r))
-            deal_id, _, _, _, proof_name, status, due, notes = r[:8]
-            if deal_id in (None, "") or not proof_name:
-                continue
-            try:
-                deal_id = int(deal_id)
-            except (TypeError, ValueError):
-                continue
-            # match by proof name (or key), case-insensitive
-            label = str(proof_name).strip().lower()
-            key = next((k for k in PROOF_KEYS
-                        if k == label or PROOF_NAMES[k].lower() == label), None)
-            if not key:
-                continue
-            due_txt = ""
-            if due not in (None, ""):
-                due_txt = due.strftime("%Y-%m-%d") if hasattr(due, "strftime") else str(due).strip()[:10]
-            # Evidence: one entry per line, optional "YYYY-MM-DD | text" prefix
-            entries = []
-            for line in str(notes or "").splitlines():
-                line = line.strip()
-                if not line:
-                    continue
-                date_part = ""
-                if "|" in line:
-                    head, _, tail = line.partition("|")
-                    head = head.strip()
-                    if len(head) == 10 and head[4] == "-" and head[7] == "-":
-                        date_part, line = head, tail.strip()
-                if line:
-                    entries.append({"text": line, "date": date_part})
-            by_deal.setdefault(deal_id, {})[key] = {
-                "status": str(status or "not_started").strip().lower().replace(" ", "_"),
-                "due": due_txt,
-                "entries": entries,
-            }
-        for deal_id, proofs in by_deal.items():
-            existing = db.execute("SELECT proofs FROM deals WHERE id = %s", (deal_id,)).fetchone()
-            if not existing:
-                continue
-            merged = normalize_proofs(json.loads(existing["proofs"] or "{}"))
-            merged.update(normalize_proofs(proofs))
-            db.execute("UPDATE deals SET proofs = %s, updated_at = CURRENT_TIMESTAMP::text WHERE id = %s",
-                       (json.dumps(merged), deal_id))
-        summary["proofs_updated"] = len(by_deal)
 
     # ---------------- Config ----------------
     if "Config" in wb.sheetnames:
@@ -5245,24 +5165,6 @@ def export_pdf():
                 d["stage"],
             ])
         story.append(make_table(ms_rows, [2.2 * cm, 2.4 * cm, 2.6 * cm, 5 * cm, 3.4 * cm, 2 * cm, 2 * cm]))
-        story.append(Spacer(1, 0.4 * cm))
-
-    # Execution framework coverage across the 8 Enterprise Proofs
-    if deals:
-        story.append(Paragraph("Execution Framework - 8 Enterprise Proofs", h2_style))
-        fw_rows = [["#", "Proof", "Done", "In progress", "Not started", "N/A"]]
-        for idx, key in enumerate(PROOF_KEYS, start=1):
-            counts = {"done": 0, "in_progress": 0, "not_started": 0, "na": 0}
-            for d in deals:
-                counts[d["proofs"].get(key, {}).get("status", "not_started")] += 1
-            fw_rows.append([str(idx), PROOF_NAMES[key], str(counts["done"]),
-                            str(counts["in_progress"]), str(counts["not_started"]),
-                            str(counts["na"])])
-        story.append(make_table(fw_rows, [1 * cm, 6 * cm, 2.2 * cm, 2.6 * cm, 2.6 * cm, 1.6 * cm]))
-        avg_fw = round(sum(proof_progress(d["proofs"]) for d in deals) / len(deals))
-        story.append(Spacer(1, 0.2 * cm))
-        story.append(Paragraph(
-            f"Average framework completion across the portfolio: <b>{avg_fw}%</b>.", body_style))
         story.append(Spacer(1, 0.4 * cm))
 
     # Strategy playbook — the AM's how-to-close per opportunity

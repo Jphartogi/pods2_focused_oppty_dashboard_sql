@@ -19,3 +19,6 @@ State only: 120-240ms fades, a count-up on the headline figures, a 600ms coverag
 
 ## Do not
 Colored side stripes, gradient text, decorative blur, hero-metric ring, uppercase tracked labels, display fonts in UI.
+
+## Analytics briefing
+One scrolling page, not tabs. Order: verdict sentence and five headline figures, coverage bars per account manager, stage strip, timing, attention queues, team table. Each section is titled with the question it answers and carries a one-line computed answer. Bars are HTML/CSS (no chart library); gap is a hatched remainder.

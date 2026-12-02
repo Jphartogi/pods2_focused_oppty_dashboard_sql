@@ -186,9 +186,6 @@
   .timeline-today-row { position:relative; margin:2px 0 14px; padding-left:0; display:flex; align-items:center; gap:8px; }
   .timeline-today-row::before { content:''; flex-shrink:0; width:20px; height:20px; margin-left:-26px; border-radius:9999px; background:var(--surface); border:2px solid var(--primary); box-shadow:0 0 0 3px var(--surface); }
   .timeline-legend-dot { display:inline-block; width:8px; height:8px; border-radius:9999px; }
-  .proof-row { border:1px solid var(--border); border-radius:8px; transition: border-color .15s ease; }
-  .proof-row:hover { border-color: var(--primary); }
-  .proof-num { width:22px; height:22px; border-radius:9999px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:600; }
   /* --- light motion: cards lift slightly, panels fade in --- */
   .card { transition: box-shadow .18s ease, transform .18s ease, border-color .18s ease; }
   .card.elev:hover { box-shadow: 0 2px 4px var(--shadow), 0 10px 24px -8px var(--shadow-2); }
@@ -557,6 +554,75 @@
     button:active:not(:disabled), .btn-primary:active { transform:none; }
     .cov-seg { transition:none; } .drawer, #sideRail { transition:none; }
   }
+  /* ===================== Analytics briefing ===================== */
+  .an-bar { position:sticky; top:0; z-index:20; background:var(--bg); margin:0 -32px 4px; padding:10px 32px 12px; border-bottom:1px solid var(--border); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 16px; }
+  .an-nav { display:flex; gap:2px; flex-wrap:wrap; }
+  .an-nav button { font-size:13px; font-weight:500; color:var(--text-muted); padding:6px 12px; border-radius:6px; }
+  .an-nav button:hover { background:var(--surface-3); color:var(--text); }
+  .an-nav button.on { background:var(--primary-soft); color:var(--primary); font-weight:600; }
+  .an-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .an-filters select { font-size:13px; padding:5px 10px; min-width:120px; }
+  .an-sec { margin-top:32px; scroll-margin-top:84px; }
+  .an-sec-head { margin-bottom:12px; }
+  .an-sec-head h2 { font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--text); }
+  .an-answer { font-size:13.5px; color:var(--text-muted); margin-top:2px; }
+  .an-card { padding:18px 20px; }
+  .an-card-title { font-size:13.5px; font-weight:600; color:var(--text); margin-bottom:10px; }
+  .an-note { font-size:12px; color:var(--text-muted); margin-top:10px; }
+  .an-empty { font-size:13px; color:var(--text-faint); padding:10px 0; }
+  .an-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+  @media (max-width:900px) { .an-two { grid-template-columns:1fr; } .an-bar { position:static; margin:0 -16px 4px; padding:10px 16px 12px; } }
+
+  .an-verdict { padding:24px 28px; margin-top:16px; }
+  .an-verdict-text { font-size:24px; line-height:1.35; font-weight:500; letter-spacing:-0.015em; color:var(--text); max-width:62ch; }
+  .an-verdict-text b { font-weight:700; }
+  .an-concerns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .an-concern { font-size:12.5px; font-weight:600; padding:4px 11px; border-radius:9999px; text-decoration:none; }
+  .an-bad { background:var(--danger-soft); color:var(--danger); } .an-warn { background:var(--warning-soft); color:var(--warning); } .an-ok { background:var(--success-soft); color:var(--success); }
+  a.an-concern:hover { filter:brightness(.96); }
+  .an-stats { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); margin-top:22px; border-top:1px solid var(--border); padding-top:18px; gap:8px 0; }
+  .an-stat { padding:0 18px; min-width:0; } .an-stat:first-child { padding-left:0; } .an-stat + .an-stat { border-left:1px solid var(--border); }
+  .an-stat-label { font-size:12px; font-weight:500; color:var(--text-muted); }
+  .an-stat-val { font-size:22px; font-weight:600; letter-spacing:-0.02em; color:var(--text); margin-top:2px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  .an-stat-hint { font-size:12px; color:var(--text-faint); margin-top:1px; }
+  @media (max-width:900px) { .an-stats { grid-template-columns:repeat(2,minmax(0,1fr)); } .an-stat { padding:0 12px; } .an-stat:nth-child(odd) { padding-left:0; border-left:0; } .an-stat-val { font-size:19px; } }
+
+  .an-legend { display:flex; flex-wrap:wrap; gap:16px; font-size:12px; color:var(--text-muted); margin-bottom:6px; }
+  .an-legend i { display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:6px; vertical-align:-1px; }
+  .an-gapdot { background:var(--surface-3); border:1px solid var(--border-strong); }
+  .an-cov-row { display:grid; grid-template-columns:150px minmax(120px,1fr) 118px 120px 82px; align-items:center; gap:16px; padding:13px 0; border-top:1px solid var(--border); }
+  .an-cov-row:first-of-type { border-top:0; }
+  .an-cov-total { border-bottom:2px solid var(--border-strong); padding-top:8px; } .an-cov-total .an-cov-name { font-size:15px; }
+  .an-cov-name { font-size:14px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .an-cov-bar { height:14px; border-radius:4px; display:flex; overflow:hidden; background:var(--surface-3); border:1px solid var(--border); }
+  .an-cov-bar span { height:100%; display:block; }
+  .an-cov-num { display:flex; flex-direction:column; line-height:1.2; } .an-cov-num b { font-size:17px; font-weight:600; font-variant-numeric:tabular-nums; } .an-cov-num span { font-size:12px; color:var(--text-muted); }
+  .an-cov-gap { font-size:12.5px; color:var(--text-muted); font-variant-numeric:tabular-nums; } .an-cov-gap span { font-weight:600; }
+  .an-cov-st { text-align:right; }
+  @media (max-width:900px) { .an-cov-row { grid-template-columns:1fr auto; gap:6px 12px; } .an-cov-bar { grid-column:1 / -1; order:3; } .an-cov-gap { display:none; } }
+
+  .an-stages { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(180px,1fr); gap:10px; overflow-x:auto; padding-bottom:4px; }
+  .an-stage { text-align:left; background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:7px; cursor:pointer; }
+  .an-stage:hover { border-color:var(--border-strong); } .an-stage.on { border-color:var(--primary); box-shadow:0 0 0 1px var(--primary); background:var(--primary-soft); }
+  .an-stage-name { display:flex; align-items:center; gap:8px; font-size:13.5px; font-weight:600; color:var(--text); } .an-stage-name em { margin-left:auto; font-style:normal; font-size:12px; font-weight:600; color:var(--text-muted); background:var(--surface-3); border-radius:9999px; padding:0 8px; }
+  .an-stage-val { font-size:20px; font-weight:600; letter-spacing:-0.015em; color:var(--text); font-variant-numeric:tabular-nums; }
+  .an-stage-meta { font-size:12px; color:var(--text-muted); }
+  .an-mini { display:block; height:6px; border-radius:3px; background:var(--surface-3); overflow:hidden; flex:1; min-width:40px; } .an-mini span { display:block; height:100%; border-radius:3px; }
+  .an-rank { display:grid; grid-template-columns:minmax(90px,150px) 1fr auto; align-items:center; gap:12px; width:100%; text-align:left; padding:8px 6px; border-radius:6px; font-size:13px; }
+  button.an-rank:hover { background:var(--surface-2); }
+  .an-rank-name { color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .an-rank-val { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; } .an-rank-val small { font-weight:400; color:var(--text-muted); font-size:12px; }
+  .an-deal { display:flex; align-items:center; gap:12px; width:100%; text-align:left; padding:9px 6px; border-radius:6px; }
+  .an-deal:hover { background:var(--surface-2); }
+  .an-deal-n { width:22px; height:22px; border-radius:9999px; background:var(--surface-3); color:var(--text-muted); font-size:12px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .an-deal-main { flex:1; min-width:0; display:flex; flex-direction:column; } .an-deal-main b { font-size:13.5px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .an-deal-main small, .an-deal-side small { font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .an-deal-side { display:flex; flex-direction:column; align-items:flex-end; gap:4px; width:112px; flex-shrink:0; } .an-deal-side b { font-size:13px; font-weight:600; font-variant-numeric:tabular-nums; color:var(--text); } .an-deal-side .an-mini { width:100%; flex:none; }
+  .an-deal-s .an-deal-side { width:auto; max-width:46%; }
+  .an-queues { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; }
+  @media (max-width:900px) { .an-queues { grid-template-columns:1fr; } }
+  .an-queue-head { display:flex; align-items:center; gap:12px; margin-bottom:8px; } .an-queue-head > div { flex:1; min-width:0; }
+  .an-queue-ico { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
+  .an-table th.r, .an-table td.r { text-align:right; font-variant-numeric:tabular-nums; } .an-table td { vertical-align:middle; }
+  .an-covcell { display:flex; align-items:center; gap:10px; } .an-covcell .an-mini { max-width:120px; }
 </style>
 </head>
 <body>
@@ -750,7 +816,6 @@
           <div class="metric-tile" style="--tile-accent:#0e8aa0"><div class="metric-tile-icon"><i class="fa-solid fa-arrows-rotate"></i></div><div class="min-w-0"><p class="metric-tile-label">Recurring</p><p id="mgRecurring" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--primary)"><div class="metric-tile-icon"><i class="fa-solid fa-layer-group"></i></div><div class="min-w-0"><p class="metric-tile-label">2026 Pipeline</p><p id="mgPipeline" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--danger)"><div class="metric-tile-icon"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="min-w-0"><p class="metric-tile-label">Remaining Gap</p><p id="mgGap" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:var(--text-muted)"><div class="metric-tile-icon"><i class="fa-solid fa-list-check"></i></div><div class="min-w-0"><p class="metric-tile-label">Framework Health</p><p id="mgFramework" class="metric-tile-value">–</p></div></div>
         </div>
 
         <!-- One continuous report panel: Blockers / Action points / AM performance read as
@@ -1071,135 +1136,38 @@
 
       <!-- ============ ANALYTICS ============ -->
       <section id="tab-analytics" class="tab-panel px-8 py-7">
-        <div class="card elev px-4 py-3 mb-4 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-filter mr-1" style="color:var(--primary)"></i>Filter analytics</span>
-          <select id="aFilterAM" class="field text-sm px-3 py-1.5"><option value="">All AMs</option></select>
-          <select id="aFilterPillar" class="field text-sm px-3 py-1.5"><option value="">All Pillars</option></select>
-          <select id="aFilterStage" class="field text-sm px-3 py-1.5"><option value="">All Stages</option></select>
-          <select id="aFilterQuarter" class="field text-sm px-3 py-1.5"><option value="">All Quarters</option></select>
-          <button id="aFilterClear" class="text-sm px-3 py-1.5 rounded-lg" style="color:var(--text-muted)"><i class="fa-solid fa-xmark mr-1"></i>Clear</button>
-          <span id="aFilterActive" class="text-xs" style="color:var(--text-faint)"></span>
-          <div class="flex-1"></div>
-          <button id="exportTrackerBtn" class="text-sm card px-3 py-1.5" style="color:var(--text)" title="Export every AM's strategy and 8-proof activities in the shared Sales Activity Tracker layout">
-            <i class="fa-solid fa-file-excel mr-1.5" style="color:#1e8e3e"></i>Export Tracker sheet
-          </button>
+        <div class="page-head">
+          <div><p class="page-title">Pipeline analytics</p><p class="page-sub">A briefing for the weekly meeting: coverage, pipeline, timing and what needs attention.</p></div>
+          <div class="page-actions">
+            <button id="exportTrackerBtn" class="btn-secondary" title="Export every account manager's strategy and activities in the shared Sales Activity Tracker layout"><i class="fa-solid fa-file-excel mr-1.5" style="color:#1e8e3e"></i>Export tracker sheet</button>
+          </div>
         </div>
-
-        <div class="flex flex-wrap items-center gap-1.5 mb-4 card elev p-1.5" style="width:fit-content">
-          <button data-atab="gap" class="atab-btn active">1. Gap &amp; Targets</button>
-          <button data-atab="breakdown" class="atab-btn">2. Pipeline Breakdown</button>
-          <button data-atab="framework" class="atab-btn">3. Execution Framework</button>
-          <button data-atab="strategy" class="atab-btn">4. Strategy</button>
-          <button data-atab="leaderboard" class="atab-btn">5. Leaderboard &amp; Summary</button>
+        <div class="an-bar">
+          <nav class="an-nav" aria-label="Sections">
+            <button type="button" data-go="coverage" class="on">Coverage</button><button type="button" data-go="pipeline">Pipeline</button><button type="button" data-go="timing">Timing</button><button type="button" data-go="attention">Attention</button><button type="button" data-go="team">Team</button>
+          </nav>
+          <div class="an-filters">
+            <select id="aFilterAM" class="field" aria-label="Account manager"><option value="">All AMs</option></select>
+            <select id="aFilterPillar" class="field" aria-label="Pillar"><option value="">All pillars</option></select>
+            <select id="aFilterStage" class="field" aria-label="Stage"><option value="">All stages</option></select>
+            <select id="aFilterQuarter" class="field" aria-label="Quarter"><option value="">All quarters</option></select>
+            <button id="aFilterClear" type="button" class="btn-secondary" style="display:none"><i class="fa-solid fa-xmark mr-1"></i>Clear</button>
+            <span id="aFilterActive" class="text-xs" style="color:var(--text-muted)"></span>
+          </div>
         </div>
-
-        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-5">
-          <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Opportunities</p><p id="kpiCount" class="stat-value">0</p></div>
-          <div class="stat-card" style="--stat-accent:var(--text)"><p class="stat-label">Pipeline (TCV)</p><p id="kpiValue" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:var(--primary)"><p class="stat-label">2026 Rev</p><p id="kpiRev2026" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:#0e8aa0"><p class="stat-label">Weighted</p><p id="kpiWeighted" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Avg Deal</p><p id="kpiAvg" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:var(--success)"><p class="stat-label">Closed Won</p><p id="kpiClosed" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:var(--danger)"><p class="stat-label">Blocked</p><p id="kpiBlocked" class="stat-value">0</p></div>
-        </div>
-
-        <div id="atab-gap" class="atab-pane">
-          <div class="card elev p-5 mb-4">
-            <div class="flex items-center justify-between mb-1 flex-wrap gap-2">
-              <p class="text-sm font-medium">Pipeline vs Account Manager Gap</p>
-              <span class="text-xs" style="color:var(--text-faint)">Gap = Target &minus; YTD actual &minus; FY26 recurring (no churn) &minus; 2026 pipeline</span>
-            </div>
+        <div id="anBody"></div>
+        <details class="card an-card mt-8">
+          <summary class="clickable text-sm font-semibold" style="color:var(--text)">Admin: import AM targets from the monthly workbook</summary>
+          <div class="mt-3">
             <div id="amTargetsImportWrap" class="flex flex-wrap items-center gap-2 mb-3" style="display:none">
               <input id="amTargetsImportFile" type="file" accept=".xlsx" class="text-xs" style="color:var(--text-muted)">
               <button id="amTargetsImportBtn" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-file-arrow-up mr-1"></i>Import Target/Actual/Recurring</button>
               <span class="text-xs" style="color:var(--text-faint)">Uses the same monthly &quot;PODS (2)&quot; workbook as Performance import.</span>
             </div>
             <p id="amTargetsImportResult" class="text-xs mb-3" style="color:var(--text-muted)"></p>
-            <p id="amTargetTeam" class="text-xs mb-3" style="color:var(--text-muted)"></p>
-            <div class="overflow-x-auto">
-              <table class="w-full text-sm" id="amGapTable">
-                <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
-                  <th class="text-left py-2">Account Manager</th>
-                  <th class="text-right py-2">Target</th>
-                  <th class="text-right py-2">YTD Actual</th>
-                  <th class="text-right py-2">Recurring FY26</th>
-                  <th class="text-right py-2">2026 Pipeline</th>
-                  <th class="text-right py-2">Covered</th>
-                  <th class="text-right py-2">Gap</th>
-                  <th class="text-left py-2 w-40">Coverage</th>
-                </tr></thead>
-                <tbody id="amGapBody"></tbody>
-              </table>
-            </div>
-            <p class="text-xs mt-3" style="color:var(--text-faint)">Enter each AM's target, YTD actual and FY26 recurring under <b>Settings &rarr; Account Manager Targets</b>. Recurring assumes no churn for the rest of FY 2026.</p>
+            <p class="text-xs" style="color:var(--text-muted)">Targets, YTD actual and recurring can also be typed in under Settings, Account Manager Targets.</p>
           </div>
-        </div>
-
-        <div id="atab-breakdown" class="atab-pane" style="display:none">
-          <p class="text-xs mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>Export Tracker sheet</b> produces one row per activity in the exact column order of the shared H2 2026 Sales Activity Tracker — paste straight into the <b>Tracker</b> sheet in OneDrive. Respects the Account Manager filter above.</p>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Account Manager</p><span class="text-xs" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartAM"></div></div>
-            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Strategic Pillar</p><span class="text-xs" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartPillar"></div></div>
-            <div class="card elev p-5"><p class="text-sm font-medium mb-3">Stage Distribution</p><div id="chartStage"></div></div>
-            <div class="card elev p-5"><p class="text-sm font-medium mb-3">Pipeline by Target Quarter</p><div id="chartQuarter"></div></div>
-            <div class="card elev p-5"><p class="text-sm font-medium mb-3">Top 8 Opportunities by TCV</p><div id="chartTop"></div></div>
-          </div>
-        </div>
-
-        <div id="atab-framework" class="atab-pane" style="display:none">
-          <div class="card elev p-5 mb-4">
-            <div class="flex items-center justify-between mb-1">
-              <p class="text-sm font-medium"><i class="fa-solid fa-list-check mr-1.5" style="color:var(--primary)"></i>Execution Framework &mdash; 8 Enterprise Proofs</p>
-              <span id="fwAvgLabel" class="text-xs" style="color:var(--text-faint)"></span>
-            </div>
-            <p class="text-xs mb-3" style="color:var(--text-muted)">How far each proof has progressed across the filtered opportunities. Click a proof to see which deals are stuck there.</p>
-            <div id="fwFunnel" class="space-y-2 mb-4"></div>
-            <p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Framework completion by Account Manager</p>
-            <div id="fwByAm" class="space-y-2"></div>
-            <div id="fwDrill" class="mt-3"></div>
-          </div>
-        </div>
-
-        <div id="atab-strategy" class="atab-pane" style="display:none">
-          <div class="card elev p-5 mb-4">
-            <div class="flex items-center justify-between mb-1">
-              <p class="text-sm font-medium"><i class="fa-solid fa-chess-knight mr-1.5" style="color:var(--primary)"></i>Strategy Coverage &mdash; How to Close</p>
-              <span id="strategyCoverPct" class="text-xs" style="color:var(--text-faint)"></span>
-            </div>
-            <p class="text-xs mb-3" style="color:var(--text-muted)">Which opportunities have a documented closing strategy. Click a deal to read it.</p>
-            <div id="strategyCoverBars" class="space-y-2 mb-4"></div>
-            <div id="strategyMissing" class="mb-3"></div>
-            <div id="strategyList" class="space-y-1"></div>
-          </div>
-        </div>
-
-        <div id="atab-leaderboard" class="atab-pane" style="display:none">
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-3">Account Manager Leaderboard</p>
-              <div class="overflow-x-auto"><table class="w-full text-sm">
-                <thead style="color:var(--text-muted)"><tr class="text-xs uppercase"><th class="text-left py-2">AM</th><th class="text-right py-2">Opps</th><th class="text-right py-2">Pipeline</th><th class="text-right py-2">Weighted</th><th class="text-right py-2">Avg %</th></tr></thead>
-                <tbody id="amLeaderboard"></tbody>
-              </table></div>
-            </div>
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-2"><i class="fa-solid fa-lightbulb mr-1.5" style="color:var(--warning)"></i>Management Summary</p>
-              <div id="managementSummary" class="text-sm leading-relaxed space-y-2" style="color:var(--text-muted)"></div>
-            </div>
-          </div>
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-1"><i class="fa-solid fa-calendar-check mr-1.5" style="color:var(--primary)"></i>Target PO Closed Date per AM</p>
-              <p class="text-xs mb-2" style="color:var(--text-faint)">Each AM's nearest upcoming target PO close date, across their opportunities.</p>
-              <div id="poRevByAm" class="space-y-0"></div>
-            </div>
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-1"><i class="fa-solid fa-triangle-exclamation mr-1.5" style="color:var(--warning)"></i>Missing PO / Revenue Close Dates</p>
-              <p class="text-xs mb-2" style="color:var(--text-faint)">Opportunities without a target PO closed date or target revenue collected date.</p>
-              <div id="poRevMissingList" class="space-y-0 max-h-72 overflow-y-auto"></div>
-            </div>
-          </div>
-        </div>
+        </details>
       </section>
 
       <!-- ============ ACCOUNT COVERAGE ============ -->
@@ -1563,9 +1531,6 @@
     </div>
     <div id="dealModalTabBar" class="px-6 pt-3 flex gap-1" style="border-bottom:1px solid var(--border)">
       <button type="button" id="mtabBtnDetails" class="modal-tab-btn active text-sm px-4 py-2" data-mtab="details">Opportunity Details</button>
-      <button type="button" id="mtabBtnFramework" class="modal-tab-btn text-sm px-4 py-2" data-mtab="framework">
-        Execution Framework <span id="mtabFwBadge" class="chip ml-1" style="color:var(--text-muted)">0/8</span>
-      </button>
       <button type="button" id="mtabBtnActionplan" class="modal-tab-btn text-sm px-4 py-2" data-mtab="actionplan">
         Action Plan <span id="mtabApBadge" class="chip ml-1" style="color:var(--text-muted)">0</span>
       </button>
@@ -1595,24 +1560,12 @@
         <label class="flex items-center gap-2 text-xs font-medium" style="color:var(--text-muted)"><input id="dealIsBlocked" type="checkbox"> This opportunity is blocked</label>
         <input id="dealBlockerDesc" type="text" placeholder="Describe the blocker..." class="field w-full mt-2 px-3 py-2 text-sm">
       </div>
+      <div>
+        <label class="block text-xs font-medium mb-1" style="color:var(--text-muted)">Strategy: how you will win and close this deal</label>
+        <textarea id="dealStrategy" rows="3" placeholder="e.g. Lock fixed partner price, secure HQ sponsor, run a 2-site pilot then scale, target sign-off by end of Q3..." class="field w-full px-3 py-2 text-sm" style="resize:vertical"></textarea>
+      </div>
       </div><!-- /details pane -->
 
-      <div id="mtab-framework" class="modal-tab-pane space-y-4" style="display:none">
-        <div class="rounded-lg p-3" style="border:1px solid var(--border)">
-          <label class="block text-xs font-medium mb-1" style="color:var(--text-muted)"><i class="fa-solid fa-chess-knight mr-1" style="color:var(--primary)"></i>Strategy &mdash; how you'll win &amp; close this deal</label>
-          <textarea id="dealStrategy" rows="3" placeholder="e.g. Lock fixed partner price, secure HQ sponsor, run a 2-site pilot then scale, target sign-off by end of Q3..." class="field w-full px-3 py-2 text-sm" style="resize:vertical"></textarea>
-          <p class="text-[10px] mt-1" style="color:var(--text-faint)">The overall play. The 8 Enterprise Proofs below are how you execute it, step by step.</p>
-        </div>
-
-        <div class="rounded-lg p-3" style="border:1px solid var(--border)">
-          <div class="flex items-center justify-between mb-1">
-            <p class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-list-check mr-1" style="color:var(--primary)"></i>8 Enterprise Proofs &mdash; execution framework</p>
-            <span id="proofsProgressLabel" class="text-xs" style="color:var(--text-faint)">0 / 8 complete</span>
-          </div>
-          <div class="w-full rounded-full h-1.5 mb-3" style="background:var(--surface-3)"><div id="proofsBar" class="h-1.5 rounded-full" style="width:0%;background:var(--primary)"></div></div>
-          <div id="proofsList" class="space-y-2"></div>
-        </div>
-      </div><!-- /framework pane -->
 
       <div id="mtab-actionplan" class="modal-tab-pane space-y-4" style="display:none">
         <div class="rounded-lg p-3" style="border:1px solid var(--border)">
@@ -1641,7 +1594,7 @@
             <p class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-calendar-days mr-1" style="color:var(--primary)"></i>Timeline Items</p>
             <span id="timelineItemsCount" class="chip" style="color:var(--text-faint)">0</span>
           </div>
-          <p class="text-[10px] mb-2" style="color:var(--text-faint)">Your own dated plan for this opportunity — independent of the Execution Framework, so you can note what's next without tying it to a specific proof. These are what drives the Timeline above.</p>
+          <p class="text-[10px] mb-2" style="color:var(--text-faint)">Your own dated plan for this opportunity — These are what drives the Timeline above.</p>
           <div id="timelineItemsList" class="space-y-2 mb-2"></div>
           <div class="flex gap-2 flex-wrap">
             <input id="newTimelineItemText" type="text" placeholder="What's the plan..." class="field flex-1 px-3 py-2 text-sm" style="min-width:160px">
@@ -1657,14 +1610,6 @@
           </div>
         </div>
 
-        <div class="rounded-lg p-3" style="border:1px solid var(--border)">
-          <div class="flex items-center justify-between mb-1">
-            <p class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-map mr-1" style="color:var(--primary)"></i>Planned execution steps</p>
-            <span id="plannedStepsCount" class="text-xs" style="color:var(--text-faint)">0 planned</span>
-          </div>
-          <p class="text-[10px] mb-2" style="color:var(--text-faint)">Every evidence entry across the 8 Enterprise Proofs currently marked <b>Planned</b> — what the team still has to do for this opportunity. Bump the status here as work moves along, or edit it from the Execution Framework tab. Shown for reference only — it no longer feeds the Timeline above.</p>
-          <div id="plannedStepsList" class="space-y-1.5"></div>
-        </div>
       </div><!-- /actionplan pane -->
 
       <div class="flex items-center justify-between gap-2 pt-2">
@@ -1843,17 +1788,6 @@ function normalizeTimelineItems(raw){
     return {text:String(legacy.action||'').trim(), date:String(legacy.due||'').slice(0,10), end:'', status:legacy.done?'done':'not_started'};
   }).filter(it=>it.text);
 }
-function proofProgress(proofs){
-  const p=normalizeProofs(proofs);
-  const applicable=Object.values(p).filter(v=>v.status!=='na');
-  if(!applicable.length) return 0;
-  return Math.round(applicable.filter(v=>v.status==='done').length/applicable.length*100);
-}
-function proofDoneCount(proofs){
-  const p=normalizeProofs(proofs);
-  return {done:Object.values(p).filter(v=>v.status==='done').length,
-          total:Object.values(p).filter(v=>v.status!=='na').length};
-}
 
 const CHART_COLORS = ['#0b5cd5','#0f7b4b','#d99a1b','#c62828','#12a4b8','#7b4fd6','#d1457f','#46627f'];
 const BASE_STAGE_COLORS = { 'Lead':'#7d8a9c','Prospecting':'#d99a1b','Negotiation':'#0b5cd5','Closed':'#0f7b4b','Blocked':'#c62828' };
@@ -1993,7 +1927,6 @@ async function enterApp(){
   // Admin/management get an AM picker on Weekly Plan (to review anyone's plan, or
   // "All Account Managers" for the full team); an AM only ever sees their own.
   document.getElementById('wpAmFilterWrap').style.display = (ROLE==='admin'||ROLE==='management') ? '' : 'none';
-  try { PROOF_FRAMEWORK = await api('/api/proof_framework'); } catch(e) { /* keep fallback */ }
   await loadConfig();
   await loadAMs();
   // An Account Manager lands focused on their own opportunities by default
@@ -2048,7 +1981,7 @@ function switchTab(tab){
   document.getElementById('metricStripWrap').style.display = tab==='tracker' ? '' : 'none';
   if(['tracker','management'].includes(tab)) updateMetrics();
   refreshNavGroups(tab);
-  if(tab==='analytics'){ switchAnalyticsTab('gap'); renderAnalytics(); }
+  if(tab==='analytics'){ renderAnalytics(); }
   if(tab==='settings') renderSettings();
   if(tab==='configuration') renderConfiguration();
   if(tab==='loginlogs') renderLoginLogs();
@@ -2450,29 +2383,6 @@ function openDetail(id){
       <div class="flex justify-between text-xs mb-1" style="color:var(--text-muted)"><span>Progress</span><span>${d.progress}%</span></div>
       <div class="w-full rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${d.progress}%;background:var(--primary)"></div></div>
     </div>
-    <div class="mb-4">
-      <div class="flex justify-between text-xs mb-2" style="color:var(--text-muted)"><span>Execution framework (8 Enterprise Proofs)</span><span>${proofDoneCount(d.proofs).done}/${proofDoneCount(d.proofs).total} · ${proofProgress(d.proofs)}%</span></div>
-      <div class="space-y-1.5">${PROOF_FRAMEWORK.map((p,i)=>{
-        const it=normalizeProofs(d.proofs)[p.key], m=PROOF_STATUS_META[it.status];
-        const overdue=it.status!=='done'&&it.status!=='na'&&it.due&&it.due<todayStr();
-        const ev=(it.entries||[]).map(e=>{
-          const em=ENTRY_STATUS_META[e.status]||ENTRY_STATUS_META.not_started;
-          return `<div class="flex items-start gap-1.5 text-xs pl-6" style="color:var(--text-muted)">
-            <i class="fa-solid ${em.icon} text-[9px] mt-0.5" style="color:${em.bg}"></i>
-            <span class="flex-1">${escapeHtml(e.text)}</span>
-            <span class="chip" style="color:${em.bg==='var(--surface-3)'?'var(--text-faint)':em.bg};font-size:9px;padding:1px 6px">${em.label}</span>
-            ${e.date?`<span style="color:var(--text-faint)">${fmtEntryDateRange(e)}</span>`:''}
-          </div>`;}).join('');
-        return `<div>
-          <div class="flex items-center gap-2 text-xs">
-            <span class="proof-num" style="background:${m.bg};color:${m.color};width:18px;height:18px;font-size:10px">${i+1}</span>
-            <span class="flex-1 truncate" style="color:${it.status==='na'?'var(--text-faint)':'var(--text)'}">${escapeHtml(p.name.replace('Proof of ',''))}</span>
-            ${it.due?`<span class="chip" style="color:${overdue?'var(--danger)':'var(--text-muted)'}">${it.due}</span>`:''}
-            <span class="text-[10px]" style="color:var(--text-muted);width:64px;text-align:right">${m.label}</span>
-          </div>
-          ${ev}
-        </div>`; }).join('')}</div>
-    </div>
     <div class="mb-4 rounded-lg p-3" style="background:var(--surface-2)">
       <p class="text-xs font-medium mb-1" style="color:var(--text)"><i class="fa-solid fa-chess-knight mr-1" style="color:var(--primary)"></i>Strategy — how to close</p>
       <p class="text-sm" style="color:${d.strategy?'var(--text-muted)':'var(--text-faint)'};white-space:pre-wrap">${d.strategy?escapeHtml(d.strategy):'No strategy captured yet.'}</p>
@@ -2590,13 +2500,13 @@ function openDealModal(id){
   timelineItemsDraft=normalizeTimelineItems(d?d.next_actions:[]);
   proofsDraft=normalizeProofs(d?d.proofs:{});
   renderTimelineItemsDraft();
-  renderProofsDraft();
+  updateActionPlanBadge();
   switchModalTab('details');
   openModal('dealModal');
 }
 document.getElementById('dealProgress').addEventListener('input',e=>document.getElementById('dealProgressLabel').textContent=e.target.value);
 
-/* ---------- Modal tabs: Details | Execution Framework ---------- */
+/* ---------- Modal tabs: Details | Action Plan ---------- */
 document.querySelectorAll('.modal-tab-btn').forEach(b=>b.addEventListener('click',()=>switchModalTab(b.dataset.mtab)));
 function switchModalTab(tab){
   document.querySelectorAll('.modal-tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.mtab===tab));
@@ -2604,99 +2514,9 @@ function switchModalTab(tab){
   document.getElementById('mtab-'+tab).style.display='';
 }
 
-/* ---------- 8 Enterprise Proofs editor ---------- */
-function renderProofsDraft(){
-  const list=document.getElementById('proofsList');
-  list.innerHTML=PROOF_FRAMEWORK.map((p,i)=>{
-    const it=proofsDraft[p.key]||{status:'not_started',entries:[],due:''};
-    const meta=PROOF_STATUS_META[it.status];
-    const entries=(it.entries||[]).map((e,ei)=>{
-      const em=ENTRY_STATUS_META[e.status]||ENTRY_STATUS_META.not_started;
-      return `
-      <div class="flex items-center gap-1.5">
-        <select data-key="${p.key}" data-ei="${ei}" class="pe-status field text-[10px] px-1 py-1" style="width:104px;background:${em.bg};color:${em.color};border-color:transparent">
-          ${Object.entries(ENTRY_STATUS_META).map(([v,m])=>`<option value="${v}" ${e.status===v?'selected':''}>${m.label}</option>`).join('')}
-        </select>
-        <input type="date" value="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-start field text-xs px-1.5 py-1" style="width:132px" title="Start date">
-        <span class="text-[10px]" style="color:var(--text-faint)">&rarr;</span>
-        <input type="date" value="${e.end||''}" min="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-end field text-xs px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
-        <input type="text" value="${escapeHtml(e.text)}" data-key="${p.key}" data-ei="${ei}" class="pe-text field flex-1 px-2 py-1 text-xs" placeholder="What was/will be done...">
-        <button type="button" data-key="${p.key}" data-ei="${ei}" class="pe-del" style="color:var(--text-faint)" title="Remove"><i class="fa-solid fa-xmark"></i></button>
-      </div>`;}).join('');
-    return `<div class="proof-row p-2.5">
-      <div class="flex items-center gap-2 mb-1.5">
-        <span class="proof-num" style="background:${meta.bg};color:${meta.color}">${i+1}</span>
-        <div class="flex-1 min-w-0">
-          <p class="text-sm font-medium truncate" style="color:var(--text)">${escapeHtml(p.name)}</p>
-          <p class="text-[10px] truncate" style="color:var(--text-faint)" title="${escapeHtml(p.description)}">${escapeHtml(p.description)}</p>
-        </div>
-        <select data-key="${p.key}" class="proof-status field text-xs px-2 py-1" style="width:118px">
-          ${Object.entries(PROOF_STATUS_META).map(([v,m])=>`<option value="${v}" ${it.status===v?'selected':''}>${m.label}</option>`).join('')}
-        </select>
-        <input type="date" value="${it.due||''}" data-key="${p.key}" class="proof-due field text-xs px-2 py-1" style="width:140px" title="Target date">
-      </div>
-      <div class="space-y-1 mb-1.5">${entries||`<p class="text-[10px]" style="color:var(--text-faint)">No evidence recorded yet — add what you have done (or plan to do) to fulfil this proof.</p>`}</div>
-      <div class="flex gap-1.5 items-center">
-        <input type="date" data-key="${p.key}" class="pe-new-start field text-xs px-1.5 py-1" style="width:132px" title="Start date">
-        <span class="text-[10px]" style="color:var(--text-faint)">&rarr;</span>
-        <input type="date" data-key="${p.key}" class="pe-new-end field text-xs px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
-        <input type="text" data-key="${p.key}" class="pe-new-text field flex-1 px-2 py-1 text-xs" placeholder="Add what you have done or plan to do for this proof...">
-        <button type="button" data-key="${p.key}" class="pe-add text-xs px-2.5 py-1 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button>
-      </div>
-    </div>`;
-  }).join('');
-  list.querySelectorAll('.proof-status').forEach(s=>s.addEventListener('change',e=>{ proofsDraft[e.target.dataset.key].status=e.target.value; renderProofsDraft(); }));
-  list.querySelectorAll('.proof-due').forEach(s=>s.addEventListener('change',e=>{ proofsDraft[e.target.dataset.key].due=e.target.value; }));
-  list.querySelectorAll('.pe-text').forEach(s=>s.addEventListener('input',e=>{ proofsDraft[e.target.dataset.key].entries[e.target.dataset.ei].text=e.target.value; }));
-  list.querySelectorAll('.pe-start').forEach(s=>s.addEventListener('change',e=>{ proofsDraft[e.target.dataset.key].entries[e.target.dataset.ei].date=e.target.value; renderProofsDraft(); }));
-  list.querySelectorAll('.pe-end').forEach(s=>s.addEventListener('change',e=>{ proofsDraft[e.target.dataset.key].entries[e.target.dataset.ei].end=e.target.value; }));
-  list.querySelectorAll('.pe-status').forEach(s=>s.addEventListener('change',e=>{ proofsDraft[e.target.dataset.key].entries[e.target.dataset.ei].status=e.target.value; renderProofsDraft(); }));
-  list.querySelectorAll('.pe-del').forEach(b=>b.addEventListener('click',e=>{ const t=e.currentTarget; proofsDraft[t.dataset.key].entries.splice(parseInt(t.dataset.ei),1); renderProofsDraft(); }));
-  const addEntry=(key,row)=>{
-    const txt=row.querySelector('.pe-new-text'), st=row.querySelector('.pe-new-start'), en=row.querySelector('.pe-new-end');
-    const v=txt.value.trim(); if(!v) return;
-    (proofsDraft[key].entries=proofsDraft[key].entries||[]).push({text:v,date:st.value||'',end:en.value||'',status:'not_started'});
-    renderProofsDraft();
-  };
-  list.querySelectorAll('.pe-add').forEach(b=>b.addEventListener('click',e=>addEntry(e.currentTarget.dataset.key,e.currentTarget.closest('.proof-row'))));
-  list.querySelectorAll('.pe-new-text').forEach(inp=>inp.addEventListener('keydown',e=>{
-    if(e.key==='Enter'){ e.preventDefault(); addEntry(e.target.dataset.key,e.target.closest('.proof-row')); }
-  }));
-  const c=proofDoneCount(proofsDraft), pct=proofProgress(proofsDraft);
-  document.getElementById('proofsProgressLabel').textContent=`${c.done} / ${c.total} complete (${pct}%)`;
-  document.getElementById('proofsBar').style.width=pct+'%';
-  document.getElementById('mtabFwBadge').textContent=`${c.done}/${c.total}`;
-  renderPlannedSteps();
-}
-
-/* Action Plan tab: every proof entry currently marked "Planned", across all 8 proofs */
-function renderPlannedSteps(){
-  const rows=[];
-  PROOF_FRAMEWORK.forEach((p,i)=>{
-    const it=proofsDraft[p.key]; if(!it) return;
-    (it.entries||[]).forEach((e,ei)=>{ if(e.status==='planned') rows.push({p,i,ei,e}); });
-  });
-  rows.sort((a,b)=>(a.e.date||'9999').localeCompare(b.e.date||'9999'));
-  const list=document.getElementById('plannedStepsList');
-  document.getElementById('plannedStepsCount').textContent=`${rows.length} planned`;
-  list.innerHTML = rows.map(({p,i,ei,e})=>`
-    <div class="flex items-center gap-2 rounded-lg px-3 py-2" style="background:var(--surface-2)">
-      <span class="chip" style="color:var(--text-muted)">${i+1}. ${escapeHtml(p.name.replace('Proof of ',''))}</span>
-      <span class="text-sm flex-1" style="color:var(--text)">${escapeHtml(e.text)}</span>
-      <span class="text-xs" style="color:var(--text-faint)">${e.date?fmtEntryDateRange(e):'no date'}</span>
-      <select class="ap-status field text-xs px-2 py-1" data-key="${p.key}" data-ei="${ei}" style="width:104px">
-        ${Object.entries(ENTRY_STATUS_META).map(([v,m])=>`<option value="${v}" ${e.status===v?'selected':''}>${m.label}</option>`).join('')}
-      </select>
-    </div>`).join('') || `<p class="text-xs" style="color:var(--text-faint)">Nothing planned yet — set an entry's status to Planned on the Execution Framework tab.</p>`;
-  list.querySelectorAll('.ap-status').forEach(s=>s.addEventListener('change',e=>{
-    proofsDraft[e.target.dataset.key].entries[e.target.dataset.ei].status=e.target.value; renderProofsDraft();
-  }));
-  updateActionPlanBadge();
-}
 function updateActionPlanBadge(){
-  const planned=Object.values(proofsDraft).reduce((s,it)=>s+(it.entries||[]).filter(e=>e.status==='planned').length,0);
   const openItems=timelineItemsDraft.filter(a=>a.status!=='done').length;
-  document.getElementById('mtabApBadge').textContent=String(planned+openItems);
+  document.getElementById('mtabApBadge').textContent=String(openItems);
 }
 
 const TIMELINE_TYPE_META = {
@@ -2893,15 +2713,11 @@ function renderManagement(){
   const recurring = amFilter ? (CONFIG.am_recurring||{})[amFilter]||0 : CONFIG.recurring_revenue||0;
   const pipeline = deals.reduce((s,d)=>s+(d.revenue_2026||0),0);
   const gap = Math.max(target-(achieved+recurring+pipeline),0);
-  const fwAvg = deals.length?Math.round(deals.reduce((s,d)=>s+proofProgress(d.proofs),0)/deals.length):0;
   document.getElementById('mgTarget').textContent=fmtIDR(target);
   document.getElementById('mgAchieved').textContent=fmtIDR(achieved);
   document.getElementById('mgRecurring').textContent=fmtIDR(recurring);
   document.getElementById('mgPipeline').textContent=fmtIDR(pipeline);
   document.getElementById('mgGap').textContent=fmtIDR(gap);
-  const fwEl=document.getElementById('mgFramework');
-  fwEl.textContent=fwAvg+'%';
-  fwEl.style.color = fwAvg>=60?'var(--success)':fwAvg>=30?'var(--warning)':'var(--danger)';
 
   // --- Blockers ---
   const blocked=deals.filter(d=>d.is_blocked).sort((a,b)=>b.estimated_value-a.estimated_value);
@@ -2920,17 +2736,11 @@ function renderManagement(){
       <p class="text-xs mt-1" style="color:var(--danger)">${escapeHtml(d.blocker_description||'Blocked — no detail given')}</p>
     </div>`).join('')||`<p class="text-xs" style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>No blockers right now.</p>`;
 
-  // --- Action points: overdue + next 30 days, from proofs and next actions ---
+  // --- Action points: overdue + next 30 days, from each deal's timeline items ---
   const horizon=new Date(); horizon.setDate(horizon.getDate()+30);
   const hStr=ymd(horizon);
   const items=[];
   deals.forEach(d=>{
-    const pr=normalizeProofs(d.proofs);
-    PROOF_FRAMEWORK.forEach((p,i)=>{ const it=pr[p.key];
-      if(it.status==='done'||it.status==='na'||!it.due) return;
-      if(it.due<=hStr){ const last=(it.entries||[]).slice(-1)[0];
-        items.push({due:it.due,label:`${i+1}. ${p.name.replace('Proof of ','')}${last?' — '+last.text:''}`,deal:d,proof:true}); }
-    });
     normalizeTimelineItems(d.next_actions).forEach(a=>{ if(a.status==='done'||!a.date) return;
       if(a.date<=hStr) items.push({due:a.date,label:a.text,deal:d,proof:false}); });
   });
@@ -4437,25 +4247,193 @@ document.getElementById('vtAccountForm').addEventListener('submit',async ev=>{
   }catch(e){ showToast(e.message,true); }
 });
 
-/* ================= ANALYTICS ================= */
+/* ================= ANALYTICS: a weekly briefing, top to bottom ================= */
 function analyticsDeals(){
   return ALL_DEALS.filter(d=>Object.entries(analyticsFilters).every(([k,v])=>!v||d[k]===v));
 }
 function syncAnalyticsFilterSelects(){
   Object.entries(AF_MAP).forEach(([id,field])=>{ const el=document.getElementById(id); if(el) el.value=analyticsFilters[field]||''; });
   const active=Object.entries(analyticsFilters).filter(([,v])=>v);
-  document.getElementById('aFilterActive').textContent = active.length ? `${active.length} filter${active.length>1?'s':''} active` : '';
+  document.getElementById('aFilterActive').textContent = active.length ? `${active.length} filter${active.length>1?'s':''} on` : '';
+  document.getElementById('aFilterClear').style.display = active.length ? '' : 'none';
 }
 function setDrill(field,value){ analyticsFilters[field]=value; renderAnalytics(); }
 Object.keys(AF_MAP).forEach(id=>document.getElementById(id).addEventListener('change',e=>{ analyticsFilters[AF_MAP[id]]=e.target.value; renderAnalytics(); }));
 document.getElementById('aFilterClear').addEventListener('click',()=>{ analyticsFilters={}; renderAnalytics(); });
 
-/* ---------- Analytics sub-tabs: Gap first, then breakdown detail ---------- */
-document.querySelectorAll('.atab-btn').forEach(b=>b.addEventListener('click',()=>switchAnalyticsTab(b.dataset.atab)));
-function switchAnalyticsTab(tab){
-  document.querySelectorAll('.atab-btn').forEach(b=>b.classList.toggle('active',b.dataset.atab===tab));
-  document.querySelectorAll('.atab-pane').forEach(p=>p.style.display=(p.id==='atab-'+tab)?'':'none');
+const AN_STALE_DAYS = 14;
+function anDaysSince(d){
+  const t=Date.parse(((d.updated_at||'').slice(0,19).replace(' ','T'))+'Z');
+  return isNaN(t)?0:Math.max(0,Math.floor((Date.now()-t)/864e5));
 }
+const anIsOpen = d => d.stage!=='Closed' && d.stage!=='Lead';
+const anPct = (v,t) => t>0?Math.round(v/t*100):0;
+const anBar = (pct,color) => `<span class="an-mini"><span style="width:${Math.max(0,Math.min(100,pct))}%;background:${color||'var(--primary)'}"></span></span>`;
+const anAmShort = n => escapeHtml((n||'—').split(' ')[0]);
+function anStatus(pct,hasTarget){
+  if(!hasTarget) return {cls:'', label:'No target', color:'var(--text-faint)'};
+  if(pct>=100) return {cls:'vt-ok', label:'Covered', color:'var(--success)'};
+  if(pct>=60) return {cls:'vt-warn', label:'Behind', color:'var(--warning)'};
+  return {cls:'vt-bad', label:'At risk', color:'var(--danger)'};
+}
+
+function anCoverageRows(ds){
+  const targets=CONFIG.am_targets||{}, ytd=CONFIG.am_achievements||{}, rec=CONFIG.am_recurring||{};
+  const rev={}; ds.filter(d=>d.stage!=='Lead').forEach(d=>{ const k=d.assigned_am||'—'; rev[k]=(rev[k]||0)+(d.revenue_2026||0); });
+  const amFilter=analyticsFilters.assigned_am;
+  const names=amFilter?[amFilter]:(AMS.length?AMS:Object.keys(rev));
+  return names.map(am=>{
+    const t=targets[am]||0, y=ytd[am]||0, r=rec[am]||0, p=rev[am]||0, covered=y+r+p;
+    return {am,t,y,r,p,covered,gap:Math.max(t-covered,0),pct:anPct(covered,t)};
+  });
+}
+
+function anSection(id,question,answer,inner){
+  return `<section class="an-sec" id="an-${id}" aria-labelledby="an-${id}-h">
+    <div class="an-sec-head"><h2 id="an-${id}-h">${question}</h2><p class="an-answer">${answer}</p></div>${inner}</section>`;
+}
+
+function renderAnalytics(){
+  const body=document.getElementById('anBody'); if(!body) return;
+  const ds=analyticsDeals();
+  if(!ALL_DEALS.length){ body.innerHTML=`<div class="card empty-state"><p class="empty-state-title">No opportunities yet</p><p class="empty-state-body">Add your first opportunity from the Tracker and the briefing will fill in.</p></div>`; syncAnalyticsFilterSelects(); return; }
+  const open=ds.filter(anIsOpen), leads=ds.filter(d=>d.stage==='Lead');
+  const pipelineDs=ds.filter(d=>d.stage!=='Lead');
+  const tcv=pipelineDs.reduce((s,d)=>s+d.estimated_value,0);
+  const rev26=pipelineDs.reduce((s,d)=>s+(d.revenue_2026||0),0);
+  const weighted=pipelineDs.reduce((s,d)=>s+d.estimated_value*d.progress/100,0);
+  const closed=ds.filter(d=>d.stage==='Closed').reduce((s,d)=>s+d.estimated_value,0);
+  const blocked=ds.filter(d=>d.is_blocked);
+  const stale=open.filter(d=>anDaysSince(d)>=AN_STALE_DAYS).sort((a,b)=>anDaysSince(b)-anDaysSince(a));
+  const noDates=open.filter(d=>!d.expected_po_date||!d.expected_revenue_date);
+  const noStrategy=open.filter(d=>!(d.strategy||'').trim()).sort((a,b)=>b.estimated_value-a.estimated_value);
+
+  /* ---- coverage ---- */
+  const rows=anCoverageRows(ds), withT=rows.filter(r=>r.t>0);
+  const sT=rows.reduce((s,r)=>s+r.t,0), sY=rows.reduce((s,r)=>s+r.y,0), sR=rows.reduce((s,r)=>s+r.r,0), sP=rows.reduce((s,r)=>s+r.p,0);
+  const sCov=sY+sR+sP, sGap=Math.max(sT-sCov,0), teamPct=anPct(sCov,sT);
+  const behind=withT.filter(r=>r.pct<100);
+  const tone=!sT?'var(--text)':teamPct>=100?'var(--success)':teamPct>=60?'var(--warning)':'var(--danger)';
+  const verdict=!sT
+    ? `Set each account manager's FY target in Settings to see how well the pipeline covers it.`
+    : `<b style="color:${tone}">${teamPct}%</b> of the full-year target is covered. ${behind.length?`<b>${behind.length} of ${withT.length}</b> account managers are behind, and `:'Every account manager with a target is covered, and '}${sGap>0?`<b>${fmtIDR(sGap)}</b> is still to find.`:'the team is fully covered.'}`;
+  const concerns=[
+    blocked.length?`<a href="#an-attention" data-go="attention" class="an-concern an-bad">${blocked.length} blocked</a>`:'',
+    stale.length?`<a href="#an-attention" data-go="attention" class="an-concern an-warn">${stale.length} not updated in ${AN_STALE_DAYS}+ days</a>`:'',
+    noDates.length?`<a href="#an-attention" data-go="attention" class="an-concern an-warn">${noDates.length} missing PO or revenue dates</a>`:'',
+  ].join('');
+  const stat=(label,val,hint)=>`<div class="an-stat"><p class="an-stat-label">${label}</p><p class="an-stat-val">${val}</p><p class="an-stat-hint">${hint}</p></div>`;
+  const head=`<div class="card an-verdict">
+      <p class="an-verdict-text">${verdict}</p>
+      ${concerns?`<div class="an-concerns">${concerns}</div>`:`<div class="an-concerns"><span class="an-concern an-ok"><i class="fa-solid fa-circle-check"></i> Nothing blocked, stale or missing dates</span></div>`}
+      <div class="an-stats">
+        ${stat('Pipeline (TCV)',fmtIDR(tcv),`${pipelineDs.filter(anIsOpen).length} open opportunities`)}
+        ${stat('2026 revenue',fmtIDR(rev26),'realizable this year')}
+        ${stat('Weighted forecast',fmtIDR(weighted),'TCV × progress')}
+        ${stat('Closed won',fmtIDR(closed),`${ds.filter(d=>d.stage==='Closed').length} deals`)}
+        ${stat('Average deal',fmtIDR(pipelineDs.length?tcv/pipelineDs.length:0),leads.length?`${leads.length} lead${leads.length>1?'s':''} not counted`:'per opportunity')}
+      </div></div>`;
+
+  const sorted=rows.slice().sort((a,b)=>(a.t>0?a.pct:999)-(b.t>0?b.pct:999));
+  const legend=`<div class="an-legend"><span><i class="seg-ach"></i>Achieved</span><span><i class="seg-rec"></i>Recurring</span><span><i class="seg-pipe"></i>2026 pipeline</span><span><i class="an-gapdot"></i>Still to find</span></div>`;
+  const covRow=(r,total)=>{
+    const st=anStatus(r.pct,r.t>0), w=v=>r.t>0?Math.min(100,v/r.t*100):0;
+    return `<div class="an-cov-row${total?' an-cov-total':''}">
+      <div class="an-cov-name">${total?'Team':escapeHtml(r.am)}</div>
+      <div class="an-cov-bar" role="img" aria-label="${escapeHtml(r.am)} coverage ${r.pct}%">
+        <span class="seg-ach" style="width:${w(r.y)}%" title="Achieved: ${fmtIDR(r.y)}"></span><span class="seg-rec" style="width:${w(r.r)}%" title="Recurring: ${fmtIDR(r.r)}"></span><span class="seg-pipe" style="width:${w(r.p)}%" title="2026 pipeline: ${fmtIDR(r.p)}"></span>
+      </div>
+      <div class="an-cov-num"><b>${r.t>0?r.pct+'%':'–'}</b><span>${r.t>0?`of ${fmtIDR(r.t)}`:'no target set'}</span></div>
+      <div class="an-cov-gap">${r.t>0?(r.gap>0?`<span style="color:${st.color}">${fmtIDR(r.gap)}</span> to find`:'<span style="color:var(--success)">Covered</span>'):''}</div>
+      <div class="an-cov-st"><span class="vt-chip ${st.cls}">${st.label}</span></div></div>`;
+  };
+  const coverage=anSection('coverage','Are we on track to target?',
+    sT?`Covered ${fmtIDR(sCov)} of ${fmtIDR(sT)}. Worst first.`:'No targets set yet.',
+    `<div class="card an-card">${legend}${covRow({am:'Team',t:sT,y:sY,r:sR,p:sP,covered:sCov,gap:sGap,pct:teamPct},true)}${sorted.map(r=>covRow(r,false)).join('')}</div>`);
+
+  /* ---- pipeline ---- */
+  const stages=stageList().slice(); ds.forEach(d=>{ if(!stages.includes(d.stage)) stages.push(d.stage); });
+  const sd=stages.map(st=>{ const l=ds.filter(d=>d.stage===st); const stl=l.filter(d=>anIsOpen(d)&&anDaysSince(d)>=AN_STALE_DAYS);
+    return {st,n:l.length,v:l.reduce((s,d)=>s+d.estimated_value,0),prog:l.length?Math.round(l.reduce((s,d)=>s+d.progress,0)/l.length):0,stale:stl.length,blocked:l.filter(d=>d.is_blocked).length}; });
+  const maxV=Math.max(1,...sd.map(x=>x.v));
+  const worst=sd.filter(x=>x.stale>0).sort((a,b)=>b.stale-a.stale)[0];
+  const pipeAns=worst?`${worst.st} is where deals sit: ${worst.stale} of ${worst.n} not updated in ${AN_STALE_DAYS}+ days.`:`Every open deal was updated in the last ${AN_STALE_DAYS} days.`;
+  const strip=`<div class="an-stages">${sd.map((x,i)=>`<button type="button" class="an-stage${analyticsFilters.stage===x.st?' on':''}" data-stage="${escapeHtml(x.st)}" aria-label="Filter to ${escapeHtml(x.st)}">
+      <span class="an-stage-name"><span class="stage-dot" style="background:${stageColor(x.st)}"></span>${escapeHtml(x.st)}<em>${x.n}</em></span>
+      <span class="an-stage-val">${fmtIDR(x.v)}</span>
+      ${anBar(x.v/maxV*100,stageColor(x.st))}
+      <span class="an-stage-meta">${x.n?`avg ${x.prog}% progress`:'empty'}</span>
+      <span class="an-stage-meta" style="color:${x.stale?'var(--warning)':'var(--text-faint)'}">${x.stale?`${x.stale} not updated`:(x.n?'all current':'')}${x.blocked?` · ${x.blocked} blocked`:''}</span></button>`).join('')}</div>`;
+  const byPillar={}; pipelineDs.forEach(d=>{ const k=d.strategic_pillar||'—'; byPillar[k]=(byPillar[k]||0)+d.estimated_value; });
+  const pl=Object.entries(byPillar).sort((a,b)=>b[1]-a[1]), maxP=Math.max(1,...pl.map(x=>x[1]));
+  const top=pipelineDs.filter(anIsOpen).sort((a,b)=>b.estimated_value-a.estimated_value).slice(0,8);
+  const mix=`<div class="an-two">
+      <div class="card an-card"><p class="an-card-title">Where the value sits, by pillar</p>${pl.map(([k,v])=>`<button type="button" class="an-rank" data-pillar="${escapeHtml(k)}"><span class="an-rank-name">${escapeHtml(k)}</span>${anBar(v/maxP*100,'var(--primary)')}<span class="an-rank-val">${fmtIDR(v)} <small>· ${anPct(v,tcv)}%</small></span></button>`).join('')||'<p class="an-empty">No data</p>'}</div>
+      <div class="card an-card"><p class="an-card-title">Largest open opportunities</p>${top.map((d,i)=>`<button type="button" class="an-deal" data-deal="${d.id}"><span class="an-deal-n">${i+1}</span><span class="an-deal-main"><b>${escapeHtml(d.deal_name)}</b><small>${escapeHtml(d.customer||'')} · ${anAmShort(d.assigned_am)}</small></span><span class="an-deal-side"><b>${fmtIDR(d.estimated_value)}</b>${anBar(d.progress,stageColor(d.stage))}</span></button>`).join('')||'<p class="an-empty">No open opportunities</p>'}</div></div>`;
+  const pipeline=anSection('pipeline','Where is the pipeline stuck?',pipeAns,strip+mix);
+
+  /* ---- timing ---- */
+  const QORDER=['Q3 2026','Q4 2026','Q3-Q4 2026','H2 2026'];
+  const byQ={}; pipelineDs.forEach(d=>{ const k=d.target_quarter||'No quarter'; (byQ[k]=byQ[k]||{v:0,r:0,n:0}); byQ[k].v+=d.estimated_value; byQ[k].r+=(d.revenue_2026||0); byQ[k].n++; });
+  const qKeys=Object.keys(byQ).sort((a,b)=>{ const ia=QORDER.indexOf(a), ib=QORDER.indexOf(b); return (ia<0?99:ia)-(ib<0?99:ib); });
+  const maxQ=Math.max(1,...qKeys.map(k=>byQ[k].v));
+  const byM={}; let noPO=0, noPOv=0;
+  pipelineDs.filter(anIsOpen).forEach(d=>{ if(!d.expected_po_date){ noPO++; noPOv+=d.estimated_value; return; } const k=d.expected_po_date.slice(0,7); (byM[k]=byM[k]||{v:0,n:0}); byM[k].v+=d.estimated_value; byM[k].n++; });
+  const mKeys=Object.keys(byM).sort(), maxM=Math.max(1,noPOv,...mKeys.map(k=>byM[k].v));
+  const mLabel=k=>{ const [y,m]=k.split('-'); return new Date(+y,+m-1,1).toLocaleString('en',{month:'short',year:'numeric'}); };
+  const next=mKeys[0];
+  const timeAns=next?`First expected PO: ${mLabel(next)} (${byM[next].n} deal${byM[next].n>1?'s':''}, ${fmtIDR(byM[next].v)}).${noPO?` ${noPO} open deal${noPO>1?'s':''} have no PO date.`:''}`:(noPO?`${noPO} open deals have no PO date yet.`:'No open deals.');
+  const timing=anSection('timing','When will revenue land?',timeAns,`<div class="an-two">
+      <div class="card an-card"><p class="an-card-title">By target quarter</p>${qKeys.map(k=>`<button type="button" class="an-rank" data-quarter="${escapeHtml(k)}"><span class="an-rank-name">${escapeHtml(k)}</span>${anBar(byQ[k].v/maxQ*100,'var(--primary)')}<span class="an-rank-val">${fmtIDR(byQ[k].v)}</span></button>`).join('')||'<p class="an-empty">No data</p>'}<p class="an-note">Revenue realizable in 2026 across these: <b>${fmtIDR(rev26)}</b></p></div>
+      <div class="card an-card"><p class="an-card-title">Expected PO, by month</p>${mKeys.map(k=>`<div class="an-rank"><span class="an-rank-name">${mLabel(k)}</span>${anBar(byM[k].v/maxM*100,'var(--success)')}<span class="an-rank-val">${fmtIDR(byM[k].v)} <small>· ${byM[k].n}</small></span></div>`).join('')}${noPO?`<div class="an-rank"><span class="an-rank-name" style="color:var(--warning)">No PO date</span>${anBar(noPOv/maxM*100,'var(--warning)')}<span class="an-rank-val">${fmtIDR(noPOv)} <small>· ${noPO}</small></span></div>`:''}${!mKeys.length&&!noPO?'<p class="an-empty">No open deals</p>':''}</div></div>`);
+
+  /* ---- attention ---- */
+  const q=(icon,title,list,val,render,tone,empty)=>`<div class="card an-card an-queue">
+      <div class="an-queue-head"><span class="an-queue-ico" style="color:${tone};background:color-mix(in srgb, ${tone} 12%, var(--surface))"><i class="fa-solid ${icon}"></i></span><div><p class="an-card-title" style="margin:0">${title}</p><p class="an-note" style="margin:0">${list.length?`${fmtIDR(val)} at stake`:empty}</p></div><span class="vt-chip ${list.length?(tone==='var(--danger)'?'vt-bad':'vt-warn'):'vt-ok'}">${list.length}</span></div>
+      ${list.slice(0,5).map(render).join('')}${list.length>5?`<p class="an-note">+ ${list.length-5} more, open the Tracker to see all.</p>`:''}</div>`;
+  const item=(d,right)=>`<button type="button" class="an-deal an-deal-s" data-deal="${d.id}"><span class="an-deal-main"><b>${escapeHtml(d.deal_name)}</b><small>${escapeHtml(d.customer||'')} · ${anAmShort(d.assigned_am)}</small></span><span class="an-deal-side"><small>${right}</small></span></button>`;
+  const sumV=l=>l.reduce((s,d)=>s+d.estimated_value,0);
+  const attention=anSection('attention','What needs attention?',
+    (blocked.length+stale.length+noDates.length+noStrategy.length)?'Work through these before the Monday meeting.':'Nothing needs attention right now.',
+    `<div class="an-queues">
+      ${q('fa-ban','Blocked',blocked,sumV(blocked),d=>item(d,escapeHtml((d.blocker_description||'Blocked').slice(0,48))),'var(--danger)','Nothing blocked')}
+      ${q('fa-clock-rotate-left',`Not updated in ${AN_STALE_DAYS}+ days`,stale,sumV(stale),d=>item(d,`${anDaysSince(d)} days ago`),'var(--warning)','All deals are current')}
+      ${q('fa-calendar-xmark','Missing PO or revenue date',noDates,sumV(noDates),d=>item(d,[!d.expected_po_date?'PO':'',!d.expected_revenue_date?'revenue':''].filter(Boolean).join(' + ')+' date'),'var(--warning)','All dates set')}
+      ${q('fa-chess-knight','No closing strategy',noStrategy,sumV(noStrategy),d=>item(d,fmtIDR(d.estimated_value)),'var(--warning)','Every deal has a strategy')}
+    </div>`);
+
+  /* ---- team ---- */
+  const tm={}; pipelineDs.forEach(d=>{ const k=d.assigned_am||'—'; (tm[k]=tm[k]||{n:0,v:0,w:0,p:0,b:0,s:0}); const x=tm[k]; x.n++; x.v+=d.estimated_value; x.w+=d.estimated_value*d.progress/100; x.p+=d.progress; if(d.is_blocked) x.b++; if(anIsOpen(d)&&anDaysSince(d)>=AN_STALE_DAYS) x.s++; });
+  const covBy={}; rows.forEach(r=>covBy[r.am]=r);
+  const team=Object.entries(tm).sort((a,b)=>b[1].v-a[1].v);
+  const teamTbl=anSection('team','How is each account manager doing?','Pipeline, forecast and hygiene side by side.',
+    `<div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th>Account manager</th><th class="r">Opps</th><th class="r">Pipeline (TCV)</th><th class="r">Weighted</th><th class="r">Avg progress</th><th class="r">Blocked</th><th class="r">Not updated</th><th>Target coverage</th></tr></thead><tbody>
+      ${team.map(([am,x])=>{ const c=covBy[am], st=c?anStatus(c.pct,c.t>0):anStatus(0,false);
+        return `<tr><td><b>${escapeHtml(am)}</b></td><td class="r">${x.n}</td><td class="r">${fmtIDR(x.v)}</td><td class="r">${fmtIDR(x.w)}</td><td class="r">${Math.round(x.p/x.n)}%</td><td class="r" style="color:${x.b?'var(--danger)':'var(--text-faint)'}">${x.b||'–'}</td><td class="r" style="color:${x.s?'var(--warning)':'var(--text-faint)'}">${x.s||'–'}</td><td><span class="an-covcell">${c&&c.t>0?anBar(c.pct,st.color):''}<span class="vt-chip ${st.cls}">${c&&c.t>0?c.pct+'%':'No target'}</span></span></td></tr>`; }).join('')||'<tr><td colspan="8" class="an-empty">No data</td></tr>'}
+      </tbody></table></div></div>`);
+
+  body.innerHTML=head+coverage+pipeline+timing+attention+teamTbl;
+  body.querySelectorAll('[data-go]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); anGo(a.dataset.go); }));
+  body.querySelectorAll('.an-stage').forEach(b=>b.addEventListener('click',()=>setDrill('stage',analyticsFilters.stage===b.dataset.stage?'':b.dataset.stage)));
+  body.querySelectorAll('[data-pillar]').forEach(b=>b.addEventListener('click',()=>setDrill('strategic_pillar',b.dataset.pillar)));
+  body.querySelectorAll('[data-quarter]').forEach(b=>b.addEventListener('click',()=>setDrill('target_quarter',b.dataset.quarter)));
+  body.querySelectorAll('[data-deal]').forEach(b=>b.addEventListener('click',()=>openDetail(parseInt(b.dataset.deal))));
+  syncAnalyticsFilterSelects();
+}
+function anGo(id){
+  const el=document.getElementById('an-'+id); if(!el) return;
+  el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+}
+document.querySelectorAll('.an-nav [data-go]').forEach(b=>b.addEventListener('click',()=>anGo(b.dataset.go)));
+(function(){
+  const main=document.getElementById('mainContent'); let q=false;
+  main.addEventListener('scroll',()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false;
+    if(!document.getElementById('tab-analytics').classList.contains('active')) return;
+    let cur='coverage'; document.querySelectorAll('#anBody .an-sec').forEach(s=>{ if(s.getBoundingClientRect().top<170) cur=s.id.replace('an-',''); });
+    if(main.scrollTop+main.clientHeight>=main.scrollHeight-6) cur='team';
+    document.querySelectorAll('.an-nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===cur)); }); },{passive:true});
+})();
+
 
 /* ---------- Account Coverage data (feeds Accounts & Visits and the Revenue Overview context) ---------- */
 async function loadAccountCoverage(){ try{ const d=await api('/api/account_coverage'); COVERAGE=d.accounts||[]; }catch(e){ COVERAGE=[]; } }
@@ -4475,198 +4453,6 @@ function resolveColor(c){
   return c;
 }
 
-function renderAnalytics(){
-  const ds=analyticsDeals();
-  const total=ds.length, value=ds.reduce((s,d)=>s+d.estimated_value,0);
-  const rev2026=ds.reduce((s,d)=>s+(d.revenue_2026||0),0);
-  const weighted=ds.reduce((s,d)=>s+d.estimated_value*d.progress/100,0);
-  const closed=ds.filter(d=>d.stage==='Closed').reduce((s,d)=>s+d.estimated_value,0);
-  const blocked=ds.filter(d=>d.is_blocked).length;
-  document.getElementById('kpiCount').textContent=total;
-  document.getElementById('kpiValue').textContent=fmtIDR(value);
-  document.getElementById('kpiRev2026').textContent=fmtIDR(rev2026);
-  document.getElementById('kpiWeighted').textContent=fmtIDR(weighted);
-  document.getElementById('kpiAvg').textContent=fmtIDR(total?value/total:0);
-  document.getElementById('kpiClosed').textContent=fmtIDR(closed);
-  document.getElementById('kpiBlocked').textContent=blocked;
-
-  const byAM=groupSum(ds,'assigned_am'), byPillar=groupSum(ds,'strategic_pillar');
-  const byQuarter=groupSum(ds,'target_quarter');
-  const stageCounts={}; ds.forEach(d=>stageCounts[d.stage]=(stageCounts[d.stage]||0)+1);
-
-  chartBar('chartAM', byAM, 'assigned_am');
-  chartBar('chartPillar', byPillar, 'strategic_pillar');
-  chartBar('chartQuarter', byQuarter, 'target_quarter');
-  chartDonut('chartStage', stageCounts);
-  chartTopH('chartTop', ds);
-
-  renderAmTargetChart(ds);
-  renderFrameworkAnalytics(ds);
-  renderStrategyPlaybook(ds);
-  renderLeaderboard(ds);
-  renderSummary(ds,total,value,weighted,closed,blocked);
-  renderPoRevSummary(ds);
-  syncAnalyticsFilterSelects();
-}
-
-function groupSum(ds,field){ const o={}; ds.forEach(d=>o[d[field]||'—']=(o[d[field]||'—']||0)+d.estimated_value); return o; }
-
-/* Execution framework analytics: proof-by-proof funnel + per-AM completion */
-function renderFrameworkAnalytics(ds){
-  const funnel=document.getElementById('fwFunnel');
-  if(!ds.length){
-    funnel.innerHTML=`<p class="text-xs" style="color:var(--text-faint)">No opportunities match the current filters.</p>`;
-    document.getElementById('fwByAm').innerHTML=''; document.getElementById('fwDrill').innerHTML='';
-    document.getElementById('fwAvgLabel').textContent=''; return;
-  }
-  const avg=Math.round(ds.reduce((s,d)=>s+proofProgress(d.proofs),0)/ds.length);
-  document.getElementById('fwAvgLabel').innerHTML=`portfolio average <b style="color:${avg>=60?'var(--success)':avg>=30?'var(--warning)':'var(--danger)'}">${avg}%</b> complete`;
-
-  funnel.innerHTML=PROOF_FRAMEWORK.map((p,i)=>{
-    const c={done:0,in_progress:0,not_started:0,na:0};
-    ds.forEach(d=>{ c[normalizeProofs(d.proofs)[p.key].status]++; });
-    const total=ds.length, w=v=>total?v/total*100:0;
-    const active=fwDrillKey===p.key;
-    return `<div class="fw-proof clickable" data-key="${p.key}" title="Click to see deals not yet done at this proof">
-      <div class="flex items-center gap-2 mb-0.5">
-        <span class="proof-num" style="background:${c.done===total?'var(--success)':'var(--surface-3)'};color:${c.done===total?'#fff':'var(--text-muted)'};width:18px;height:18px;font-size:10px">${i+1}</span>
-        <span class="text-xs flex-1" style="color:${active?'var(--primary)':'var(--text)'};font-weight:${active?'600':'400'}">${escapeHtml(p.name)}</span>
-        <span class="text-xs" style="color:var(--text-muted)">${c.done} done · ${c.in_progress} in progress · ${c.not_started} not started${c.na?` · ${c.na} n/a`:''}</span>
-      </div>
-      <div class="w-full rounded-full overflow-hidden flex" style="height:8px;background:var(--surface-3)">
-        <div style="width:${w(c.done)}%;background:var(--success)"></div>
-        <div style="width:${w(c.in_progress)}%;background:var(--primary)"></div>
-        <div style="width:${w(c.na)}%;background:var(--surface-2)"></div>
-      </div>
-    </div>`;
-  }).join('');
-  funnel.querySelectorAll('.fw-proof').forEach(el=>el.addEventListener('click',()=>{
-    fwDrillKey = fwDrillKey===el.dataset.key ? null : el.dataset.key;
-    renderFrameworkAnalytics(ds);
-  }));
-
-  // Per-AM framework completion
-  const byAM={};
-  ds.forEach(d=>{ const k=d.assigned_am||'—'; (byAM[k]=byAM[k]||[]).push(proofProgress(d.proofs)); });
-  document.getElementById('fwByAm').innerHTML=Object.keys(byAM).sort().map(am=>{
-    const arr=byAM[am], p=Math.round(arr.reduce((s,v)=>s+v,0)/arr.length);
-    const color=p>=60?'var(--success)':p>=30?'var(--warning)':'var(--danger)';
-    return `<div class="flex items-center gap-3">
-      <span class="text-xs" style="color:var(--text);width:130px">${escapeHtml(am)}</span>
-      <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${p}%;background:${color}"></div></div>
-      <span class="text-xs" style="color:var(--text-muted);width:76px;text-align:right">${arr.length} opps · <b style="color:${color}">${p}%</b></span>
-    </div>`;
-  }).join('');
-
-  // Drill-down: which deals are stuck at the selected proof
-  const drill=document.getElementById('fwDrill');
-  if(!fwDrillKey){ drill.innerHTML=''; return; }
-  const meta=PROOF_FRAMEWORK.find(p=>p.key===fwDrillKey);
-  const stuck=ds.filter(d=>['not_started','in_progress'].includes(normalizeProofs(d.proofs)[fwDrillKey].status))
-                .sort((a,b)=>b.estimated_value-a.estimated_value);
-  drill.innerHTML=`<div class="rounded-lg p-3" style="background:var(--surface-2)">
-    <div class="flex items-center justify-between mb-2">
-      <p class="text-xs font-medium" style="color:var(--text)">${escapeHtml(meta.name)} — ${stuck.length} opportunity(ies) not yet done</p>
-      <button id="fwDrillClear" class="text-xs" style="color:var(--primary)">Clear</button>
-    </div>
-    <p class="text-xs mb-2" style="color:var(--text-faint)">${escapeHtml(meta.description)}</p>
-    ${stuck.slice(0,10).map(d=>{ const it=normalizeProofs(d.proofs)[fwDrillKey];
-      return `<div class="fw-drill-row clickable flex items-center gap-2 text-xs py-1" data-deal="${d.id}">
-        <span class="flex-1 truncate" style="color:var(--text)">${escapeHtml(d.deal_name)}</span>
-        <span class="chip" style="color:var(--text-muted)">${escapeHtml((d.assigned_am||'').split(' ')[0])}</span>
-        <span style="color:var(--text-muted);width:74px;text-align:right">${fmtIDR(d.estimated_value)}</span>
-        <span class="chip" style="color:${it.status==='in_progress'?'var(--primary)':'var(--text-faint)'}">${PROOF_STATUS_META[it.status].label}</span>
-      </div>`; }).join('')||`<p class="text-xs" style="color:var(--success)">All done at this proof.</p>`}
-    ${stuck.length>10?`<p class="text-xs mt-1" style="color:var(--text-faint)">+${stuck.length-10} more</p>`:''}
-  </div>`;
-  const clr=document.getElementById('fwDrillClear');
-  if(clr) clr.addEventListener('click',()=>{ fwDrillKey=null; renderFrameworkAnalytics(ds); });
-  drill.querySelectorAll('.fw-drill-row').forEach(r=>r.addEventListener('click',()=>openDetail(parseInt(r.dataset.deal))));
-}
-
-/* Strategy coverage: which deals have a documented how-to-close (scannable, expandable) */
-function renderStrategyPlaybook(ds){
-  const withS=ds.filter(d=>(d.strategy||'').trim());
-  const without=ds.filter(d=>!(d.strategy||'').trim());
-  const pct=ds.length?Math.round(withS.length/ds.length*100):0;
-  const valAll=ds.reduce((s,d)=>s+d.estimated_value,0);
-  const valWith=withS.reduce((s,d)=>s+d.estimated_value,0);
-  document.getElementById('strategyCoverPct').innerHTML=
-    ds.length?`${withS.length}/${ds.length} documented (${pct}%) &middot; ${fmtIDR(valWith)} of ${fmtIDR(valAll)} covered`:'';
-
-  // Per-AM coverage bars
-  const byAM={};
-  ds.forEach(d=>{ const k=d.assigned_am||'—'; (byAM[k]=byAM[k]||{tot:0,has:0}); byAM[k].tot++; if((d.strategy||'').trim()) byAM[k].has++; });
-  document.getElementById('strategyCoverBars').innerHTML=Object.keys(byAM).sort().map(am=>{
-    const x=byAM[am], p=x.tot?Math.round(x.has/x.tot*100):0;
-    const color=p>=80?'var(--success)':p>=40?'var(--warning)':'var(--danger)';
-    return `<div class="flex items-center gap-3">
-      <span class="text-xs" style="color:var(--text);width:130px">${escapeHtml(am)}</span>
-      <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${p}%;background:${color}"></div></div>
-      <span class="text-xs" style="color:var(--text-muted);width:92px;text-align:right">${x.has}/${x.tot} &middot; <b style="color:${color}">${p}%</b></span>
-    </div>`;
-  }).join('')||`<p class="text-xs" style="color:var(--text-faint)">No opportunities match the current filters.</p>`;
-
-  // Deals still missing a strategy (actionable for management)
-  document.getElementById('strategyMissing').innerHTML = without.length
-    ? `<div class="rounded-lg px-3 py-2" style="background:var(--danger-soft)">
-         <p class="text-xs font-medium mb-1" style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${without.length} opportunity(ies) still have no strategy (${fmtIDR(without.reduce((s,d)=>s+d.estimated_value,0))})</p>
-         <p class="text-xs" style="color:var(--text-muted)">${without.sort((a,b)=>b.estimated_value-a.estimated_value).slice(0,6).map(d=>escapeHtml(d.deal_name)+' ('+escapeHtml((d.assigned_am||'').split(' ')[0])+')').join(' &middot; ')}${without.length>6?' &hellip;':''}</p>
-       </div>` : '';
-
-  // Documented strategies — one collapsed line each, click to read
-  document.getElementById('strategyList').innerHTML=withS
-    .sort((a,b)=>b.estimated_value-a.estimated_value)
-    .map(d=>`<details class="rounded-lg" style="background:var(--surface-2)">
-        <summary class="clickable px-3 py-2 text-sm flex items-center gap-2" style="color:var(--text);list-style:none">
-          <i class="fa-solid fa-chevron-right text-[10px]" style="color:var(--text-faint)"></i>
-          <span class="font-medium">${escapeHtml(d.deal_name)}</span>
-          <span class="text-xs" style="color:var(--text-muted)">${escapeHtml(d.customer)}</span>
-          <span class="flex-1"></span>
-          <span class="chip" style="color:var(--text-muted)">${escapeHtml((d.assigned_am||'').split(' ')[0])}</span>
-          <span class="text-xs" style="color:var(--text-muted)">${fmtIDR(d.estimated_value)}</span>
-        </summary>
-        <p class="px-3 pb-3 text-sm" style="color:var(--text-muted);white-space:pre-wrap">${escapeHtml(d.strategy)}</p>
-      </details>`).join('');
-}
-
-/* Pipeline vs AM Gap: Gap = Target − YTD actual − FY26 recurring (no churn) − 2026 pipeline */
-function renderAmTargetChart(ds){
-  const targets=CONFIG.am_targets||{}, ytd=CONFIG.am_achievements||{}, rec=CONFIG.am_recurring||{};
-  const byAM={}; ds.forEach(d=>{ const k=d.assigned_am||'—'; (byAM[k]=byAM[k]||{rev:0}); byAM[k].rev+=(d.revenue_2026||0); });
-  const amFilter=analyticsFilters.assigned_am;
-  const ams=(amFilter?[amFilter]:(AMS.length?AMS:Object.keys(byAM)));
-  let sT=0,sY=0,sR=0,sP=0;
-
-  document.getElementById('amGapBody').innerHTML=ams.map(am=>{
-    const t=targets[am]||0, y=ytd[am]||0, r=rec[am]||0, p=(byAM[am]||{}).rev||0;
-    const covered=y+r+p, gap=t-covered;
-    sT+=t; sY+=y; sR+=r; sP+=p;
-    const pctOf=v=>t>0?Math.max(0,Math.min(100,v/t*100)):0;
-    const gapColor=gap<=0?'var(--success)':(covered/(t||1)>=0.6?'var(--warning)':'var(--danger)');
-    const bar=`<div class="w-full rounded-full overflow-hidden flex" style="height:10px;background:var(--surface-3)">
-        <div style="width:${pctOf(y)}%;background:var(--success)" title="YTD actual"></div>
-        <div style="width:${pctOf(r)}%;background:#0e8aa0" title="Recurring FY26"></div>
-        <div style="width:${pctOf(p)}%;background:var(--primary)" title="2026 pipeline"></div>
-      </div>`;
-    return `<tr style="border-top:1px solid var(--border)">
-      <td class="py-2 font-medium" style="color:var(--text)">${escapeHtml(am)}</td>
-      <td class="py-2 text-right" style="color:var(--text)">${t?fmtIDR(t):'—'}</td>
-      <td class="py-2 text-right" style="color:var(--success)">${fmtIDR(y)}</td>
-      <td class="py-2 text-right" style="color:#0e8aa0">${fmtIDR(r)}</td>
-      <td class="py-2 text-right" style="color:var(--primary)">${fmtIDR(p)}</td>
-      <td class="py-2 text-right" style="color:var(--text-muted)">${fmtIDR(covered)}</td>
-      <td class="py-2 text-right font-medium" style="color:${gapColor}">${gap>0?fmtIDR(gap):'covered'}</td>
-      <td class="py-2 pl-3">${bar}</td>
-    </tr>`;
-  }).join('')||`<tr><td class="py-3 text-xs" style="color:var(--text-faint)" colspan="8">No data</td></tr>`;
-
-  const teamCovered=sY+sR+sP, teamGap=sT-teamCovered;
-  document.getElementById('amTargetTeam').innerHTML=
-    `Team: target <b>${fmtIDR(sT)}</b> &minus; YTD <b>${fmtIDR(sY)}</b> &minus; recurring <b>${fmtIDR(sR)}</b> &minus; pipeline <b>${fmtIDR(sP)}</b> = ` +
-    `<b style="color:${teamGap>0?'var(--danger)':'var(--success)'}">${teamGap>0?fmtIDR(teamGap)+' still to find':'fully covered'}</b>`;
-}
-
 const CHART_INSTANCES = {};
 function destroyChart(containerId){
   if(CHART_INSTANCES[containerId]){ CHART_INSTANCES[containerId].destroy(); delete CHART_INSTANCES[containerId]; }
@@ -4677,126 +4463,6 @@ function ensureCanvas(containerId){
   const canvas=document.createElement('canvas');
   el.appendChild(canvas);
   return canvas;
-}
-
-function chartBar(containerId, obj, field){
-  const el=document.getElementById(containerId);
-  const entries=Object.entries(obj).sort((a,b)=>b[1]-a[1]);
-  destroyChart(containerId);
-  if(!entries.length){ el.innerHTML=`<p class="text-xs py-8 text-center" style="color:var(--text-faint)">No data</p>`; return; }
-  el.style.height='220px';
-  const canvas=ensureCanvas(containerId);
-  const tc=cssVar('--chart-text'), grid=cssVar('--chart-grid');
-  CHART_INSTANCES[containerId] = new Chart(canvas, {
-    type:'bar',
-    data:{ labels: entries.map(e=>e[0]), datasets:[{ data: entries.map(e=>e[1]),
-      backgroundColor: entries.map((_,i)=>CHART_COLORS[i%CHART_COLORS.length]), borderRadius:5 }]},
-    options:{
-      responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>fmtIDR(ctx.parsed.y)}} },
-      scales:{
-        x:{ ticks:{color:tc, font:{size:10}}, grid:{display:false} },
-        y:{ ticks:{color:tc, font:{size:9}, callback:(v)=>(v/1e9).toFixed(1)+'B'}, grid:{color:grid} }
-      },
-      onHover:(evt, els)=>{ evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
-      onClick:(evt, elements)=>{ if(elements.length) setDrill(field, entries[elements[0].index][0]); }
-    }
-  });
-}
-
-function chartDonut(containerId, counts){
-  const el=document.getElementById(containerId);
-  const entries=Object.entries(counts);
-  const total=entries.reduce((s,[,v])=>s+v,0);
-  destroyChart(containerId);
-  if(!total){ el.innerHTML=`<p class="text-xs py-8 text-center" style="color:var(--text-faint)">No data</p>`; return; }
-  el.innerHTML='<div class="flex items-center gap-6"><div style="width:150px;height:150px;flex-shrink:0"><canvas></canvas></div><div class="donut-legend space-y-1.5"></div></div>';
-  const canvas=el.querySelector('canvas');
-  CHART_INSTANCES[containerId] = new Chart(canvas, {
-    type:'doughnut',
-    data:{ labels: entries.map(e=>e[0]), datasets:[{ data: entries.map(e=>e[1]),
-      backgroundColor: entries.map(([st])=>stageColor(st)), borderWidth:0 }]},
-    options:{
-      responsive:true, maintainAspectRatio:false, cutout:'65%',
-      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>`${ctx.label}: ${ctx.parsed}`}} },
-      onHover:(evt, els)=>{ evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
-      onClick:(evt, elements)=>{ if(elements.length) setDrill('stage', entries[elements[0].index][0]); }
-    }
-  });
-  el.querySelector('.donut-legend').innerHTML = entries.map(([st,c])=>
-    `<div class="flex items-center gap-1.5 text-xs" style="color:var(--text-muted)"><span class="w-2.5 h-2.5 rounded-full" style="background:${stageColor(st)}"></span>${escapeHtml(st)} (${c})</div>`
-  ).join('');
-}
-
-function chartTopH(containerId, ds){
-  const el=document.getElementById(containerId);
-  const top=[...ds].sort((a,b)=>b.estimated_value-a.estimated_value).slice(0,8);
-  destroyChart(containerId);
-  if(!top.length){ el.innerHTML=`<p class="text-xs py-8 text-center" style="color:var(--text-faint)">No data</p>`; return; }
-  el.style.height=(top.length*34+24)+'px';
-  const canvas=ensureCanvas(containerId);
-  const tc=cssVar('--chart-text'), grid=cssVar('--chart-grid');
-  CHART_INSTANCES[containerId] = new Chart(canvas, {
-    type:'bar',
-    data:{ labels: top.map(d=>d.deal_name.length>30?d.deal_name.slice(0,29)+'…':d.deal_name),
-      datasets:[{ data: top.map(d=>d.estimated_value), backgroundColor: top.map((_,i)=>CHART_COLORS[i%CHART_COLORS.length]), borderRadius:4 }]},
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>fmtIDR(ctx.parsed.x)}} },
-      scales:{
-        x:{ ticks:{color:tc, font:{size:9}, callback:(v)=>(v/1e9).toFixed(1)+'B'}, grid:{color:grid} },
-        y:{ ticks:{color:tc, font:{size:9}}, grid:{display:false} }
-      },
-      onHover:(evt, els)=>{ evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
-      onClick:(evt, elements)=>{ if(elements.length) openDetail(top[elements[0].index].id); }
-    }
-  });
-}
-
-function renderLeaderboard(ds){
-  const tbody=document.getElementById('amLeaderboard');
-  const byAM={};
-  (ds||ALL_DEALS).forEach(d=>{ const k=d.assigned_am||'—'; (byAM[k]=byAM[k]||{n:0,v:0,w:0,p:0}); byAM[k].n++; byAM[k].v+=d.estimated_value; byAM[k].w+=d.estimated_value*d.progress/100; byAM[k].p+=d.progress; });
-  const rows=Object.entries(byAM).sort((a,b)=>b[1].v-a[1].v);
-  tbody.innerHTML=rows.map(([am,x])=>`<tr style="border-top:1px solid var(--border)"><td class="py-2 font-medium" style="color:var(--text)">${escapeHtml(am)}</td><td class="py-2 text-right" style="color:var(--text-muted)">${x.n}</td><td class="py-2 text-right" style="color:var(--text)">${fmtIDR(x.v)}</td><td class="py-2 text-right" style="color:var(--text-muted)">${fmtIDR(x.w)}</td><td class="py-2 text-right" style="color:var(--text-muted)">${Math.round(x.p/x.n)}%</td></tr>`).join('')||`<tr><td class="py-3 text-xs" style="color:var(--text-faint)">No data</td></tr>`;
-}
-
-function renderSummary(ds,total,value,weighted,closed,blocked){
-  const gap=CONFIG.target_amount-value;
-  const byAM=groupSum(ds,'assigned_am'); const topAM=Object.entries(byAM).sort((a,b)=>b[1]-a[1])[0];
-  const byPillar=groupSum(ds,'strategic_pillar'); const topPillar=Object.entries(byPillar).sort((a,b)=>b[1]-a[1])[0];
-  const negoValue=ds.filter(d=>d.stage==='Negotiation').reduce((s,d)=>s+d.estimated_value,0);
-  document.getElementById('managementSummary').innerHTML=`
-    <p>Tracking <b>${total}</b> opportunities worth <b>${fmtIDR(value)}</b> vs an H2 2026 target of <b>${fmtIDR(CONFIG.target_amount)}</b> (gap <b>${fmtIDR(Math.max(gap,0))}</b>). Probability-weighted pipeline is <b>${fmtIDR(weighted)}</b>.</p>
-    <p>${topAM?`<b>${escapeHtml(topAM[0])}</b> leads with ${fmtIDR(topAM[1])} of pipeline. `:''}${topPillar?`<b>${escapeHtml(topPillar[0])}</b> is the strongest pillar (${fmtIDR(topPillar[1])}). `:''}${fmtIDR(negoValue)} is already in Negotiation.</p>
-    <p>${blocked?`<b style="color:var(--danger)">${blocked} opportunity(ies) blocked</b> — escalate this week. `:'No opportunities are blocked. '}Closed-won to date: ${fmtIDR(closed)}.</p>
-    <p><b>Recommendations:</b> push Negotiation-stage deals to close, lock fixed partner pricing on large device-bundling deals, assign dedicated PICs to the biggest Enterprise Solutions pursuits, and maintain frequent engagement on CCTV &amp; Vision projects.</p>`;
-}
-
-function renderPoRevSummary(ds){
-  const rows=ds||ALL_DEALS;
-  const byAM={};
-  rows.forEach(d=>{ const am=d.assigned_am||'—'; (byAM[am]=byAM[am]||[]).push(d); });
-  const amRows=Object.entries(byAM).map(([am,deals])=>{
-    const withPO=deals.filter(d=>d.expected_po_date).sort((a,b)=>a.expected_po_date.localeCompare(b.expected_po_date));
-    const missing=deals.length-withPO.length;
-    return {am, next:withPO[0]||null, missing, total:deals.length};
-  }).sort((a,b)=>(a.next?a.next.expected_po_date:'9999-99-99').localeCompare(b.next?b.next.expected_po_date:'9999-99-99'));
-  document.getElementById('poRevByAm').innerHTML = amRows.map(r=>`
-    <div class="flex items-center justify-between gap-2 text-xs py-2" style="border-top:1px solid var(--border)">
-      <span class="font-medium flex-shrink-0" style="color:var(--text)">${escapeHtml(r.am)}</span>
-      <span class="flex-1 text-right" style="color:var(--text-muted)">${r.next?`Next: <b style="color:var(--text)">${r.next.expected_po_date}</b> — ${escapeHtml(r.next.deal_name)}`:'No PO target date set'}</span>
-      ${r.missing?`<span class="chip flex-shrink-0" style="color:var(--warning);border-color:var(--warning)">${r.missing} missing</span>`:''}
-    </div>`).join('') || `<p class="text-xs" style="color:var(--text-faint)">No data</p>`;
-
-  const missingRows=rows.filter(d=>!d.expected_po_date || !d.expected_revenue_date);
-  document.getElementById('poRevMissingList').innerHTML = missingRows.map(d=>{
-    const gaps=[!d.expected_po_date?'No PO date':null, !d.expected_revenue_date?'No revenue date':null].filter(Boolean).join(' · ');
-    return `<div class="flex items-center justify-between gap-2 text-xs py-2" style="border-top:1px solid var(--border)">
-      <span style="color:var(--text)">${escapeHtml(d.deal_name)} <span style="color:var(--text-faint)">· ${escapeHtml(d.assigned_am||'—')}</span></span>
-      <span class="flex-shrink-0" style="color:var(--warning)">${gaps}</span>
-    </div>`;
-  }).join('') || `<p class="text-xs" style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>Every opportunity has both dates set.</p>`;
 }
 
 /* ================= SETTINGS ================= */
@@ -5256,7 +4922,7 @@ const CMD_FEATURES = [
   {label:'My Tracker', desc:'Search, filter, sort and edit opportunities', icon:'fa-table-cells-large', tab:'tracker'},
   {label:'Accounts & Visits', desc:'Priority accounts, visit calendar, daily log, blockers, account list', icon:'fa-route', tab:'visits'},
   {label:'My Weekly Plan', desc:'Plan customer visits Mon-Fri', icon:'fa-calendar-week', tab:'weeklyplan'},
-  {label:'Pipeline Analytics', desc:'Gap & targets, breakdown, execution framework, strategy, leaderboard', icon:'fa-chart-line', tab:'analytics'},
+  {label:'Pipeline Analytics', desc:'Coverage, pipeline, timing, attention list, team', icon:'fa-chart-line', tab:'analytics'},
   {label:'Performance', desc:'Monthly ACH actuals, targets, pipeline cover, churn watch', icon:'fa-gauge-high', tab:'performance'},
   {label:'Lists & Automation', desc:'Deal stages, pillars, stage automation rules', icon:'fa-list-check', tab:'configuration', roles:['admin']},
   {label:'Login Logs', desc:'Sign-in history, retention limit, export', icon:'fa-user-clock', tab:'loginlogs', roles:['admin']},
