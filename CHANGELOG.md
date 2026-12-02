@@ -6,6 +6,25 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.20.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Changed
+- **Full interface revamp in the standard enterprise style** (Google Cloud / AWS / Salesforce level of clarity), with **Inter** (the earlier IBM Plex experiment is reverted). 14px body, 13px data, sentence-case labels instead of tiny tracked capitals, real tabular figures.
+- New colour system (light and dark): neutral surfaces, one blue for actions and selection, green/amber/red only for status. All text meets WCAG AA contrast.
+- White top bar with a global **+ New** menu (Opportunity, Lead, Visit or call, Blocker) so anything can be logged from any screen, in two clicks.
+- Light left navigation with a clear selected state, underline tabs, consistent page headers with a one-line description.
+- The revenue overview is now one panel: four figures and a coverage bar (achieved, recurring, pipeline, gap) in place of the ring and tile cards. It shows on the Tracker; the Management View keeps its own tiles.
+- Tracker table: change a **stage** from a dropdown right in the row, plus the progress slider; wider text columns; sign-in screen now previews the pipeline board.
+- Phone layout: compact top bar, two-column figures, no sideways scroll.
+### Added
+- **Lead stage**: a new first pipeline stage, added once to existing installs (an admin can still rename or remove it in Lists). Leads are listed separately in the overview and are not counted as 2026 pipeline coverage.
+- **Board view** on the Tracker: opportunities by stage, drag a card to another column or use its stage dropdown (works on touch). `PUT /api/deals/<id>/stage`.
+- Log a new visit or call from anywhere (the task form now creates as well as edits).
+### Fixed
+- The app requested `/api/assignable_users` on every load (removed endpoint); `/favicon.ico` 404.
+- Gemini watermark removed from the logo files; icon-only buttons and inputs have accessible names; keyboard focus is visible everywhere; reduced-motion keeps a short fade.
+### Notes
+- PRODUCT.md and DESIGN.md record the product context and the design system.
+
 ## [2.19.1] - 2026-11-18 (branch: v2.0)
 ### Fixed
 - **Performance upload showed no/wrong data** with the "PODS 2 - Up to October 2026" workbook. The importer read fixed column positions, and this file's layout had moved: `byAccount (BP)` has its header on row 2 (not 3) and gained *Renewal Flag / Traffic Flag* columns (account, PODS, AM and the month columns each shifted right), so every account was filtered out (0 imported); on `PODS (2)` the *Current Pipeline* column moved one to the right, and Jul-Oct were wrongly flagged as forecast.

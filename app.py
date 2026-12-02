@@ -29,7 +29,7 @@ from werkzeug.utils import secure_filename
 # Semantic version (MAJOR.MINOR.PATCH) for this deployment - bump on every
 # feature/fix and record it in CHANGELOG.md, so "which version is live" is
 # always answerable from the UI (bottom of the nav rail) or GET /api/version.
-APP_VERSION = "2.19.1"
+APP_VERSION = "2.20.0"
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DATABASE_URL = os.environ.get(
@@ -66,7 +66,7 @@ DEFAULT_PILLARS = [
     "Digital Reward",
 ]
 DEFAULT_SQUADS = ["Volume Squad", "Tender Squad", "Strategic Squad"]
-DEFAULT_STAGES = ["Prospecting", "Negotiation", "Closed", "Blocked"]
+DEFAULT_STAGES = ["Lead", "Prospecting", "Negotiation", "Closed", "Blocked"]
 
 # --------------------------------------------------------------------------
 # Execution Framework - the 8 Enterprise Proofs (PODS 2 execution standard)
@@ -661,6 +661,7 @@ def _init_schema_and_seed(db):
         # a genuinely new column needs an explicit ALTER TABLE. Safe to run on every boot.
         db.execute(
             """
+            ALTER TABLE config ADD COLUMN IF NOT EXISTS lead_stage_added BOOLEAN DEFAULT FALSE;
             ALTER TABLE config ADD COLUMN IF NOT EXISTS v1_sync_url TEXT DEFAULT '';
             ALTER TABLE config ADD COLUMN IF NOT EXISTS v1_sync_username TEXT DEFAULT '';
             ALTER TABLE config ADD COLUMN IF NOT EXISTS v1_sync_password TEXT DEFAULT '';
@@ -699,6 +700,19 @@ def _init_schema_and_seed(db):
                 (163_000_000_000, json.dumps(DEFAULT_PILLARS), json.dumps(DEFAULT_SQUADS),
                  json.dumps(DEFAULT_AM_TARGETS), json.dumps(DEFAULT_STAGES)),
             )
+
+        # One-time: put a "Lead" stage at the front of the pipeline for existing installs.
+        # The flag keeps an admin's later edit of the stage list (for example removing it) intact.
+        cfg = db.execute("SELECT id, stages, lead_stage_added FROM config ORDER BY id DESC LIMIT 1").fetchone()
+        if cfg and not cfg["lead_stage_added"]:
+            try:
+                stages = json.loads(cfg["stages"] or "[]")
+            except ValueError:
+                stages = []
+            if "Lead" not in stages:
+                stages = ["Lead"] + [x for x in stages]
+            db.execute("UPDATE config SET stages = %s, lead_stage_added = TRUE WHERE id = %s",
+                       (json.dumps(stages), cfg["id"]))
 
         _seed_visit_tracker(db)
         _load_seed_logos(db)
@@ -1525,6 +1539,25 @@ def update_progress(deal_id):
         "UPDATE deals SET progress = %s, updated_at = CURRENT_TIMESTAMP::text WHERE id = %s",
         (progress, deal_id),
     )
+    db.commit()
+    row = db.execute("SELECT * FROM deals WHERE id = %s", (deal_id,)).fetchone()
+    return jsonify(deal_to_dict(row))
+
+
+@app.route("/api/deals/<int:deal_id>/stage", methods=["PUT"])
+@login_required(roles=("admin", "account_manager"))
+def update_stage(deal_id):
+    data = request.get_json(force=True) or {}
+    stage = str(data.get("stage") or "").strip()
+    if not stage:
+        return jsonify({"error": "Stage is required"}), 400
+    db = get_db()
+    row = db.execute("SELECT * FROM deals WHERE id = %s", (deal_id,)).fetchone()
+    if not row:
+        return jsonify({"error": "Deal not found"}), 404
+    if not can_edit_deal(g.current_user, row):
+        return jsonify({"error": "You can only edit opportunities assigned to you"}), 403
+    db.execute("UPDATE deals SET stage = %s, updated_at = CURRENT_TIMESTAMP::text WHERE id = %s", (stage, deal_id))
     db.commit()
     row = db.execute("SELECT * FROM deals WHERE id = %s", (deal_id,)).fetchone()
     return jsonify(deal_to_dict(row))

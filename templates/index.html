@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.0/css/tabulator.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.0/js/tabulator.min.js"></script>
@@ -22,36 +22,34 @@
 </script>
 <style>
   :root {
-    /* Tells the browser to render native widgets (a <select>'s own dropdown
-       popup, scrollbars, date pickers, etc.) in the matching light/dark
-       palette instead of always defaulting to a plain white/light one that
-       looks broken against a dark-themed page. */
     color-scheme: light;
-    --bg:#f2f3f5; --surface:#ffffff; --surface-2:#f8f9fb; --surface-3:#eef0f3;
-    --border:#eceef1; --text:#16191f; --text-muted:#545b64; --text-faint:#636b76;
-    --primary:#0a68bf; --primary-hover:#075ba8; --primary-soft:#eaf3fd; --on-primary:#ffffff;
-    --nav-active-bg:#eaf3fd; --nav-active-text:#075fb0;
+    --bg:#f4f6f9; --surface:#ffffff; --surface-2:#f7f9fc; --surface-3:#ebeff4;
+    --border:#dce2ea; --border-strong:#c3ccd8; --text:#1a2332; --text-muted:#455264; --text-faint:#5e6b7d;
+    --primary:#0b5cd5; --primary-hover:#0a4db3; --primary-soft:#e8f0fd; --on-primary:#ffffff;
+    --nav-active-bg:#e8f0fd; --nav-active-text:#0a4db3;
     --navy:#16222c; --navy-2:#1f2e3d;
-    --success:#037f51; --warning:#8a5900; --danger:#cc1b1b; --danger-soft:#fbe9e7;
-    --shadow:rgba(15,20,30,.05); --shadow-2:rgba(15,20,30,.13);
-    --chart-grid:#eceef1; --chart-text:#545b64;
+    --success:#0f7b4b; --warning:#8a5a00; --danger:#c62828; --danger-soft:#fce8e6;
+    --success-soft:#e6f4ec; --warning-soft:#fff3d6;
+    --shadow:rgba(16,24,40,.05); --shadow-2:rgba(16,24,40,.12);
+    --chart-grid:#e3e8ef; --chart-text:#455264;
     --on-danger:#ffffff; --brass:#8a6420; --brass-line:#b8893a;
     --ease-out:cubic-bezier(.16,1,.3,1);
   }
   [data-theme="dark"] {
     color-scheme: dark;
-    --bg:#0d1826; --surface:#141f2d; --surface-2:#1a2836; --surface-3:#243547;
-    --border:#22303f; --text:#e9edf1; --text-muted:#9aa7b6; --text-faint:#8593a5;
-    --primary:#539fe5; --primary-hover:#7cb9f0; --primary-soft:#1b3350; --on-primary:#0f1b2a;
-    --nav-active-bg:#1b3350; --nav-active-text:#7cb9f0;
+    --bg:#0e141c; --surface:#151d27; --surface-2:#1a2430; --surface-3:#232f3d;
+    --border:#273445; --border-strong:#3a4a5e; --text:#e8edf3; --text-muted:#a4b1c2; --text-faint:#94a2b5;
+    --primary:#5b9bf5; --primary-hover:#86b6f8; --primary-soft:#1b2f4f; --on-primary:#0b1a33;
+    --nav-active-bg:#1b2f4f; --nav-active-text:#86b6f8;
     --navy:#0a141f; --navy-2:#111f2e;
     --success:#4fd39e; --warning:#e0a336; --danger:#f27272; --danger-soft:#3a2321;
+    --success-soft:#14301f; --warning-soft:#3a2d10;
     --shadow:rgba(0,0,0,.28); --shadow-2:rgba(0,0,0,.5);
-    --chart-grid:#22303f; --chart-text:#9aa7b6;
+    --chart-grid:#273445; --chart-text:#a4b1c2;
     --on-danger:#2a0d0d; --brass:#d7b06a; --brass-line:#d7b06a;
   }
   html, body { background: var(--bg); color: var(--text); }
-  body { font-family:'IBM Plex Sans','Helvetica Neue',Roboto,Arial,sans-serif; -webkit-font-smoothing: antialiased; letter-spacing:-0.003em; }
+  body { font-family:'Inter','Helvetica Neue',Roboto,Arial,sans-serif; font-feature-settings:'cv11' 1,'ss03' 1; -webkit-font-smoothing: antialiased; letter-spacing:-0.003em; }
   h1,h2,.metric-value { letter-spacing:-0.02em; }
   .page-title { font-size:22px; font-weight:600; letter-spacing:-0.02em; color:var(--text); }
   .section-label { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
@@ -230,20 +228,6 @@
      always reads dark regardless of theme. Without resetting those tokens back to the
      page's real light/dark palette here, the dropdown would inherit the chrome's navy
      colors instead of a normal card surface. */
-  #notifPanel {
-    --bg:#f2f3f5; --surface:#ffffff; --surface-2:#f8f9fb; --surface-3:#eef0f3;
-    --border:#eceef1; --text:#16191f; --text-muted:#545b64; --text-faint:#8b929c;
-    --primary:#0972d3; --primary-hover:#075fb0; --primary-soft:#eaf3fd; --on-primary:#ffffff;
-    --success:#037f51; --warning:#8a5900; --danger:#cc1b1b; --danger-soft:#fbe9e7;
-    --shadow:rgba(15,20,30,.05); --shadow-2:rgba(15,20,30,.13);
-  }
-  [data-theme="dark"] #notifPanel {
-    --bg:#0d1826; --surface:#141f2d; --surface-2:#1a2836; --surface-3:#243547;
-    --border:#22303f; --text:#e9edf1; --text-muted:#9aa7b6; --text-faint:#6d7a8c;
-    --primary:#539fe5; --primary-hover:#7cb9f0; --primary-soft:#1b3350; --on-primary:#0f1b2a;
-    --success:#4fd39e; --warning:#e0a336; --danger:#f27272; --danger-soft:#3a2321;
-    --shadow:rgba(0,0,0,.28); --shadow-2:rgba(0,0,0,.5);
-  }
   .notif-badge { position:absolute; top:2px; right:2px; min-width:16px; height:16px; padding:0 4px; border-radius:9999px; background:var(--danger); color:#fff; font-size:9.5px; font-weight:700; line-height:16px; text-align:center; }
   .notif-panel { position:absolute; top:calc(100% + 10px); right:0; width:360px; max-height:70vh; display:flex; flex-direction:column; background:var(--surface); border:1px solid var(--border); border-radius:14px; box-shadow:0 4px 10px var(--shadow), 0 16px 36px -12px var(--shadow-2); z-index:60; overflow:hidden; }
   .notif-panel-head { display:flex; align-items:center; justify-content:space-between; padding:12px 16px; border-bottom:1px solid var(--border); flex-shrink:0; }
@@ -273,12 +257,6 @@
   .assignee-opt { padding:6px 10px; font-size:12px; cursor:pointer; }
   .assignee-opt:hover, .assignee-opt.hl { background:var(--surface-2); }
   /* --- dark top bar, AWS-style: fixed navy chrome regardless of light/dark theme --- */
-  header.app-topbar {
-    background: #16222c; border-bottom: 1px solid rgba(255,255,255,.08);
-    --text:#f4f7fb; --text-muted:#aebccf; --text-faint:#8ea0b8; --border:rgba(255,255,255,.16);
-    --surface:#1c2c3a; --surface-2:rgba(255,255,255,.08); --surface-3:rgba(255,255,255,.16);
-    --primary:#7cb9f0; --primary-hover:#a9d2f7; --primary-soft:rgba(124,185,240,.18); --on-primary:#0f1b2a;
-  }
   /* --- fresh, dynamic metric cards (top KPI strip) --- */
   .metric-card { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:16px 18px; display:flex; align-items:center; gap:14px; position:relative; overflow:hidden; transition: box-shadow .2s ease, transform .2s ease, border-color .2s ease; }
   /* --- FY target hero card: a Chart.js radial gauge + 3 KPI tiles, replacing the old
@@ -405,62 +383,179 @@
   .vt-link { color:var(--primary); cursor:pointer; text-decoration:underline; }
   .metric-context-item { display:inline-flex; align-items:center; gap:7px; font-size:12px; padding:5px 12px; border-radius:9999px; background:var(--surface-2); }
 
-  /* ===================== Design pass: type, identity, states, motion ===================== */
-  /* Type scale (fixed rem, ~1.2 steps). Unstyled headings only: Tailwind utilities still win. */
-  h1 { font-size:1.5rem; line-height:1.2; font-weight:600; letter-spacing:-0.02em; }
-  h2 { font-size:1.25rem; line-height:1.25; font-weight:600; letter-spacing:-0.018em; }
-  h3 { font-size:1.0625rem; line-height:1.3; font-weight:600; letter-spacing:-0.012em; }
-  .tabular, .metric-tile-value, .stat-value, .tabulator-cell { font-variant-numeric: tabular-nums lining-nums; }
-  .section-label, .metric-tile-label, .stat-label { font-weight:600; }
-  .metric-tile-label, .stat-label, .metric-gauge-caption { font-size:11px; }
+  /* ===================== Design system v3: standard enterprise, Inter ===================== */
+  /* Type: 14px body, 13px dense data, 12px labels. Sentence case, no tracked micro-caps. */
+  body { font-size:14px; line-height:1.5; }
+  h1 { font-size:1.375rem; line-height:1.25; font-weight:600; letter-spacing:-0.015em; }
+  h2 { font-size:1.125rem; line-height:1.3; font-weight:600; letter-spacing:-0.01em; }
+  h3 { font-size:1rem; line-height:1.35; font-weight:600; letter-spacing:-0.005em; }
+  .page-title { font-size:22px; font-weight:600; letter-spacing:-0.015em; line-height:1.25; color:var(--text); }
+  .page-sub { font-size:13px; color:var(--text-muted); margin-top:2px; line-height:1.45; }
+  .page-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:12px 16px; margin-bottom:16px; }
+  .page-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .tabular, .metric-tile-value, .stat-value, .tabulator-cell, .kpi-value { font-variant-numeric:tabular-nums lining-nums; }
+  .section-label, .metric-tile-label, .stat-label { font-size:13px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--text); }
+  .stat-label, .metric-tile-label { font-size:12px; font-weight:500; color:var(--text-muted); }
+  .text-\[10px\], .text-\[9px\] { font-size:11px !important; }
 
-  /* Brand: the PODS-2 mark is black and brass, so brass is the identity accent. Functional blue stays for actions and selection. */
-  header.app-topbar { border-bottom:1px solid color-mix(in srgb, var(--brass-line) 40%, transparent); }
-  #homeBtn img, #loginScreen img[alt="PODS-2"] { box-shadow:0 0 0 1px color-mix(in srgb, var(--brass-line) 55%, transparent); }
+  /* Surfaces */
+  .card { border-radius:8px; border:1px solid var(--border); box-shadow:none; }
+  [data-theme="dark"] .card { border-color:var(--border); }
+  .elev, [data-theme="dark"] .elev { box-shadow:0 1px 2px var(--shadow); }
+  .card.elev:hover { box-shadow:0 1px 2px var(--shadow); }
+  .tracker-toolbar { border-radius:8px; }
+  .modal-overlay { background:rgba(16,24,40,.55); }
 
-  /* One-sided stripes replaced by a full tinted border */
-  .metric-tile { border-color:color-mix(in srgb, var(--tile-accent, var(--primary)) 28%, var(--border)); }
-  .stat-card { border-color:color-mix(in srgb, var(--stat-accent, var(--primary)) 22%, var(--border)); padding-left:16px; }
-  .exec-banner { border:1px solid color-mix(in srgb, var(--banner-accent, var(--primary)) 36%, var(--border)); background:color-mix(in srgb, var(--banner-accent, var(--primary)) 7%, var(--surface)); }
+  /* Controls: 34px high, 6px radius, clear focus */
+  button.btn-primary, .btn-primary { border-radius:6px; font-weight:600; font-size:13px; padding:8px 14px; line-height:1.25; }
+  .btn-primary:hover { transform:none; box-shadow:none; }
+  .btn-secondary { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); border-radius:6px; font-weight:500; font-size:13px; padding:7px 13px; line-height:1.25; }
+  .btn-secondary:hover { background:var(--surface-2); border-color:var(--text-faint); }
+  .field, .field-ico, .select-ico .choices__inner { border-radius:6px; border-color:var(--border-strong); }
+  .field:hover, .field-ico:hover, .select-ico .choices__inner:hover { border-color:var(--text-faint); }
+  .field:focus, .field-ico:focus, .select-ico .choices.is-open .choices__inner, .select-ico .choices.is-focused .choices__inner { border-color:var(--primary); box-shadow:0 0 0 3px var(--primary-soft); outline:none; }
+  .select-ico .choices__list--dropdown, .select-ico .choices__list[aria-expanded] { border-radius:6px; }
+  .chip { border-radius:9999px; font-size:12px; padding:2px 9px; background:var(--surface-2); }
+  .vt-chip { font-size:12px; padding:2px 9px; font-weight:600; }
+  .vt-ok { background:var(--success-soft); color:var(--success); } .vt-warn { background:var(--warning-soft); color:var(--warning); } .vt-bad { background:var(--danger-soft); color:var(--danger); }
+  [data-theme="dark"] .vt-ok { background:var(--success-soft); color:var(--success); }
+  [data-theme="dark"] .vt-warn { background:var(--warning-soft); color:var(--warning); }
+  [data-theme="dark"] .vt-bad { background:var(--danger-soft); color:var(--danger); }
+  .btn-danger { background:var(--danger); color:var(--on-danger); }
+  button:active:not(:disabled) { transform:scale(.98); }
 
-  /* Browser surfaces */
-  ::selection { background:color-mix(in srgb, var(--primary) 30%, transparent); color:inherit; }
+  /* Tabs: underline, as in the cloud consoles */
+  .tabs { display:flex; gap:4px; border-bottom:1px solid var(--border); margin-bottom:16px; overflow-x:auto; }
+  .tabs .vt-tabbtn, #vtTabs .vt-tabbtn { border-radius:0; padding:9px 14px; margin-bottom:-1px; border-bottom:2px solid transparent; background:none; font-size:13.5px; font-weight:500; color:var(--text-muted); white-space:nowrap; }
+  .tabs .vt-tabbtn:hover, #vtTabs .vt-tabbtn:hover { color:var(--text); background:var(--surface-3); }
+  .tabs .vt-tabbtn.active, #vtTabs .vt-tabbtn.active { background:none; color:var(--primary); border-bottom-color:var(--primary); font-weight:600; }
+  #vtTabs { gap:4px; border-bottom:1px solid var(--border); margin-bottom:16px; }
+  .atab-btn, .ctab-btn, .calview-btn { border-radius:6px; }
+
+  /* Tables */
+  .tabulator { border-radius:8px; font-size:13px; }
+  .tabulator .tabulator-header { background:var(--surface-2); }
+  .tabulator .tabulator-header .tabulator-col-title { text-transform:none; font-size:12px; font-weight:600; color:var(--text-muted); }
+  .tabulator-row { min-height:44px; }
+  .tabulator-row .tabulator-cell { padding:11px 10px; }
+  .tabulator-row .tabulator-cell .stage-select { vertical-align:middle; }
+  .tabulator-row .tabulator-cell[tabulator-field="deal_name"] { font-weight:600; }
+  .vt-table th { text-transform:none; letter-spacing:0; font-size:12px; color:var(--text-muted); background:var(--surface-2); }
+  .vt-table td { padding:10px; }
+  .stage-select { appearance:none; -webkit-appearance:none; font:inherit; font-size:12.5px; font-weight:500; cursor:pointer; color:var(--text); border-radius:9999px; padding:3px 24px 3px 22px; max-width:100%;
+    background-color:color-mix(in srgb, var(--sc) 12%, var(--surface)); border:1px solid color-mix(in srgb, var(--sc) 38%, var(--border));
+    background-image:radial-gradient(circle at 10px 50%, var(--sc) 4px, transparent 4.5px), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%238a96a6' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");
+    background-repeat:no-repeat; background-position:0 0, right 8px center; }
+  .stage-select:disabled { cursor:default; opacity:1; }
+  .stage-pill { display:inline-flex; align-items:center; gap:6px; font-size:12.5px; font-weight:500; padding:3px 10px; border-radius:9999px; color:var(--text);
+    background:color-mix(in srgb, var(--sc) 12%, var(--surface)); border:1px solid color-mix(in srgb, var(--sc) 38%, var(--border)); }
+  .progress-slider { height:4px; }
+
+  /* Navigation */
+  header.app-topbar { background:var(--surface); border-bottom:1px solid var(--border); }
+  #searchTriggerBtn { border-radius:8px !important; background:var(--surface-2) !important; max-width:600px; height:36px; padding-top:0 !important; padding-bottom:0 !important; }
+  #searchTriggerBtn:hover { border-color:var(--primary) !important; background:var(--surface) !important; }
+  .icon-btn { width:36px; height:36px; border-radius:6px; }
+  .icon-btn:hover { background:var(--surface-3); color:var(--text); transform:none; }
+  #sideRail { background:var(--surface); }
+  .nav-group-head { font-size:12px; font-weight:600; letter-spacing:0; text-transform:none; color:var(--text-muted); padding:14px 20px 4px; }
+  button.nav-link { padding:7px 12px; margin:1px 8px; width:calc(100% - 16px); font-size:13.5px; font-weight:500; border-radius:6px; gap:10px; }
+  .nav-link:hover { background:var(--surface-3); }
+  .nav-link.active { background:var(--nav-active-bg); color:var(--nav-active-text); font-weight:600; }
+  .nav-link i { color:var(--text-faint); } .nav-link.active i { color:var(--nav-active-text); }
+  body.rail-collapsed button.nav-link { width:48px; margin:2px 8px; justify-content:center; padding:9px 0; }
+  .menu { position:absolute; right:0; top:calc(100% + 6px); min-width:288px; background:var(--surface); border:1px solid var(--border); border-radius:8px; box-shadow:0 8px 24px -4px var(--shadow-2), 0 2px 6px var(--shadow); padding:6px; z-index:60; }
+  .menu button { display:flex; align-items:flex-start; gap:12px; width:100%; text-align:left; padding:9px 10px; border-radius:6px; background:none; }
+  .menu button:hover, .menu button:focus-visible { background:var(--surface-3); }
+  .menu .mi { width:30px; height:30px; border-radius:6px; background:var(--primary-soft); color:var(--primary); display:flex; align-items:center; justify-content:center; flex-shrink:0; font-size:13px; }
+  .menu b { display:block; font-size:13.5px; font-weight:600; color:var(--text); } .menu span.d { display:block; font-size:12px; color:var(--text-muted); line-height:1.35; }
+  #cmdResults .cmd-row.active { box-shadow:none; background:var(--primary-soft); }
+
+  /* KPI band: one panel instead of ring + tile cards */
+  .kpi { padding:20px 24px; }
+  .kpi-top { display:flex; align-items:flex-start; justify-content:space-between; gap:16px; margin-bottom:16px; }
+  .kpi-title { font-size:15px; font-weight:600; color:var(--text); }
+  .kpi-sub { font-size:12px; color:var(--text-muted); margin-top:1px; }
+  .kpi-cov { text-align:right; white-space:nowrap; }
+  .kpi-cov-pct { font-size:28px; font-weight:700; letter-spacing:-0.02em; color:var(--text); font-variant-numeric:tabular-nums; line-height:1; }
+  .kpi-cov-cap { display:block; font-size:12px; color:var(--text-muted); margin-top:3px; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border:1px solid var(--border); border-radius:8px; background:var(--surface-2); }
+  .kpi-cell { padding:12px 16px; min-width:0; } .kpi-cell + .kpi-cell { border-left:1px solid var(--border); }
+  .kpi-label { display:flex; align-items:center; gap:7px; font-size:12px; font-weight:500; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .kpi-label .dot { width:8px; height:8px; border-radius:2px; flex-shrink:0; }
+  .kpi-value { font-size:20px; font-weight:600; letter-spacing:-0.015em; color:var(--text); margin-top:3px; white-space:nowrap; }
+  .cov-bar { display:flex; height:10px; border-radius:5px; overflow:hidden; background:var(--surface-3); margin-top:16px; gap:2px; }
+  .cov-seg { height:100%; min-width:0; transition:width .6s var(--ease-out); }
+  .seg-ach { background:var(--success); } .seg-rec { background:color-mix(in srgb, var(--primary) 55%, var(--surface)); } .seg-pipe { background:var(--primary); } .seg-gap { background:transparent; }
+  .metric-context-row { margin-top:14px; padding-top:14px; }
+  .metric-context-item { font-size:12.5px; }
+  @media (max-width:820px) { .kpi-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } .kpi-cell:nth-child(3) { border-left:0; } .kpi-cell:nth-child(n+3) { border-top:1px solid var(--border); } }
+
+  .metric-tile { border-radius:8px; padding:12px 14px; gap:10px; box-shadow:none; }
+  .metric-tile:hover { transform:none; box-shadow:none; }
+  .metric-tile-icon { width:32px; height:32px; border-radius:6px; font-size:13px; }
+  .metric-tile-value { font-size:17px; white-space:nowrap; font-weight:600; }
+  .exec-banner { border-radius:8px; padding:16px 20px; }
+  .stat-card { border-radius:8px; box-shadow:none; }
+  .stat-card:hover { transform:none; box-shadow:none; }
+
+  .uppercase { text-transform:none !important; } .tracking-wide, .tracking-wider { letter-spacing:0 !important; }
+  thead tr.text-xs th { font-size:12px; font-weight:600; }
+
+  @media (max-width:640px) {
+    header.app-topbar { gap:4px; padding-left:8px; padding-right:8px; }
+    #newBtn { padding:8px 10px; } #newBtn span, #newBtn .fa-chevron-down { display:none; }
+    #quickConfigBtn, #quickSettingsBtn, #homeBtn span { display:none !important; }
+    .kpi { padding:16px; } .kpi-value { font-size:16px; } .kpi-cell { padding:10px 12px; }
+    #metricStripWrap, .tab-panel { padding-left:16px !important; padding-right:16px !important; }
+    .menu { right:-40px; min-width:260px; }
+  }
+
+  /* Opportunity board */
+  .board { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(264px,1fr); gap:12px; overflow-x:auto; padding-bottom:8px; align-items:start; }
+  .board-col { background:var(--surface-3); border-radius:8px; padding:10px; min-height:140px; }
+  .board-col-head { display:flex; align-items:center; gap:8px; padding:2px 4px 10px; }
+  .board-col-head h3 { font-size:13.5px; font-weight:600; flex:1; color:var(--text); }
+  .board-count { font-size:12px; font-weight:600; color:var(--text-muted); background:var(--surface); border-radius:9999px; padding:0 8px; }
+  .board-sum { font-size:12px; color:var(--text-muted); font-variant-numeric:tabular-nums; }
+  .board-list { display:flex; flex-direction:column; gap:8px; min-height:60px; border-radius:6px; }
+  .board-list.over { background:color-mix(in srgb, var(--primary) 10%, transparent); outline:2px dashed var(--primary); outline-offset:-2px; }
+  .board-card { background:var(--surface); border:1px solid var(--border); border-radius:6px; padding:10px 12px; cursor:grab; box-shadow:0 1px 2px var(--shadow); }
+  .board-card:hover { border-color:var(--border-strong); } .board-card.dragging { opacity:.45; }
+  .board-card-name { font-size:13.5px; font-weight:600; color:var(--text); line-height:1.3; }
+  .board-card-cust { font-size:12.5px; color:var(--text-muted); margin-top:2px; }
+  .board-card-meta { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; font-size:12.5px; }
+  .board-card-meta b { font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  .board-progress { height:4px; background:var(--surface-3); border-radius:2px; margin-top:8px; overflow:hidden; } .board-progress span { display:block; height:100%; background:var(--primary); border-radius:2px; }
+  .board-move { margin-top:8px; width:100%; font-size:12px; padding:3px 6px; border-radius:6px; border:1px solid var(--border); background:var(--surface-2); color:var(--text-muted); }
+  .board-empty { font-size:12.5px; color:var(--text-faint); text-align:center; padding:14px 6px; }
+
+  /* Browser surfaces, focus, hit areas */
+  ::selection { background:color-mix(in srgb, var(--primary) 28%, transparent); color:inherit; }
   input, textarea, [contenteditable] { caret-color:var(--primary); }
   :where(a, button, [role=button], summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
-  header.app-topbar :where(a, button):focus-visible { outline-color:#a9d2f7; }
   .nav-link:focus-visible { outline-offset:-2px; }
-  .skip-link { position:absolute; left:12px; top:-48px; z-index:100; background:var(--primary); color:var(--on-primary); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; transition:top .15s var(--ease-out); }
+  .skip-link { position:absolute; left:12px; top:-48px; z-index:100; background:var(--primary); color:var(--on-primary); padding:8px 14px; border-radius:6px; font-size:13px; font-weight:600; transition:top .15s var(--ease-out); }
   .skip-link:focus { top:10px; }
   .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-
-  /* Hit areas: icon-only row actions were 12-14px */
-  .edit-btn, .del-btn { min-width:28px; min-height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; margin-left:0 !important; }
+  .edit-btn, .del-btn { min-width:30px; min-height:30px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; margin-left:0 !important; }
   .edit-btn:hover { background:var(--primary-soft); } .del-btn:hover { background:var(--danger-soft); }
-  button:active:not(:disabled), .btn-primary:active { transform:scale(.97); }
-  .btn-danger { background:var(--danger); color:var(--on-danger); }
-
-  /* Empty state that teaches the next step */
   .empty-state { display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:44px 24px; }
   .empty-state svg { width:132px; height:auto; margin-bottom:10px; }
-  .empty-state-title { font-size:1.0625rem; font-weight:600; color:var(--text); letter-spacing:-0.012em; }
+  .empty-state-title { font-size:1rem; font-weight:600; color:var(--text); }
   .empty-state-body { max-width:46ch; font-size:13px; line-height:1.55; color:var(--text-muted); }
   .empty-state code { font-size:12px; padding:1px 6px; border-radius:6px; background:var(--surface-3); color:var(--text); }
 
-  /* Login: authored route graphic */
-  .route-path { stroke-dasharray:1; stroke-dashoffset:1; animation:routeDraw 1.5s var(--ease-out) .25s forwards; }
-  .route-node { opacity:0; transform-box:fill-box; transform-origin:center; animation:nodeIn .45s var(--ease-out) forwards; }
-  .route-halo { opacity:0; transform-box:fill-box; transform-origin:center; animation:haloOut 2.4s var(--ease-out) 1.7s 2 both; }
-  @keyframes routeDraw { to { stroke-dashoffset:0; } }
-  @keyframes nodeIn { from { opacity:0; transform:scale(.4); } to { opacity:1; transform:scale(1); } }
-  @keyframes haloOut { 0% { opacity:.55; transform:scale(.6); } 100% { opacity:0; transform:scale(1.9); } }
+  /* Sign-in */
+  #loginScreen { background:var(--bg); }
+  .login-shell { border-radius:12px; box-shadow:0 8px 32px -8px var(--shadow-2), 0 1px 3px var(--shadow); }
+  .login-art { background:var(--primary-soft); }
+  [data-theme="dark"] .login-art { background:#10213a; }
 
-  /* Reduced motion: keep the state change (a short fade), drop movement */
   @media (prefers-reduced-motion: reduce) {
     .tab-panel.active { animation:fade .12s linear both; }
-    .btn-primary:hover, .btn-primary:active, button:active:not(:disabled), .icon-btn:hover, .card.elev:hover,
-    .metric-tile:hover, .stat-card:hover, .metric-card:hover { transform:none; }
-    .drawer, #sideRail { transition:none; }
-    .route-path { animation:none; stroke-dashoffset:0; } .route-node { animation:none; opacity:1; } .route-halo { display:none; }
+    button:active:not(:disabled), .btn-primary:active { transform:none; }
+    .cov-seg { transition:none; } .drawer, #sideRail { transition:none; }
   }
 </style>
 </head>
@@ -496,34 +591,19 @@
         <p id="loginError" class="text-xs hidden" style="color:var(--danger)"></p>
         <button type="submit" class="btn-primary w-full text-sm font-medium py-2.5 rounded-lg">Sign in</button>
       </form>
-      <p class="text-[11px] mt-7" style="color:var(--text-faint)">Access is managed by your administrator. Contact them if you need an account or a password reset.</p>
+      <p class="text-xs mt-7" style="color:var(--text-faint)">Access is managed by your administrator. Contact them if you need an account or a password reset.</p>
       <p class="text-[10px] mt-2" style="color:var(--text-faint)">v{{ app_version }}</p>
     </div>
 
-    <!-- Right: brand panel. Black and brass like the PODS-2 mark; the graphic is the product's own rhythm: plan the week, visit, move the pipeline -->
-    <div class="hidden md:flex relative flex-col items-center justify-center px-8 py-10 overflow-hidden" style="background:#0b141d">
-      <div class="relative z-10 text-center mb-4">
-        <h2 class="text-xl font-semibold leading-snug" style="color:#f4f7fb">Welcome to the<br>Dashboard Tracker</h2>
-        <p class="text-[12px] mt-2" style="color:rgba(244,247,251,.74)">Track every opportunity, strategy and target in one place</p>
+    <!-- Right: what the product is, drawn as the product -->
+    <div class="hidden md:flex relative flex-col items-center justify-center px-8 py-10 login-art">
+      <div class="text-center mb-5">
+        <h2 class="text-xl font-semibold leading-snug" style="color:var(--text)">Your pipeline, visits and weekly plan in one place</h2>
+        <p class="text-[13px] mt-2" style="color:var(--text-muted)">Update an opportunity in seconds. Plan the week. Show the team what moved.</p>
       </div>
-      <svg viewBox="0 0 360 260" class="relative z-10 w-full max-w-[340px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A route climbing across Monday to Friday, one account visit each day">
-        <g stroke="rgba(244,247,251,.09)" stroke-width="1"><path d="M40 40V210M110 40V210M180 40V210M250 40V210M320 40V210"/></g>
-        <path d="M24 210H336" stroke="rgba(244,247,251,.22)" stroke-width="1"/>
-        <path d="M24 150H336M24 90H336" stroke="rgba(244,247,251,.06)" stroke-width="1" stroke-dasharray="2 5"/>
-        <g font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="rgba(244,247,251,.62)" text-anchor="middle">
-          <text x="40" y="232">MON</text><text x="110" y="232">TUE</text><text x="180" y="232">WED</text><text x="250" y="232">THU</text><text x="320" y="232">FRI</text>
-        </g>
-        <path class="route-path" pathLength="1" d="M40 180 C72 178 84 144 110 140 S150 138 180 112 S222 104 250 84 S298 62 320 48" stroke="#d7b06a" stroke-width="2.5" stroke-linecap="round"/>
-        <g fill="#0b141d" stroke="#d7b06a" stroke-width="2">
-          <circle class="route-node" style="animation-delay:.35s" cx="40" cy="180" r="5"/>
-          <circle class="route-node" style="animation-delay:.6s" cx="110" cy="140" r="5"/>
-          <circle class="route-node" style="animation-delay:.85s" cx="180" cy="112" r="5"/>
-          <circle class="route-node" style="animation-delay:1.1s" cx="250" cy="84" r="5"/>
-        </g>
-        <circle class="route-halo" cx="320" cy="48" r="12" fill="#d7b06a"/>
-        <circle class="route-node" style="animation-delay:1.35s" cx="320" cy="48" r="7" fill="#d7b06a" stroke="#0b141d" stroke-width="2"/>
+      <svg viewBox="0 0 388 214" class="w-full max-w-[388px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pipeline board with four stages: Lead, Prospecting, Negotiation and Closed">
+        <g font-family="Inter, sans-serif" font-size="11" font-weight="600" fill="var(--text)"><g><rect x="4" y="4" width="88" height="206" rx="8" fill="var(--surface)" opacity=".7"/><circle cx="16" cy="19" r="4" fill="#7d8a9c"/><text x="26" y="23">Lead</text><rect x="12" y="36" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="18" y="44" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="18" y="55" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="18" y="68" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="12" y="88" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="18" y="96" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="18" y="107" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="18" y="120" width="60" height="4" rx="2" fill="var(--surface-3)"/></g><g><rect x="100" y="4" width="88" height="206" rx="8" fill="var(--surface)" opacity=".7"/><circle cx="112" cy="19" r="4" fill="#d99a1b"/><text x="122" y="23">Prospecting</text><rect x="108" y="36" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="114" y="44" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="114" y="55" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="68" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="68" width="18" height="4" rx="2" fill="var(--primary)"/><rect x="108" y="88" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="114" y="96" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="114" y="107" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="120" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="120" width="30" height="4" rx="2" fill="var(--primary)"/><rect x="108" y="140" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="114" y="148" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="114" y="159" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="172" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="114" y="172" width="42" height="4" rx="2" fill="var(--primary)"/></g><g><rect x="196" y="4" width="88" height="206" rx="8" fill="var(--surface)" opacity=".7"/><circle cx="208" cy="19" r="4" fill="#0b5cd5"/><text x="218" y="23">Negotiation</text><rect x="204" y="36" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="210" y="44" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="210" y="55" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="210" y="68" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="210" y="68" width="48" height="4" rx="2" fill="var(--primary)"/><rect x="204" y="88" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="210" y="96" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="210" y="107" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="210" y="120" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="210" y="120" width="54" height="4" rx="2" fill="var(--primary)"/></g><g><rect x="292" y="4" width="88" height="206" rx="8" fill="var(--surface)" opacity=".7"/><circle cx="304" cy="19" r="4" fill="#0f7b4b"/><text x="314" y="23">Closed</text><rect x="300" y="36" width="72" height="44" rx="6" fill="var(--surface)" stroke="var(--border)"/><rect x="306" y="44" width="44" height="5" rx="2.5" fill="var(--border-strong)"/><rect x="306" y="55" width="30" height="4" rx="2" fill="var(--surface-3)"/><rect x="306" y="68" width="60" height="4" rx="2" fill="var(--surface-3)"/><rect x="306" y="68" width="60" height="4" rx="2" fill="#0f7b4b"/></g></g>
       </svg>
-      <p class="relative z-10 text-[12px] mt-3 text-center" style="color:rgba(244,247,251,.74)">Plan the week. Visit the accounts. Move the pipeline.</p>
     </div>
   </div>
 </div>
@@ -542,6 +622,15 @@
       <i class="fa-solid fa-magnifying-glass flex-shrink-0"></i><span class="flex-1 text-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search opportunities, accounts, features…</span><span class="chip flex-shrink-0" style="padding:1px 6px;font-size:11px;color:var(--text-faint)">Ctrl K</span>
     </button>
     <button id="searchTriggerBtnMobile" type="button" class="icon-btn md:hidden" title="Search (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
+    <div id="newMenuWrap" class="relative" style="display:none">
+      <button id="newBtn" type="button" class="btn-primary flex items-center gap-2" aria-haspopup="menu" aria-expanded="false"><i class="fa-solid fa-plus"></i><span>New</span><i class="fa-solid fa-chevron-down text-[10px]"></i></button>
+      <div id="newMenu" class="menu hidden" role="menu">
+        <button type="button" role="menuitem" data-new="opportunity"><span class="mi"><i class="fa-solid fa-handshake"></i></span><span><b>Opportunity</b><span class="d">A qualified deal in your pipeline</span></span></button>
+        <button type="button" role="menuitem" data-new="lead"><span class="mi"><i class="fa-solid fa-user-plus"></i></span><span><b>Lead</b><span class="d">An early prospect to qualify later</span></span></button>
+        <button type="button" role="menuitem" data-new="visit"><span class="mi"><i class="fa-solid fa-route"></i></span><span><b>Visit or call</b><span class="d">Log or plan an activity on an account</span></span></button>
+        <button type="button" role="menuitem" data-new="blocker"><span class="mi"><i class="fa-solid fa-triangle-exclamation"></i></span><span><b>Blocker</b><span class="d">Raise something you need help with</span></span></button>
+      </div>
+    </div>
     <button id="quickConfigBtn" title="Configuration" class="icon-btn" style="display:none"><i class="fa-solid fa-list-check"></i></button>
     <button id="quickSettingsBtn" title="Settings" class="icon-btn" style="display:none"><i class="fa-solid fa-gear"></i></button>
     <div class="relative">
@@ -549,7 +638,7 @@
       <div id="notifPanel" class="notif-panel hidden">
         <div class="notif-panel-head">
           <span class="text-sm font-medium" style="color:var(--text)">Notifications</span>
-          <span id="notifPanelCount" class="text-[11px]" style="color:var(--text-faint)"></span>
+          <span id="notifPanelCount" class="text-xs" style="color:var(--text-faint)"></span>
         </div>
         <div id="notifPanelList" class="notif-panel-list"></div>
       </div>
@@ -559,7 +648,7 @@
       <button id="profileBtn" type="button" class="flex items-center gap-2" title="My Profile" style="background:none;border:none;cursor:pointer;padding:0">
         <div class="text-right hidden sm:block pl-2">
           <p id="topUserName" class="text-xs font-medium leading-tight" style="color:var(--text)"></p>
-          <p id="topUserRole" class="text-[10px] uppercase tracking-wide leading-tight" style="color:var(--primary)"></p>
+          <p id="topUserRole" class="text-xs leading-tight capitalize" style="color:var(--text-muted)"></p>
         </div>
         <div id="avatar" class="w-9 h-9 rounded-full btn-primary flex items-center justify-center text-sm font-semibold"></div>
       </button>
@@ -621,59 +710,33 @@
 
       <!-- Metric strip -->
       <h1 id="pageH1" class="sr-only">Dashboard Tracker</h1>
-      <div id="metricStripWrap" class="px-6 pt-6">
-        <div class="card elev metric-hero">
-          <div class="metric-hero-eyebrow">
-            <p class="section-label" style="margin:0"><i class="fa-solid fa-chart-pie mr-1.5" style="color:var(--primary)"></i>Revenue Overview</p>
-            <p id="heroAsOf" class="text-[11px]" style="color:var(--text-faint)"></p>
+      <div id="metricStripWrap" class="px-8 pt-6">
+        <section class="card elev kpi" aria-label="Revenue overview">
+          <div class="kpi-top">
+            <div><h2 id="metricTargetLabel" class="kpi-title">Full-Year 2026 Target</h2><p id="heroAsOf" class="kpi-sub"></p></div>
+            <div class="kpi-cov"><span id="coveragePct" class="kpi-cov-pct">–</span><span class="kpi-cov-cap">of target covered</span></div>
           </div>
-          <div class="metric-hero-grid">
-            <div class="metric-gauge-col">
-              <div class="metric-gauge-wrap">
-                <div id="coverageGaugeChart"></div>
-                <div class="metric-gauge-center">
-                  <p id="coveragePct" class="metric-gauge-pct">–</p>
-                  <p class="metric-gauge-caption">covered</p>
-                </div>
-              </div>
-              <p class="metric-gauge-title"><i class="fa-solid fa-bullseye mr-1" style="color:var(--primary)"></i><span id="metricTargetLabel">Full-Year 2026 Target</span></p>
-              <p id="metricTarget" class="metric-gauge-target">–</p>
-            </div>
-            <div class="metric-tiles">
-              <div class="metric-tile" style="--tile-accent:var(--success)">
-                <div class="metric-tile-icon"><i class="fa-solid fa-circle-check"></i></div>
-                <div class="min-w-0"><p class="metric-tile-label">Achieved (YTD)</p><p id="metricAchieved" class="metric-tile-value">–</p></div>
-              </div>
-              <div class="metric-tile" style="--tile-accent:#12b5cb">
-                <div class="metric-tile-icon"><i class="fa-solid fa-layer-group"></i></div>
-                <div class="min-w-0"><p class="metric-tile-label">2026 Pipeline + Recurring</p><p id="metricPipeline" class="metric-tile-value">–</p></div>
-              </div>
-              <div class="metric-tile" style="--tile-accent:var(--danger)">
-                <div class="metric-tile-icon"><i class="fa-solid fa-arrow-trend-down"></i></div>
-                <div class="min-w-0"><p class="metric-tile-label">Remaining Gap</p><p id="metricGap" class="metric-tile-value">–</p></div>
-              </div>
-            </div>
+          <div class="kpi-grid">
+            <div class="kpi-cell"><p class="kpi-label"><i class="dot" style="background:var(--border-strong)"></i>FY target</p><p id="metricTarget" class="kpi-value">–</p></div>
+            <div class="kpi-cell"><p class="kpi-label"><i class="dot seg-ach"></i>Achieved (YTD)</p><p id="metricAchieved" class="kpi-value">–</p></div>
+            <div class="kpi-cell"><p class="kpi-label"><i class="dot seg-pipe"></i>2026 pipeline + recurring</p><p id="metricPipeline" class="kpi-value">–</p></div>
+            <div class="kpi-cell"><p class="kpi-label"><i class="dot" style="background:var(--danger)"></i>Remaining gap</p><p id="metricGap" class="kpi-value">–</p></div>
           </div>
-          <!-- New-information context row, not a repeat of the numbers above - a quick
-               pull from Pipeline Analytics (opportunity count, blocked) and Account
-               Coverage (accounts tracked, engaged %), scoped to the same AM if filtered. -->
+          <div id="coverageBar" class="cov-bar" role="img" aria-label="Share of the full-year target already covered"></div>
           <div id="heroContext" class="metric-context-row"></div>
-        </div>
+        </section>
       </div>
 
       <!-- ============ MANAGEMENT VIEW ============ -->
       <section id="tab-management" class="tab-panel px-8 py-7">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <div>
-            <p class="section-label mb-1">Executive Summary</p>
-            <p class="page-title">Management View</p>
-          </div>
+          <div><p class="page-title">Management View</p><p class="page-sub">Team pipeline, coverage and where attention is needed.</p></div>
           <div class="flex flex-wrap items-center gap-2.5">
             <div class="select-ico">
               <i class="fa-solid fa-user-tie"></i>
               <select id="mgmtFilterAM" class="field-ico text-sm py-2"><option value="">All Account Managers</option></select>
             </div>
-            <span class="text-[11px]" style="color:var(--text-faint)"><i class="fa-solid fa-arrow-pointer mr-1"></i>Double-click any item to open the full opportunity</span>
+            <span class="text-xs" style="color:var(--text-faint)"><i class="fa-solid fa-arrow-pointer mr-1"></i>Double-click any item to open the full opportunity</span>
           </div>
         </div>
 
@@ -684,7 +747,7 @@
         <div class="mg-kpi-grid mb-4">
           <div class="metric-tile" style="--tile-accent:var(--text-muted)"><div class="metric-tile-icon"><i class="fa-solid fa-bullseye"></i></div><div class="min-w-0"><p class="metric-tile-label">FY2026 Target</p><p id="mgTarget" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--success)"><div class="metric-tile-icon"><i class="fa-solid fa-circle-check"></i></div><div class="min-w-0"><p class="metric-tile-label">Achieved YTD</p><p id="mgAchieved" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:#12b5cb"><div class="metric-tile-icon"><i class="fa-solid fa-arrows-rotate"></i></div><div class="min-w-0"><p class="metric-tile-label">Recurring</p><p id="mgRecurring" class="metric-tile-value">–</p></div></div>
+          <div class="metric-tile" style="--tile-accent:#0e8aa0"><div class="metric-tile-icon"><i class="fa-solid fa-arrows-rotate"></i></div><div class="min-w-0"><p class="metric-tile-label">Recurring</p><p id="mgRecurring" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--primary)"><div class="metric-tile-icon"><i class="fa-solid fa-layer-group"></i></div><div class="min-w-0"><p class="metric-tile-label">2026 Pipeline</p><p id="mgPipeline" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--danger)"><div class="metric-tile-icon"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="min-w-0"><p class="metric-tile-label">Remaining Gap</p><p id="mgGap" class="metric-tile-value">–</p></div></div>
           <div class="metric-tile" style="--tile-accent:var(--text-muted)"><div class="metric-tile-icon"><i class="fa-solid fa-list-check"></i></div><div class="min-w-0"><p class="metric-tile-label">Framework Health</p><p id="mgFramework" class="metric-tile-value">–</p></div></div>
@@ -744,19 +807,20 @@
       <section id="tab-tracker" class="tab-panel active px-8 py-7">
         <!-- Page header: title + primary actions - kept apart from the filter bar below
              so filtering/sorting controls aren't sharing a row with page-level actions. -->
-        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
+        <div class="page-head">
           <div>
-            <p class="section-label mb-1">Sales Pipeline</p>
             <p class="page-title">Tracker</p>
+            <p class="page-sub">Every opportunity and lead, kept up to date by the account manager who owns it.</p>
           </div>
-          <div class="flex items-center gap-1 card p-1" style="width:fit-content">
-            <button type="button" id="tkViewOpps" class="vt-tabbtn active" data-tkview="opps">Opportunities</button>
-            <button type="button" id="tkViewAccts" class="vt-tabbtn" data-tkview="accounts">Accounts</button>
+          <div class="page-actions">
+            <button id="exportPdfBtn" class="btn-secondary"><i class="fa-solid fa-file-pdf mr-1.5" style="color:var(--danger)"></i>Export PDF</button>
+            <button id="addDealBtn" class="btn-primary"><i class="fa-solid fa-plus mr-1.5"></i>Add opportunity</button>
           </div>
-          <div class="flex items-center gap-2.5">
-            <button id="exportPdfBtn" class="text-sm px-4 py-2.5 rounded-lg transition" style="color:var(--text);border:1px solid var(--border)" onmouseover="this.style.background='var(--surface-2)'" onmouseout="this.style.background='transparent'"><i class="fa-solid fa-file-pdf mr-1.5" style="color:var(--danger)"></i>Export PDF</button>
-            <button id="addDealBtn" class="btn-primary text-sm px-4 py-2.5 rounded-lg transition"><i class="fa-solid fa-plus mr-1.5"></i>Add Opportunity</button>
-          </div>
+        </div>
+        <div class="tabs" role="tablist">
+          <button type="button" id="tkViewOpps" class="vt-tabbtn active" data-tkview="opps" role="tab">Opportunities</button>
+          <button type="button" id="tkViewBoard" class="vt-tabbtn" data-tkview="board" role="tab">Board</button>
+          <button type="button" id="tkViewAccts" class="vt-tabbtn" data-tkview="accounts" role="tab">Accounts</button>
         </div>
 
         <!-- Filter bar: filtering/sorting only, nothing else -->
@@ -795,20 +859,18 @@
           </div>
         </div>
 
-        <p id="amFocusNote" class="text-[11px] mb-2" style="display:none;color:var(--primary)"><i class="fa-solid fa-user-check mr-1"></i>Showing <b>your</b> opportunities by default. Change the Account Manager filter to see the whole team.</p>
-        <p class="text-[11px] mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Double-click any row to open the full opportunity detail. <b>Rev 2026</b> = revenue realizable in the remaining H2 2026.</p>
+        <p id="amFocusNote" class="text-xs mb-2" style="display:none;color:var(--primary)"><i class="fa-solid fa-user-check mr-1"></i>Showing <b>your</b> opportunities by default. Change the Account Manager filter to see the whole team.</p>
+        <p class="text-xs mb-2" style="color:var(--text-muted)"><i class="fa-solid fa-circle-info mr-1"></i>Change a stage or progress right in the row. Double-click a row for the full detail. <b>Rev 2026</b> is revenue realizable in the remaining H2 2026.</p>
 
         <div id="dealsTable"></div>
+        <div id="dealsBoard" style="display:none"></div>
         <div id="accountsView" style="display:none"></div>
       </section>
 
       <!-- ============ MY WEEKLY PLAN ============ -->
       <section id="tab-weeklyplan" class="tab-panel px-8 py-7">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <div>
-            <p class="section-label mb-1">Visit Planning</p>
-            <p class="page-title">My Weekly Plan</p>
-          </div>
+          <div><p class="page-title">My Weekly Plan</p><p class="page-sub">Plan your visits for the week.</p></div>
         </div>
 
         <div class="card elev tracker-toolbar px-4 py-3 mb-4 flex flex-wrap items-center gap-2.5">
@@ -823,7 +885,7 @@
           </div>
         </div>
 
-        <p class="text-[11px] mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>No day = no plan.</b> This plan is checked at the start of next week's meeting.</p>
+        <p class="text-xs mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>No day = no plan.</b> This plan is checked at the start of next week's meeting.</p>
 
         <div id="wpOwnWrap">
           <div id="wpDayCards" class="space-y-3"></div>
@@ -893,11 +955,8 @@
       <!-- ============ ACCOUNTS & VISITS ============ -->
       <section id="tab-visits" class="tab-panel px-8 py-7">
         <div class="flex flex-wrap items-end justify-between gap-3 mb-4">
-          <div>
-            <p class="section-label mb-1">Sales Cadence</p>
-            <p class="page-title">Accounts &amp; Visits</p>
-          </div>
-          <p id="vtAsOf" class="text-[11px]" style="color:var(--text-faint)"></p>
+          <div><p class="page-title">Accounts &amp; Visits</p><p class="page-sub">Daily log, visit cadence and the Monday weekly meeting.</p></div>
+          <p id="vtAsOf" class="text-xs" style="color:var(--text-faint)"></p>
         </div>
         <div id="vtTabs" class="flex flex-wrap gap-1.5 mb-4"></div>
         <div id="vtBody"></div>
@@ -913,7 +972,7 @@
       <div id="vtPrioModal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center z-50 px-4">
         <div class="card w-full max-w-lg elev p-6" style="contain:none">
           <div class="flex items-start justify-between mb-1"><p id="vtPrioTitle" class="text-sm font-semibold" style="color:var(--text)">Priority accounts</p><button data-close-modal="vtPrioModal" style="color:var(--text-muted)"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-          <p class="text-[11px] mb-3" style="color:var(--text-faint)">Tick the customers you're focusing on. Priority accounts are visited weekly; the rest fall back to monthly / quarterly.</p>
+          <p class="text-xs mb-3" style="color:var(--text-faint)">Tick the customers you're focusing on. Priority accounts are visited weekly; the rest fall back to monthly / quarterly.</p>
           <input id="vtPrioSearch" type="text" placeholder="Search account…" class="field w-full px-3 py-2 text-sm mb-2">
           <div id="vtPrioList" class="space-y-1" style="max-height:46vh;overflow:auto"></div>
           <div class="flex items-center gap-2 pt-3"><span id="vtPrioCount" class="text-xs" style="color:var(--text-muted)"></span>
@@ -924,7 +983,7 @@
       <div id="vtNewAcctModal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center z-50 px-4">
         <div class="card w-full max-w-md elev p-6" style="contain:none">
           <div class="flex items-start justify-between mb-1"><p class="text-sm font-semibold" style="color:var(--text)">Add an account</p><button data-close-modal="vtNewAcctModal" style="color:var(--text-muted)"><i class="fa-solid fa-xmark text-lg"></i></button></div>
-          <p class="text-[11px] mb-3" style="color:var(--text-faint)">For a customer or prospect that isn't in the list yet - no opportunity needed. You can plan visits to it right away.</p>
+          <p class="text-xs mb-3" style="color:var(--text-faint)">For a customer or prospect that isn't in the list yet - no opportunity needed. You can plan visits to it right away.</p>
           <form id="vtNewAcctForm" class="space-y-3">
             <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Customer / account name</label><input id="vtNewAcctName" type="text" required class="field w-full px-3 py-2 text-sm"></div>
             <div id="vtNewAcctAmWrap"><label class="block text-xs mb-1" style="color:var(--text-muted)">Account manager</label><select id="vtNewAcctAm" class="field w-full px-3 py-2 text-sm"></select></div>
@@ -990,7 +1049,7 @@
             <div class="flex items-center gap-3">
               <div id="vtAccLogoPreview" class="flex items-center justify-center rounded-lg" style="width:84px;height:56px;background:#fff;border:1px solid var(--border)"></div>
               <div class="flex-1"><label class="block text-xs mb-1" style="color:var(--text-muted)">Logo <span style="color:var(--text-faint)">(PNG / JPG, uploads immediately)</span></label>
-                <input id="vtAccLogoFile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" class="text-xs w-full"> <button type="button" id="vtAccLogoRemove" class="text-[11px] mt-1" style="color:var(--danger)">Remove logo</button></div>
+                <input id="vtAccLogoFile" type="file" accept=".png,.jpg,.jpeg,.webp,.gif" class="text-xs w-full"> <button type="button" id="vtAccLogoRemove" class="text-xs mt-1" style="color:var(--danger)">Remove logo</button></div>
             </div>
             <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Account name</label><input id="vtAccName" type="text" required class="field w-full px-3 py-2 text-sm"></div>
             <div class="grid grid-cols-2 gap-3">
@@ -1005,7 +1064,7 @@
 
       <div id="vtDetailModal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center z-50 px-4">
         <div class="card w-full max-w-5xl elev p-6" style="contain:none;max-height:86vh;overflow:auto">
-          <div class="flex items-start justify-between mb-3"><div><p id="vtDetailTitle" class="text-sm font-semibold" style="color:var(--text)"></p><p class="text-[11px]" style="color:var(--text-faint)">Double-click a row to open that account manager's page</p></div><button data-close-modal="vtDetailModal" style="color:var(--text-muted)"><i class="fa-solid fa-xmark text-lg"></i></button></div>
+          <div class="flex items-start justify-between mb-3"><div><p id="vtDetailTitle" class="text-sm font-semibold" style="color:var(--text)"></p><p class="text-xs" style="color:var(--text-faint)">Double-click a row to open that account manager's page</p></div><button data-close-modal="vtDetailModal" style="color:var(--text-muted)"><i class="fa-solid fa-xmark text-lg"></i></button></div>
           <div id="vtDetailBody" class="overflow-x-auto"></div>
         </div>
       </div>
@@ -1019,7 +1078,7 @@
           <select id="aFilterStage" class="field text-sm px-3 py-1.5"><option value="">All Stages</option></select>
           <select id="aFilterQuarter" class="field text-sm px-3 py-1.5"><option value="">All Quarters</option></select>
           <button id="aFilterClear" class="text-sm px-3 py-1.5 rounded-lg" style="color:var(--text-muted)"><i class="fa-solid fa-xmark mr-1"></i>Clear</button>
-          <span id="aFilterActive" class="text-[11px]" style="color:var(--text-faint)"></span>
+          <span id="aFilterActive" class="text-xs" style="color:var(--text-faint)"></span>
           <div class="flex-1"></div>
           <button id="exportTrackerBtn" class="text-sm card px-3 py-1.5" style="color:var(--text)" title="Export every AM's strategy and 8-proof activities in the shared Sales Activity Tracker layout">
             <i class="fa-solid fa-file-excel mr-1.5" style="color:#1e8e3e"></i>Export Tracker sheet
@@ -1038,7 +1097,7 @@
           <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Opportunities</p><p id="kpiCount" class="stat-value">0</p></div>
           <div class="stat-card" style="--stat-accent:var(--text)"><p class="stat-label">Pipeline (TCV)</p><p id="kpiValue" class="stat-value">–</p></div>
           <div class="stat-card" style="--stat-accent:var(--primary)"><p class="stat-label">2026 Rev</p><p id="kpiRev2026" class="stat-value">–</p></div>
-          <div class="stat-card" style="--stat-accent:#12b5cb"><p class="stat-label">Weighted</p><p id="kpiWeighted" class="stat-value">–</p></div>
+          <div class="stat-card" style="--stat-accent:#0e8aa0"><p class="stat-label">Weighted</p><p id="kpiWeighted" class="stat-value">–</p></div>
           <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Avg Deal</p><p id="kpiAvg" class="stat-value">–</p></div>
           <div class="stat-card" style="--stat-accent:var(--success)"><p class="stat-label">Closed Won</p><p id="kpiClosed" class="stat-value">–</p></div>
           <div class="stat-card" style="--stat-accent:var(--danger)"><p class="stat-label">Blocked</p><p id="kpiBlocked" class="stat-value">0</p></div>
@@ -1048,14 +1107,14 @@
           <div class="card elev p-5 mb-4">
             <div class="flex items-center justify-between mb-1 flex-wrap gap-2">
               <p class="text-sm font-medium">Pipeline vs Account Manager Gap</p>
-              <span class="text-[11px]" style="color:var(--text-faint)">Gap = Target &minus; YTD actual &minus; FY26 recurring (no churn) &minus; 2026 pipeline</span>
+              <span class="text-xs" style="color:var(--text-faint)">Gap = Target &minus; YTD actual &minus; FY26 recurring (no churn) &minus; 2026 pipeline</span>
             </div>
             <div id="amTargetsImportWrap" class="flex flex-wrap items-center gap-2 mb-3" style="display:none">
               <input id="amTargetsImportFile" type="file" accept=".xlsx" class="text-xs" style="color:var(--text-muted)">
               <button id="amTargetsImportBtn" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-file-arrow-up mr-1"></i>Import Target/Actual/Recurring</button>
-              <span class="text-[11px]" style="color:var(--text-faint)">Uses the same monthly &quot;PODS (2)&quot; workbook as Performance import.</span>
+              <span class="text-xs" style="color:var(--text-faint)">Uses the same monthly &quot;PODS (2)&quot; workbook as Performance import.</span>
             </div>
-            <p id="amTargetsImportResult" class="text-[11px] mb-3" style="color:var(--text-muted)"></p>
+            <p id="amTargetsImportResult" class="text-xs mb-3" style="color:var(--text-muted)"></p>
             <p id="amTargetTeam" class="text-xs mb-3" style="color:var(--text-muted)"></p>
             <div class="overflow-x-auto">
               <table class="w-full text-sm" id="amGapTable">
@@ -1072,15 +1131,15 @@
                 <tbody id="amGapBody"></tbody>
               </table>
             </div>
-            <p class="text-[11px] mt-3" style="color:var(--text-faint)">Enter each AM's target, YTD actual and FY26 recurring under <b>Settings &rarr; Account Manager Targets</b>. Recurring assumes no churn for the rest of FY 2026.</p>
+            <p class="text-xs mt-3" style="color:var(--text-faint)">Enter each AM's target, YTD actual and FY26 recurring under <b>Settings &rarr; Account Manager Targets</b>. Recurring assumes no churn for the rest of FY 2026.</p>
           </div>
         </div>
 
         <div id="atab-breakdown" class="atab-pane" style="display:none">
-          <p class="text-[11px] mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>Export Tracker sheet</b> produces one row per activity in the exact column order of the shared H2 2026 Sales Activity Tracker — paste straight into the <b>Tracker</b> sheet in OneDrive. Respects the Account Manager filter above.</p>
+          <p class="text-xs mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>Export Tracker sheet</b> produces one row per activity in the exact column order of the shared H2 2026 Sales Activity Tracker — paste straight into the <b>Tracker</b> sheet in OneDrive. Respects the Account Manager filter above.</p>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Account Manager</p><span class="text-[11px]" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartAM"></div></div>
-            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Strategic Pillar</p><span class="text-[11px]" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartPillar"></div></div>
+            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Account Manager</p><span class="text-xs" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartAM"></div></div>
+            <div class="card elev p-5"><div class="flex items-center justify-between mb-3"><p class="text-sm font-medium">Pipeline by Strategic Pillar</p><span class="text-xs" style="color:var(--text-faint)">click a bar to drill down</span></div><div id="chartPillar"></div></div>
             <div class="card elev p-5"><p class="text-sm font-medium mb-3">Stage Distribution</p><div id="chartStage"></div></div>
             <div class="card elev p-5"><p class="text-sm font-medium mb-3">Pipeline by Target Quarter</p><div id="chartQuarter"></div></div>
             <div class="card elev p-5"><p class="text-sm font-medium mb-3">Top 8 Opportunities by TCV</p><div id="chartTop"></div></div>
@@ -1091,7 +1150,7 @@
           <div class="card elev p-5 mb-4">
             <div class="flex items-center justify-between mb-1">
               <p class="text-sm font-medium"><i class="fa-solid fa-list-check mr-1.5" style="color:var(--primary)"></i>Execution Framework &mdash; 8 Enterprise Proofs</p>
-              <span id="fwAvgLabel" class="text-[11px]" style="color:var(--text-faint)"></span>
+              <span id="fwAvgLabel" class="text-xs" style="color:var(--text-faint)"></span>
             </div>
             <p class="text-xs mb-3" style="color:var(--text-muted)">How far each proof has progressed across the filtered opportunities. Click a proof to see which deals are stuck there.</p>
             <div id="fwFunnel" class="space-y-2 mb-4"></div>
@@ -1105,7 +1164,7 @@
           <div class="card elev p-5 mb-4">
             <div class="flex items-center justify-between mb-1">
               <p class="text-sm font-medium"><i class="fa-solid fa-chess-knight mr-1.5" style="color:var(--primary)"></i>Strategy Coverage &mdash; How to Close</p>
-              <span id="strategyCoverPct" class="text-[11px]" style="color:var(--text-faint)"></span>
+              <span id="strategyCoverPct" class="text-xs" style="color:var(--text-faint)"></span>
             </div>
             <p class="text-xs mb-3" style="color:var(--text-muted)">Which opportunities have a documented closing strategy. Click a deal to read it.</p>
             <div id="strategyCoverBars" class="space-y-2 mb-4"></div>
@@ -1149,7 +1208,7 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1">Full-Year 2026 Target &amp; Progress</p>
-            <p class="text-[11px] mb-3" style="color:var(--text-faint)">The target is the full-year 2026 goal. Enter what you've already achieved this year and the recurring revenue expected in the coming months — the dashboard then shows the real remaining gap to close.</p>
+            <p class="text-xs mb-3" style="color:var(--text-faint)">The target is the full-year 2026 goal. Enter what you've already achieved this year and the recurring revenue expected in the coming months — the dashboard then shows the real remaining gap to close.</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-xs mb-1" style="color:var(--text-muted)">Full-Year 2026 Target (IDR)</label>
@@ -1166,7 +1225,7 @@
             </div>
             <div class="flex items-center gap-3 mt-3">
               <button id="saveTargetBtn" class="btn-primary text-sm px-4 py-2 rounded-lg">Save Target &amp; Progress</button>
-              <span id="settingsCoverageHint" class="text-[11px]" style="color:var(--text-muted)"></span>
+              <span id="settingsCoverageHint" class="text-xs" style="color:var(--text-muted)"></span>
             </div>
           </div>
           <div class="card elev p-5 lg:col-span-2">
@@ -1174,7 +1233,7 @@
               <p class="text-sm font-medium">Account Manager Targets, YTD Actual &amp; Recurring (FY 2026)</p>
               <button id="saveAmTargetsBtn" class="btn-primary text-xs px-3 py-1.5 rounded-lg">Save AM Figures</button>
             </div>
-            <p class="text-[11px] mb-3" style="color:var(--text-faint)">Per-AM numbers drive the <b>Pipeline vs Account Manager Gap</b> section on Analytics. Recurring FY26 assumes no churn for the rest of the year.</p>
+            <p class="text-xs mb-3" style="color:var(--text-faint)">Per-AM numbers drive the <b>Pipeline vs Account Manager Gap</b> section on Analytics. Recurring FY26 assumes no churn for the rest of the year.</p>
             <div class="overflow-x-auto">
               <table class="w-full text-sm">
                 <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
@@ -1198,7 +1257,7 @@
 
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1"><i class="fa-solid fa-code-merge mr-1.5" style="color:var(--primary)"></i>Merge Account Manager Name</p>
-            <p class="text-[11px] mb-4" style="color:var(--text-faint)">
+            <p class="text-xs mb-4" style="color:var(--text-faint)">
               A deal, task or coverage row can carry a name that doesn't match any registered user -
               e.g. typed with a short name ("Dimas") before that person's real full name
               ("Dimas Aradzna Himawan Nugroho") was ever set - which fragments one person's data
@@ -1223,11 +1282,11 @@
 
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1"><i class="fa-solid fa-robot mr-1.5" style="color:var(--primary)"></i>API keys &amp; agents</p>
-            <p class="text-[11px] mb-3" style="color:var(--text-faint)">Let an AI agent (via the MCP server) or another tool read - and optionally update - the dashboard. A key acts as the user you pick and gets exactly that user's permissions; <b>Read-only</b> additionally blocks every change. Prefer a dedicated user. Setup: <code>mcp_server/README.md</code> in the repo.</p>
+            <p class="text-xs mb-3" style="color:var(--text-faint)">Let an AI agent (via the MCP server) or another tool read - and optionally update - the dashboard. A key acts as the user you pick and gets exactly that user's permissions; <b>Read-only</b> additionally blocks every change. Prefer a dedicated user. Setup: <code>mcp_server/README.md</code> in the repo.</p>
             <div class="flex flex-wrap items-end gap-2 mb-3">
-              <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Key name</label><input id="akName" type="text" placeholder="e.g. Claude Desktop" class="field text-sm px-3 py-2" style="width:200px"></div>
-              <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Acts as</label><select id="akUser" class="field text-sm px-3 py-2" style="width:200px"></select></div>
-              <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Access</label><select id="akScope" class="field text-sm px-3 py-2"><option value="read">Read-only</option><option value="write">Read &amp; write</option></select></div>
+              <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Key name</label><input id="akName" type="text" placeholder="e.g. Claude Desktop" class="field text-sm px-3 py-2" style="width:200px"></div>
+              <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Acts as</label><select id="akUser" class="field text-sm px-3 py-2" style="width:200px"></select></div>
+              <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Access</label><select id="akScope" class="field text-sm px-3 py-2"><option value="read">Read-only</option><option value="write">Read &amp; write</option></select></div>
               <button id="akCreate" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-key mr-1.5"></i>Create key</button>
             </div>
             <div id="akNew" class="rounded-lg p-3 mb-3 text-xs" style="display:none;background:rgba(46,160,106,.12);color:var(--text)"></div>
@@ -1236,7 +1295,7 @@
 
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1"><i class="fa-solid fa-database mr-1.5" style="color:var(--primary)"></i>Data Backup &amp; Restore</p>
-            <p class="text-[11px] mb-4" style="color:var(--text-faint)">Download everything (opportunities, strategies, next actions with target dates, configuration and users) as one Excel file. The same file is the import template — use it to restore after a problem, or to move this dashboard to another cloud provider. Passwords are never exported; imported new users get the temporary password <b>changeme123</b>.</p>
+            <p class="text-xs mb-4" style="color:var(--text-faint)">Download everything (opportunities, strategies, next actions with target dates, configuration and users) as one Excel file. The same file is the import template — use it to restore after a problem, or to move this dashboard to another cloud provider. Passwords are never exported; imported new users get the temporary password <b>changeme123</b>.</p>
             <div class="flex flex-wrap items-center gap-3">
               <button id="exportXlsxBtn" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Export all data (.xlsx)</button>
               <span style="color:var(--border)">|</span>
@@ -1249,7 +1308,7 @@
 
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1"><i class="fa-solid fa-clock-rotate-left mr-1.5" style="color:var(--primary)"></i>Sync from v1.9 (PythonAnywhere)</p>
-            <p class="text-[11px] mb-4" style="color:var(--text-faint)">
+            <p class="text-xs mb-4" style="color:var(--text-faint)">
               While v1.9 (jphartogi.pythonanywhere.com) is still the live day-to-day system, pull its latest data
               into v2.0 directly over the web — no downloading or uploading a file. It's safe to run repeatedly:
               opportunities, tasks, users, login history, performance snapshots, account coverage and config are
@@ -1275,14 +1334,14 @@
             <div class="flex flex-wrap items-center gap-3">
               <button id="saveV1SyncConfigBtn" class="text-sm px-4 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text)">Save Connection</button>
               <button id="syncV1Btn" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-arrows-rotate mr-1.5"></i>Sync from v1.9</button>
-              <span id="v1SyncLastRun" class="text-[11px]" style="color:var(--text-faint)"></span>
+              <span id="v1SyncLastRun" class="text-xs" style="color:var(--text-faint)"></span>
             </div>
             <p id="syncV1Result" class="text-xs mt-3" style="color:var(--text-muted)"></p>
           </div>
 
           <div class="card elev p-5 lg:col-span-2">
             <p class="text-sm font-medium mb-1"><i class="fa-solid fa-arrows-rotate mr-1.5" style="color:var(--primary)"></i>Engine 1 Sync</p>
-            <p class="text-[11px] mb-4" style="color:var(--text-faint)">Push every opportunity here into Engine 1's PODS 2 (engine1.pythonanywhere.com) over its own API — creates new ones and updates ones already synced, so re-running it is always safe. Uses a login on Engine 1 for an account scoped to PODS 2 (or with rights over it); the password is stored here but never shown back.</p>
+            <p class="text-xs mb-4" style="color:var(--text-faint)">Push every opportunity here into Engine 1's PODS 2 (engine1.pythonanywhere.com) over its own API — creates new ones and updates ones already synced, so re-running it is always safe. Uses a login on Engine 1 for an account scoped to PODS 2 (or with rights over it); the password is stored here but never shown back.</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
                 <label class="block text-xs mb-1" style="color:var(--text-muted)">Engine 1 URL</label>
@@ -1302,9 +1361,9 @@
               <button id="syncEngine1Btn" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-arrows-rotate mr-1.5"></i>Sync to Engine 1</button>
               <span style="color:var(--border)">|</span>
               <button id="exportEngine1XlsxBtn" class="text-sm px-4 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Export for Engine 1 import</button>
-              <span id="engine1LastSync" class="text-[11px]" style="color:var(--text-faint)"></span>
+              <span id="engine1LastSync" class="text-xs" style="color:var(--text-faint)"></span>
             </div>
-            <p class="text-[11px] mt-2" style="color:var(--text-faint)">If this server can't reach Engine 1 directly (common on a free PythonAnywhere plan), use <b>Export for Engine 1 import</b> instead — download the file here and upload it from a PODS-2-scoped account's Settings → Data Backup → Import on Engine 1. Tick "Replace all" there each time to avoid duplicates.</p>
+            <p class="text-xs mt-2" style="color:var(--text-faint)">If this server can't reach Engine 1 directly (common on a free PythonAnywhere plan), use <b>Export for Engine 1 import</b> instead — download the file here and upload it from a PODS-2-scoped account's Settings → Data Backup → Import on Engine 1. Tick "Replace all" there each time to avoid duplicates.</p>
             <p id="engine1SyncResult" class="text-xs mt-3" style="color:var(--text-muted)"></p>
           </div>
         </div>
@@ -1324,7 +1383,7 @@
           <button id="saveMaxLoginLogsBtn" class="text-sm px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)">Save</button>
           <button id="exportLoginLogsBtn" class="btn-primary text-sm px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Export (.xlsx)</button>
         </div>
-        <p class="text-[11px] mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Every successful sign-in is recorded with its timestamp (Jakarta time, GMT+7) and IP address so you can see when each Account Manager last used the dashboard. Only the most recent logs (up to the limit above) are kept, so storage never grows unbounded.</p>
+        <p class="text-xs mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Every successful sign-in is recorded with its timestamp (Jakarta time, GMT+7) and IP address so you can see when each Account Manager last used the dashboard. Only the most recent logs (up to the limit above) are kept, so storage never grows unbounded.</p>
         <div class="card elev p-0 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm">
@@ -1373,7 +1432,7 @@
           <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-4">
             <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Target FY26</p><p id="pfTarget" class="stat-value tabular">–</p></div>
             <div class="stat-card" style="--stat-accent:var(--success)"><p class="stat-label">Actual YTD</p><p id="pfActual" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:#12b5cb"><p class="stat-label">MRC (rest of yr)</p><p id="pfMrc" class="stat-value tabular">–</p></div>
+            <div class="stat-card" style="--stat-accent:#0e8aa0"><p class="stat-label">MRC (rest of yr)</p><p id="pfMrc" class="stat-value tabular">–</p></div>
             <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">PO on Hand</p><p id="pfPo" class="stat-value tabular">–</p></div>
             <div class="stat-card" style="--stat-accent:var(--primary)"><p class="stat-label">Total Forecast</p><p id="pfForecast" class="stat-value tabular">–</p></div>
             <div class="stat-card" style="--stat-accent:var(--danger)"><p class="stat-label">Gap to Target</p><p id="pfGap" class="stat-value tabular">–</p></div>
@@ -1384,7 +1443,7 @@
           <div class="card elev p-5 mb-4">
             <div class="flex items-center justify-between mb-1">
               <p class="text-sm font-medium">Pipeline cover for the gap</p>
-              <span class="text-[11px]" style="color:var(--text-faint)">conservative rule: 3&times; the gap needs to be in pipeline</span>
+              <span class="text-xs" style="color:var(--text-faint)">conservative rule: 3&times; the gap needs to be in pipeline</span>
             </div>
             <p id="pfCoverSummary" class="text-xs mb-3" style="color:var(--text-muted)"></p>
             <div id="pfCoverBars" class="space-y-2"></div>
@@ -1444,7 +1503,7 @@
           <div class="card elev p-5 mb-4">
             <div class="flex items-center justify-between mb-1">
               <p class="text-sm font-medium"><i class="fa-solid fa-crown mr-1.5" style="color:var(--warning)"></i>Top revenue accounts &mdash; do we have pipeline there?</p>
-              <span id="pfTouchSummary" class="text-[11px]" style="color:var(--text-faint)"></span>
+              <span id="pfTouchSummary" class="text-xs" style="color:var(--text-faint)"></span>
             </div>
             <p class="text-xs mb-3" style="color:var(--text-muted)">Your biggest earners cross-checked against opportunities in this dashboard. Accounts with no pipeline are your upsell blind spots.</p>
             <div class="overflow-x-auto"><table class="w-full text-sm tabular">
@@ -1473,13 +1532,13 @@
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="card elev p-5">
             <p class="text-sm font-medium mb-1">Deal Stages</p>
-            <p class="text-[11px] mb-3" style="color:var(--text-faint)">Order here is the order shown in dropdowns and charts.</p>
+            <p class="text-xs mb-3" style="color:var(--text-faint)">Order here is the order shown in dropdowns and charts.</p>
             <div id="stagesList" class="space-y-2 mb-3"></div>
             <div class="flex gap-2"><input id="newStageInput" type="text" placeholder="New stage" class="field flex-1 px-3 py-2 text-sm"><button id="addStageBtn" class="text-sm px-4 py-2 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button></div>
           </div>
           <div class="card elev p-5">
             <p class="text-sm font-medium mb-1">Strategic Pillars</p>
-            <p class="text-[11px] mb-3" style="color:var(--text-faint)">Product / solution categories.</p>
+            <p class="text-xs mb-3" style="color:var(--text-faint)">Product / solution categories.</p>
             <div id="pillarsList" class="space-y-2 mb-3"></div>
             <div class="flex gap-2"><input id="newPillarInput" type="text" placeholder="New pillar" class="field flex-1 px-3 py-2 text-sm"><button id="addPillarBtn" class="text-sm px-4 py-2 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button></div>
           </div>
@@ -1548,7 +1607,7 @@
         <div class="rounded-lg p-3" style="border:1px solid var(--border)">
           <div class="flex items-center justify-between mb-1">
             <p class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-list-check mr-1" style="color:var(--primary)"></i>8 Enterprise Proofs &mdash; execution framework</p>
-            <span id="proofsProgressLabel" class="text-[11px]" style="color:var(--text-faint)">0 / 8 complete</span>
+            <span id="proofsProgressLabel" class="text-xs" style="color:var(--text-faint)">0 / 8 complete</span>
           </div>
           <div class="w-full rounded-full h-1.5 mb-3" style="background:var(--surface-3)"><div id="proofsBar" class="h-1.5 rounded-full" style="width:0%;background:var(--primary)"></div></div>
           <div id="proofsList" class="space-y-2"></div>
@@ -1601,7 +1660,7 @@
         <div class="rounded-lg p-3" style="border:1px solid var(--border)">
           <div class="flex items-center justify-between mb-1">
             <p class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-map mr-1" style="color:var(--primary)"></i>Planned execution steps</p>
-            <span id="plannedStepsCount" class="text-[11px]" style="color:var(--text-faint)">0 planned</span>
+            <span id="plannedStepsCount" class="text-xs" style="color:var(--text-faint)">0 planned</span>
           </div>
           <p class="text-[10px] mb-2" style="color:var(--text-faint)">Every evidence entry across the 8 Enterprise Proofs currently marked <b>Planned</b> — what the team still has to do for this opportunity. Bump the status here as work moves along, or edit it from the Execution Framework tab. Shown for reference only — it no longer feeds the Timeline above.</p>
           <div id="plannedStepsList" class="space-y-1.5"></div>
@@ -1609,7 +1668,7 @@
       </div><!-- /actionplan pane -->
 
       <div class="flex items-center justify-between gap-2 pt-2">
-        <span id="dealSaveStatus" class="text-[11px]" style="color:var(--text-muted)"></span>
+        <span id="dealSaveStatus" class="text-xs" style="color:var(--text-muted)"></span>
         <div class="flex gap-2">
           <button type="button" data-close-modal="dealModal" class="text-sm px-4 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text-muted)" id="dealModalCancelBtn">Cancel</button>
           <button type="submit" id="dealModalSaveBtn" class="btn-primary text-sm px-4 py-2 rounded-lg">Save</button>
@@ -1796,15 +1855,15 @@ function proofDoneCount(proofs){
           total:Object.values(p).filter(v=>v.status!=='na').length};
 }
 
-const CHART_COLORS = ['#0972d3','#037f51','#fbbc04','#cc1b1b','#12b5cb','#8b3fd6','#d81b60','#0b6e99'];
-const BASE_STAGE_COLORS = { 'Prospecting':'#fbbc04','Negotiation':'#4285f4','Closed':'#34a853','Blocked':'#ea4335' };
+const CHART_COLORS = ['#0b5cd5','#0f7b4b','#d99a1b','#c62828','#12a4b8','#7b4fd6','#d1457f','#46627f'];
+const BASE_STAGE_COLORS = { 'Lead':'#7d8a9c','Prospecting':'#d99a1b','Negotiation':'#0b5cd5','Closed':'#0f7b4b','Blocked':'#c62828' };
 // Stages are configurable: known names keep their colour, new ones get one from the palette.
 function stageColor(stage){
   if(BASE_STAGE_COLORS[stage]) return BASE_STAGE_COLORS[stage];
   const list=CONFIG.stages||[]; const i=list.indexOf(stage);
   return i>=0 ? CHART_COLORS[i%CHART_COLORS.length] : '#9aa0a6';
 }
-function stageList(){ return (CONFIG.stages&&CONFIG.stages.length)?CONFIG.stages:['Prospecting','Negotiation','Closed','Blocked']; }
+function stageList(){ return (CONFIG.stages&&CONFIG.stages.length)?CONFIG.stages:['Lead','Prospecting','Negotiation','Closed','Blocked']; }
 const QUARTERS = ['Q3 2026','Q4 2026','Q3-Q4 2026','H2 2026'];
 const AF_MAP = { aFilterAM:'assigned_am', aFilterPillar:'strategic_pillar', aFilterStage:'stage', aFilterQuarter:'target_quarter' };
 
@@ -1924,6 +1983,7 @@ async function enterApp(){
   document.getElementById('perfEmptyUpload').onclick=()=>document.getElementById('perfFile').click();
   document.getElementById('amTargetsImportWrap').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('addDealBtn').style.display = (ROLE==='admin'||ROLE==='account_manager') ? '' : 'none';
+  document.getElementById('newMenuWrap').style.display = (ROLE==='admin'||ROLE==='account_manager') ? '' : 'none';
   // Legacy Solution / Project / Product logins can still view opportunities (read-only)
   // but not Weekly Plan / Visits / Analytics / Performance / any edit control.
   const isCrossFunctional = CROSS_FUNCTIONAL_ROLES_JS.includes(ROLE);
@@ -1985,7 +2045,7 @@ function switchTab(tab){
   // The FY target / achieved / pipeline / gap strip only matters where it's actually
   // read against day-to-day work (Tracker) or the exec summary (Management) -
   // every other tab is a focused worklist or its own analytics page, where it's noise.
-  document.getElementById('metricStripWrap').style.display = ['tracker','management'].includes(tab) ? '' : 'none';
+  document.getElementById('metricStripWrap').style.display = tab==='tracker' ? '' : 'none';
   if(['tracker','management'].includes(tab)) updateMetrics();
   refreshNavGroups(tab);
   if(tab==='analytics'){ switchAnalyticsTab('gap'); renderAnalytics(); }
@@ -2032,8 +2092,8 @@ function renderNotifPanel(){
       <span class="notif-dot" style="background:${n.read?'transparent':m.color}"></span>
       <div class="min-w-0 flex-1">
         <p class="text-xs ${n.read?'':'font-medium'} truncate" style="color:var(--text)"><i class="fa-solid ${m.icon} mr-1" style="color:${m.color}"></i>${escapeHtml(n.title)}</p>
-        <p class="text-[11px] truncate mt-0.5" style="color:var(--text-muted)">${escapeHtml(n.deal_name||'')}${n.customer?' &middot; '+escapeHtml(n.customer):''}</p>
-        <p class="text-[10.5px] mt-0.5" style="color:${m.color}">${escapeHtml(notifDueLabel(n))}${n.mentioned&&n.type!=='mention'?' &middot; mentioned you':''}</p>
+        <p class="text-xs truncate mt-0.5" style="color:var(--text-muted)">${escapeHtml(n.deal_name||'')}${n.customer?' &middot; '+escapeHtml(n.customer):''}</p>
+        <p class="text-xs mt-0.5" style="color:${m.color}">${escapeHtml(notifDueLabel(n))}${n.mentioned&&n.type!=='mention'?' &middot; mentioned you':''}</p>
       </div>
     </div>`;
   }).join('') : `<div class="notif-empty"><i class="fa-regular fa-circle-check text-lg mb-1.5" style="display:block"></i>You're all caught up.</div>`;
@@ -2125,7 +2185,7 @@ function updateMetrics(){
   const recurring=isAM ? (CONFIG.am_recurring||{})[am]||0 : (CONFIG.recurring_revenue||0);
   const pool=(ALL_DEALS&&ALL_DEALS.length?ALL_DEALS:DEALS);
   const scopedPool = isAM ? pool.filter(d=>d.assigned_am===am) : pool;
-  const pipeline2026=scopedPool.reduce((s,d)=>s+(d.revenue_2026||0),0);
+  const pipeline2026=scopedPool.filter(d=>d.stage!=='Lead').reduce((s,d)=>s+(d.revenue_2026||0),0);
   const covered=achieved+recurring+pipeline2026;
   const gap=Math.max(target-covered,0);
   document.getElementById('metricTargetLabel').textContent = !isAM ? 'Full-Year 2026 Target' : (am===FULLNAME ? 'Your FY 2026 Target' : `${am} — FY 2026 Target`);
@@ -2145,7 +2205,8 @@ function renderHeroContext(am, scopedPool){
   const blocked=scopedPool.filter(d=>d.is_blocked).length;
   const avgProgress=scopedPool.length?Math.round(scopedPool.reduce((s,d)=>s+(d.progress||0),0)/scopedPool.length):0;
   const items=[
-    {icon:'fa-table-cells-large', label:'Opportunities', value:scopedPool.length},
+    {icon:'fa-table-cells-large', label:'Opportunities', value:scopedPool.filter(d=>d.stage!=='Lead').length},
+    ...(scopedPool.some(d=>d.stage==='Lead')?[{icon:'fa-user-plus', label:'Leads', value:scopedPool.filter(d=>d.stage==='Lead').length}]:[]),
     {icon:'fa-gauge-high', label:'Avg. progress', value:avgProgress+'%'},
   ];
   if(blocked>0) items.push({icon:'fa-triangle-exclamation', label:'Blocked', value:blocked, accent:'var(--danger)'});
@@ -2165,24 +2226,10 @@ function renderHeroContext(am, scopedPool){
 }
 
 function renderCoverageGauge(achieved, recurring, pipeline2026, gap){
-  const containerId='coverageGaugeChart';
-  destroyChart(containerId);
-  const canvas=ensureCanvas(containerId);
+  const el=document.getElementById('coverageBar'); if(!el) return;
   const total=achieved+recurring+pipeline2026+gap;
-  const data = total>0 ? [achieved, recurring, pipeline2026, gap] : [1];
-  const colors = total>0 ? [cssVar('--success'), '#12b5cb', cssVar('--primary'), cssVar('--surface-3')] : [cssVar('--surface-3')];
-  CHART_INSTANCES[containerId] = new Chart(canvas, {
-    type:'doughnut',
-    data:{ datasets:[{ data, backgroundColor:colors, borderWidth:0, borderRadius:4, spacing:2 }] },
-    options:{
-      responsive:true, maintainAspectRatio:false, cutout:'76%', rotation:-90, circumference:360,
-      animation:{ animateRotate:true, duration:600 },
-      plugins:{ legend:{display:false}, tooltip:{ callbacks:{ label:(ctx)=>{
-        const labels=['Achieved','Recurring','2026 Pipeline','Remaining gap'];
-        return `${labels[ctx.dataIndex]||''}: ${fmtIDR(ctx.parsed)}`;
-      } } } }
-    }
-  });
+  const seg=(cls,v,label)=>`<span class="cov-seg ${cls}" style="width:${total>0?(v/total*100):0}%" title="${label}: ${fmtIDR(v)}"></span>`;
+  el.innerHTML=seg('seg-ach',achieved,'Achieved')+seg('seg-rec',recurring,'Recurring')+seg('seg-pipe',pipeline2026,'2026 pipeline')+seg('seg-gap',gap,'Remaining gap');
 }
 
 /* ================= DEALS ================= */
@@ -2241,25 +2288,32 @@ let dealsTabulator = null;
 function dealsTableColumns(){
   return [
     { formatter:"responsiveCollapse", width:30, minWidth:30, hozAlign:"center", resizable:false, headerSort:false },
-    { title:"Opportunity", field:"deal_name", widthGrow:2, responsive:0, formatter:(cell)=>{
+    { title:"Opportunity", field:"deal_name", widthGrow:3, minWidth:170, responsive:0, formatter:(cell)=>{
         const d=cell.getRow().getData();
         return escapeHtml(d.deal_name)+(d.is_blocked?' <i class="fa-solid fa-triangle-exclamation ml-1" style="color:var(--danger)"></i>':'');
       }, cssClass:"font-medium" },
-    { title:"Customer", field:"customer", widthGrow:1.4, responsive:1, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
-    { title:"AM", field:"assigned_am", width:110, responsive:0, formatter:(cell)=>`<span class="chip" style="color:var(--text-muted)">${escapeHtml((cell.getValue()||'').split(' ')[0])}</span>` },
-    { title:"Pillar", field:"strategic_pillar", widthGrow:1.2, responsive:4, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
-    { title:"TCV", field:"estimated_value", hozAlign:"right", width:130, responsive:2, cssClass:"font-medium", formatter:(cell)=>fmtIDR(cell.getValue()) },
-    { title:"Rev 2026", field:"revenue_2026", hozAlign:"right", width:130, responsive:3, cssClass:"font-medium",
+    { title:"Customer", field:"customer", widthGrow:2, minWidth:130, responsive:1, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
+    { title:"AM", field:"assigned_am", width:96, responsive:0, formatter:(cell)=>`<span class="chip" style="color:var(--text-muted)">${escapeHtml((cell.getValue()||'').split(' ')[0])}</span>` },
+    { title:"Pillar", field:"strategic_pillar", widthGrow:1.4, minWidth:110, responsive:4, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
+    { title:"TCV", field:"estimated_value", hozAlign:"right", width:104, responsive:2, cssClass:"font-medium", formatter:(cell)=>fmtIDR(cell.getValue()) },
+    { title:"Rev 2026", field:"revenue_2026", hozAlign:"right", width:104, responsive:3, cssClass:"font-medium",
       formatter:(cell)=>`<span style="color:var(--primary)">${fmtIDR(cell.getValue())}</span>` },
-    { title:"Stage", field:"stage", width:130, responsive:1, formatter:(cell)=>{
-        const s=cell.getValue();
-        return `<span class="stage-dot" style="background:${stageColor(s)}"></span> <span class="text-xs" style="color:var(--text-muted)">${escapeHtml(s)}</span>`;
+    { title:"Stage", field:"stage", width:150, responsive:1, formatter:(cell)=>{
+        const d=cell.getRow().getData(), s=d.stage;
+        if(!canEditDeal(d)) return `<span class="stage-pill" style="--sc:${stageColor(s)}">${escapeHtml(s)}</span>`;
+        const sel=document.createElement('select'); sel.className='stage-select'; sel.setAttribute('aria-label','Stage for '+d.deal_name);
+        sel.style.setProperty('--sc',stageColor(s));
+        const opts=stageList().slice(); if(!opts.includes(s)) opts.push(s);
+        sel.innerHTML=opts.map(o=>`<option ${o===s?'selected':''}>${escapeHtml(o)}</option>`).join('');
+        ['click','dblclick'].forEach(ev=>sel.addEventListener(ev,e=>e.stopPropagation()));
+        sel.addEventListener('change',()=>moveDealStage(d.id,sel.value));
+        return sel;
       } },
-    { title:"Progress", field:"progress", width:140, headerSort:false, responsive:2, formatter:(cell)=>{
+    { title:"Progress", field:"progress", width:128, headerSort:false, responsive:2, formatter:(cell)=>{
         const d=cell.getRow().getData();
         const editable=canEditDeal(d);
         const wrap=document.createElement('div'); wrap.className='flex items-center gap-2';
-        wrap.innerHTML=`<input type="range" min="0" max="100" value="${d.progress}" class="progress-slider w-20" ${editable?'':'disabled'}>
+        wrap.innerHTML=`<input type="range" min="0" max="100" value="${d.progress}" class="progress-slider w-16" ${editable?'':'disabled'}>
           <span class="text-xs" style="color:var(--text-muted)">${d.progress}%</span>`;
         const slider=wrap.querySelector('input'), label=wrap.querySelector('span');
         wrap.addEventListener('click', e=>e.stopPropagation());
@@ -2271,8 +2325,8 @@ function dealsTableColumns(){
         });
         return wrap;
       } },
-    { title:"Qtr", field:"target_quarter", width:90, responsive:5, formatter:(cell)=>`<span class="text-xs" style="color:var(--text-muted)">${escapeHtml(cell.getValue()||'')}</span>` },
-    { title:"Actions", field:"id", width:100, hozAlign:"right", headerSort:false, responsive:0, formatter:(cell)=>{
+    { title:"Qtr", field:"target_quarter", width:84, responsive:5, formatter:(cell)=>`<span class="text-xs" style="color:var(--text-muted)">${escapeHtml(cell.getValue()||'')}</span>` },
+    { title:"", field:"id", width:76, hozAlign:"right", headerSort:false, responsive:0, formatter:(cell)=>{
         const d=cell.getRow().getData();
         const editable=canEditDeal(d);
         const wrap=document.createElement('div'); wrap.className='text-right whitespace-nowrap';
@@ -2293,6 +2347,7 @@ function dealsTableColumns(){
 
 function renderDealsTable(){
   if(TK_VIEW==='accounts'){ renderAccountsView(); return; }
+  if(TK_VIEW==='board'){ renderDealBoard(); return; }
   const rows=sortRows(filteredBySearch());
   if(!dealsTabulator){
     dealsTabulator = new Tabulator("#dealsTable", {
@@ -2319,6 +2374,48 @@ function renderDealsTable(){
   }
 }
 
+async function moveDealStage(id,stage){
+  try { await api(`/api/deals/${id}/stage`,{method:'PUT',body:JSON.stringify({stage})}); showToast(`Moved to ${stage}`); await loadDeals(); }
+  catch(err){ showToast(err.message,true); await loadDeals(); }
+}
+function renderDealBoard(){
+  const el=document.getElementById('dealsBoard');
+  const rows=sortRows(filteredBySearch());
+  const stages=stageList().slice(); rows.forEach(d=>{ if(!stages.includes(d.stage)) stages.push(d.stage); });
+  const card=d=>{
+    const editable=canEditDeal(d);
+    return `<article class="board-card" ${editable?'draggable="true"':''} data-id="${d.id}" tabindex="0" aria-label="${escapeHtml(d.deal_name)}">
+      <p class="board-card-name">${escapeHtml(d.deal_name)}${d.is_blocked?' <i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)" title="Blocked"></i>':''}</p>
+      <p class="board-card-cust">${escapeHtml(d.customer||'')}</p>
+      <div class="board-card-meta"><span class="chip" style="color:var(--text-muted)">${escapeHtml((d.assigned_am||'').split(' ')[0])}</span><b>${fmtIDR(d.estimated_value)}</b></div>
+      <div class="board-progress" title="${d.progress}% progress"><span style="width:${d.progress||0}%"></span></div>
+      ${editable?`<select class="board-move" data-id="${d.id}" aria-label="Move ${escapeHtml(d.deal_name)} to stage">${stages.map(o=>`<option ${o===d.stage?'selected':''}>${escapeHtml(o)}</option>`).join('')}</select>`:''}
+    </article>`;
+  };
+  el.innerHTML=`<div class="board">`+stages.map(st=>{
+    const list=rows.filter(d=>d.stage===st), sum=list.reduce((t,d)=>t+(d.estimated_value||0),0);
+    return `<section class="board-col" aria-label="${escapeHtml(st)}"><header class="board-col-head"><span class="stage-dot" style="background:${stageColor(st)}"></span><h3>${escapeHtml(st)}</h3><span class="board-count">${list.length}</span></header>
+      <p class="board-sum" style="padding:0 4px 8px">${list.length?fmtIDR(sum)+' TCV':''}</p>
+      <div class="board-list" data-stage="${escapeHtml(st)}">${list.map(card).join('')||`<p class="board-empty">Nothing in ${escapeHtml(st)}</p>`}</div></section>`;
+  }).join('')+`</div>`;
+  el.querySelectorAll('.board-card').forEach(c=>{
+    c.addEventListener('click',e=>{ if(e.target.closest('select')) return; openDetail(parseInt(c.dataset.id)); });
+    c.addEventListener('keydown',e=>{ if(e.key==='Enter'&&!e.target.closest('select')) openDetail(parseInt(c.dataset.id)); });
+    c.addEventListener('dragstart',e=>{ e.dataTransfer.setData('text/plain',c.dataset.id); e.dataTransfer.effectAllowed='move'; c.classList.add('dragging'); });
+    c.addEventListener('dragend',()=>c.classList.remove('dragging'));
+  });
+  el.querySelectorAll('.board-move').forEach(sel=>{
+    ['click','dblclick'].forEach(ev=>sel.addEventListener(ev,e=>e.stopPropagation()));
+    sel.addEventListener('change',()=>moveDealStage(parseInt(sel.dataset.id),sel.value));
+  });
+  el.querySelectorAll('.board-list').forEach(l=>{
+    l.addEventListener('dragover',e=>{ e.preventDefault(); l.classList.add('over'); });
+    l.addEventListener('dragleave',()=>l.classList.remove('over'));
+    l.addEventListener('drop',e=>{ e.preventDefault(); l.classList.remove('over');
+      const id=parseInt(e.dataTransfer.getData('text/plain')); const d=(DEALS.find(x=>x.id===id));
+      if(d && d.stage!==l.dataset.stage) moveDealStage(id,l.dataset.stage); });
+  });
+}
 function confirmDeleteDeal(id){
   openConfirm('Delete this opportunity? This cannot be undone.', async()=>{
     try { await api(`/api/deals/${id}`,{method:'DELETE'}); showToast('Opportunity deleted'); await loadDeals(); }
@@ -2360,7 +2457,7 @@ function openDetail(id){
         const overdue=it.status!=='done'&&it.status!=='na'&&it.due&&it.due<todayStr();
         const ev=(it.entries||[]).map(e=>{
           const em=ENTRY_STATUS_META[e.status]||ENTRY_STATUS_META.not_started;
-          return `<div class="flex items-start gap-1.5 text-[11px] pl-6" style="color:var(--text-muted)">
+          return `<div class="flex items-start gap-1.5 text-xs pl-6" style="color:var(--text-muted)">
             <i class="fa-solid ${em.icon} text-[9px] mt-0.5" style="color:${em.bg}"></i>
             <span class="flex-1">${escapeHtml(e.text)}</span>
             <span class="chip" style="color:${em.bg==='var(--surface-3)'?'var(--text-faint)':em.bg};font-size:9px;padding:1px 6px">${em.label}</span>
@@ -2442,12 +2539,28 @@ function deleteDocument(docId, dealId){
     catch(err){ showToast(err.message, true); }
   });
 }
-function detailStat(label,val){ return `<div class="card p-3"><p class="text-[11px]" style="color:var(--text-muted)">${label}</p><p class="text-sm font-medium mt-0.5" style="color:var(--text)">${val}</p></div>`; }
+function detailStat(label,val){ return `<div class="card p-3"><p class="text-xs" style="color:var(--text-muted)">${label}</p><p class="text-sm font-medium mt-0.5" style="color:var(--text)">${val}</p></div>`; }
 function closeDetail(){ document.getElementById('detailBackdrop').classList.add('hidden'); document.getElementById('detailDrawer').style.transform='translateX(100%)'; }
 document.getElementById('detailBackdrop').addEventListener('click',closeDetail);
 
 /* ================= DEAL MODAL ================= */
 document.getElementById('addDealBtn').addEventListener('click',()=>openDealModal(null));
+/* ---- global "+ New" menu: the shortest path to log anything ---- */
+(function(){
+  const btn=document.getElementById('newBtn'), menu=document.getElementById('newMenu');
+  const close=()=>{ menu.classList.add('hidden'); btn.setAttribute('aria-expanded','false'); };
+  btn.addEventListener('click',e=>{ e.stopPropagation(); const open=menu.classList.toggle('hidden')===false; btn.setAttribute('aria-expanded',String(open)); if(open) menu.querySelector('button').focus(); });
+  document.addEventListener('click',e=>{ if(!menu.contains(e.target)) close(); });
+  document.addEventListener('keydown',e=>{ if(e.key==='Escape') close(); });
+  const withVisits=fn=>{ switchTab('visits'); const t0=Date.now(); const w=setInterval(()=>{ if(VT.data){ clearInterval(w); fn(); } else if(Date.now()-t0>8000) clearInterval(w); },150); };
+  menu.querySelectorAll('[data-new]').forEach(b=>b.addEventListener('click',()=>{
+    close(); const k=b.dataset.new;
+    if(k==='opportunity') openDealModal();
+    else if(k==='lead'){ openDealModal(); const st=document.getElementById('dealStage'); if(st){ st.value='Lead'; } }
+    else if(k==='visit') withVisits(vtNewTask);
+    else if(k==='blocker') withVisits(()=>vtOpenBlocker(null));
+  }));
+})();
 function openDealModal(id){
   const d=id?DEALS.find(x=>x.id===id):null;
   if(CROSS_FUNCTIONAL_ROLES_JS.includes(ROLE)) return; // legacy read-only roles can't edit
@@ -2504,9 +2617,9 @@ function renderProofsDraft(){
         <select data-key="${p.key}" data-ei="${ei}" class="pe-status field text-[10px] px-1 py-1" style="width:104px;background:${em.bg};color:${em.color};border-color:transparent">
           ${Object.entries(ENTRY_STATUS_META).map(([v,m])=>`<option value="${v}" ${e.status===v?'selected':''}>${m.label}</option>`).join('')}
         </select>
-        <input type="date" value="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-start field text-[11px] px-1.5 py-1" style="width:132px" title="Start date">
+        <input type="date" value="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-start field text-xs px-1.5 py-1" style="width:132px" title="Start date">
         <span class="text-[10px]" style="color:var(--text-faint)">&rarr;</span>
-        <input type="date" value="${e.end||''}" min="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-end field text-[11px] px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
+        <input type="date" value="${e.end||''}" min="${e.date||''}" data-key="${p.key}" data-ei="${ei}" class="pe-end field text-xs px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
         <input type="text" value="${escapeHtml(e.text)}" data-key="${p.key}" data-ei="${ei}" class="pe-text field flex-1 px-2 py-1 text-xs" placeholder="What was/will be done...">
         <button type="button" data-key="${p.key}" data-ei="${ei}" class="pe-del" style="color:var(--text-faint)" title="Remove"><i class="fa-solid fa-xmark"></i></button>
       </div>`;}).join('');
@@ -2524,9 +2637,9 @@ function renderProofsDraft(){
       </div>
       <div class="space-y-1 mb-1.5">${entries||`<p class="text-[10px]" style="color:var(--text-faint)">No evidence recorded yet — add what you have done (or plan to do) to fulfil this proof.</p>`}</div>
       <div class="flex gap-1.5 items-center">
-        <input type="date" data-key="${p.key}" class="pe-new-start field text-[11px] px-1.5 py-1" style="width:132px" title="Start date">
+        <input type="date" data-key="${p.key}" class="pe-new-start field text-xs px-1.5 py-1" style="width:132px" title="Start date">
         <span class="text-[10px]" style="color:var(--text-faint)">&rarr;</span>
-        <input type="date" data-key="${p.key}" class="pe-new-end field text-[11px] px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
+        <input type="date" data-key="${p.key}" class="pe-new-end field text-xs px-1.5 py-1" style="width:132px" title="End date (optional — leave blank for a single-day activity)">
         <input type="text" data-key="${p.key}" class="pe-new-text field flex-1 px-2 py-1 text-xs" placeholder="Add what you have done or plan to do for this proof...">
         <button type="button" data-key="${p.key}" class="pe-add text-xs px-2.5 py-1 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button>
       </div>
@@ -2632,7 +2745,7 @@ function renderTimeline(items){
   // Insert a "Today" marker at the point in the sorted list where dates cross into the future.
   let insertAt=items.findIndex(it=>it.date>=today);
   if(insertAt===-1) insertAt=items.length;
-  const todayHtml=`<div class="timeline-today-row"><span class="text-[11px] font-medium" style="color:var(--primary)">Today — ${today}</span></div>`;
+  const todayHtml=`<div class="timeline-today-row"><span class="text-xs font-medium" style="color:var(--primary)">Today — ${today}</span></div>`;
   rowsHtml.splice(insertAt, 0, todayHtml);
   el.innerHTML=`<div class="timeline-track">${rowsHtml.join('')}</div>`;
 }
@@ -2656,9 +2769,9 @@ function renderTimelineItemsDraft(){
     row.innerHTML=`<select data-idx="${idx}" class="ti-status field text-[10px] px-1 py-1" style="width:106px;background:${em.bg};color:${em.color};border-color:transparent">
         ${Object.entries(ENTRY_STATUS_META).map(([v,m])=>`<option value="${v}" ${it.status===v?'selected':''}>${m.label}</option>`).join('')}
       </select>
-      <input type="date" value="${it.date||''}" data-idx="${idx}" class="ti-start field text-[11px] px-1.5 py-1" style="width:132px" title="Start date">
+      <input type="date" value="${it.date||''}" data-idx="${idx}" class="ti-start field text-xs px-1.5 py-1" style="width:132px" title="Start date">
       <span class="text-[10px]" style="color:var(--text-faint)">&rarr;</span>
-      <input type="date" value="${it.end||''}" min="${it.date||''}" data-idx="${idx}" class="ti-end field text-[11px] px-1.5 py-1" style="width:132px" title="End date (optional)">
+      <input type="date" value="${it.end||''}" min="${it.date||''}" data-idx="${idx}" class="ti-end field text-xs px-1.5 py-1" style="width:132px" title="End date (optional)">
       <input type="text" value="${escapeHtml(it.text)}" data-idx="${idx}" class="ti-text field flex-1 px-2 py-1 text-xs" style="min-width:140px" placeholder="What's the plan...">
       <button type="button" data-idx="${idx}" class="ti-del" style="color:var(--text-faint)" title="Remove"><i class="fa-solid fa-xmark"></i></button>`;
     list.appendChild(row);
@@ -2833,12 +2946,12 @@ function renderManagement(){
     return `<div class="mg-row clickable flex items-center gap-2 rounded-lg px-3 py-2" data-deal="${x.deal.id}" style="background:var(--surface-2)">
       <span class="chip" style="min-width:100px;text-align:center;color:${overdue?'var(--danger)':'var(--text-muted)'};border-color:${overdue?'var(--danger)':'var(--border)'}">${overdue?'⚠ ':''}${x.due}</span>
       <span class="text-xs flex-1" style="color:var(--text)">${x.proof?'<i class="fa-solid fa-list-check mr-1" style="color:var(--primary)"></i>':''}${escapeHtml(x.label)}</span>
-      <span class="text-[11px]" style="color:var(--text-muted)">${escapeHtml(x.deal.deal_name)}</span>
+      <span class="text-xs" style="color:var(--text-muted)">${escapeHtml(x.deal.deal_name)}</span>
       <span class="chip" style="color:var(--text-muted)">${escapeHtml((x.deal.assigned_am||'').split(' ')[0])}</span>
     </div>`;
   }).join('')||`<p class="text-xs" style="color:var(--text-faint)">No dated actions in the next 30 days.</p>`;
   if(items.length>12) document.getElementById('mgActions').insertAdjacentHTML('beforeend',
-    `<p class="text-[11px] mt-1" style="color:var(--text-faint)">+${items.length-12} more</p>`);
+    `<p class="text-xs mt-1" style="color:var(--text-faint)">+${items.length-12} more</p>`);
 
   // --- Account Manager performance: target vs covered (achieved + recurring + pipeline),
   // mirroring the Gap = Target − YTD actual − FY26 recurring − 2026 pipeline rule used on Analytics ---
@@ -2877,7 +2990,7 @@ function renderManagement(){
         <span class="text-xs" style="color:var(--text-muted)">${fmtIDR(x.covered)} / ${fmtIDR(x.amTarget)}</span>
       </div>
       <div class="w-full rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${Math.min(x.pct,100)}%;background:${color}"></div></div>
-      <div class="flex items-center gap-3 mt-1 text-[11px]" style="color:var(--text-muted)">
+      <div class="flex items-center gap-3 mt-1 text-xs" style="color:var(--text-muted)">
         <span>Attainment ${x.pct}%</span><span>Gap ${fmtIDR(x.amGap)}</span>
         ${x.amBlocked.length?`<span style="color:var(--danger)">${x.amBlocked.length} blocked deal(s)</span>`:''}
       </div>
@@ -3085,7 +3198,7 @@ function renderPerformance(){
     return `<div class="flex items-center gap-3">
       <span class="text-xs" style="color:var(--text);width:150px">${escapeHtml(a.am)}</span>
       <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${pct}%;background:${color}"></div></div>
-      <span class="text-[11px] tabular" style="color:var(--text-muted);width:190px;text-align:right">${fmtIDR(p)} / ${fmtIDR(n)} <b style="color:${color}">${n?Math.round(p/n*100):0}%</b></span>
+      <span class="text-xs tabular" style="color:var(--text-muted);width:190px;text-align:right">${fmtIDR(p)} / ${fmtIDR(n)} <b style="color:${color}">${n?Math.round(p/n*100):0}%</b></span>
     </div>`;
   }).join('');
 
@@ -3104,7 +3217,7 @@ function renderPerformance(){
   const latest=live.length?live[live.length-1].value:0;
   const proj=[['Latest month',latest],['Next quarter (3×)',latest*3],['Full year (12×)',latest*12]];
   document.getElementById('pfMrcProjection').innerHTML=proj.map(([l,v])=>
-    `<div class="card p-2 text-center"><p class="text-[10px]" style="color:var(--text-muted)">${l}</p><p class="text-sm font-semibold mt-0.5 tabular" style="color:#12b5cb">${fmtIDR(v)}</p></div>`).join('');
+    `<div class="card p-2 text-center"><p class="text-[10px]" style="color:var(--text-muted)">${l}</p><p class="text-sm font-semibold mt-0.5 tabular" style="color:#0e8aa0">${fmtIDR(v)}</p></div>`).join('');
 
   // ---- per-AM table ----
   document.getElementById('pfAmBody').innerHTML=rows.map(a=>{
@@ -3235,7 +3348,7 @@ function renderPillarMix(){
   const bars=entries.map(([k,v],i)=>`<div class="flex items-center gap-3">
       <span class="text-xs" style="color:var(--text);width:170px">${escapeHtml(k)}</span>
       <div class="flex-1 rounded-full h-2.5" style="background:var(--surface-3)"><div class="h-2.5 rounded-full" style="width:${v/total*100}%;background:${CHART_COLORS[i%CHART_COLORS.length]}"></div></div>
-      <span class="text-[11px] tabular" style="color:var(--text-muted);width:110px;text-align:right">${fmtIDR(v)} · ${Math.round(v/total*100)}%</span>
+      <span class="text-xs tabular" style="color:var(--text-muted);width:110px;text-align:right">${fmtIDR(v)} · ${Math.round(v/total*100)}%</span>
     </div>`).join('');
   const typeChips=Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
     `<span class="chip" style="color:var(--text-muted)">${escapeHtml(k)}: <b style="color:var(--text)">${fmtIDR(v)}</b></span>`).join(' ');
@@ -3266,11 +3379,11 @@ function lineChart(data){
   const step=(W-pad*2)/Math.max(data.length-1,1); const tc=cssVar('--chart-text');
   let pts='',circles='',labels='';
   data.forEach((d,i)=>{ const x=pad+i*step, y=H-30-(d.value/max)*110;
-    pts+=`${x},${y} `; circles+=`<circle cx="${x}" cy="${y}" r="3" fill="#12b5cb"><title>${d.month}: ${fmtIDR(d.value)}</title></circle>`;
+    pts+=`${x},${y} `; circles+=`<circle cx="${x}" cy="${y}" r="3" fill="#0e8aa0"><title>${d.month}: ${fmtIDR(d.value)}</title></circle>`;
     if(i%2===0) labels+=`<text x="${x}" y="${H-12}" font-size="9" fill="${tc}" text-anchor="middle">${d.month}</text>`;
   });
   return `<svg viewBox="0 0 ${W} ${H}" class="w-full" style="height:170px">
-    <polyline points="${pts}" fill="none" stroke="#12b5cb" stroke-width="2"/>${circles}${labels}</svg>`;
+    <polyline points="${pts}" fill="none" stroke="#0e8aa0" stroke-width="2"/>${circles}${labels}</svg>`;
 }
 
 /* ================= DATE HELPERS ================= */
@@ -3379,13 +3492,13 @@ function renderWeeklyPlanAll(entries){
         ${Object.keys(WP_DAY_LABELS).map(day=>{
           const list=byDay[day]||[];
           return `<div class="rounded-lg p-2.5" style="background:var(--surface-2)">
-            <p class="text-[11px] font-medium mb-1.5" style="color:var(--text-muted)">${WP_DAY_LABELS[day]}</p>
+            <p class="text-xs font-medium mb-1.5" style="color:var(--text-muted)">${WP_DAY_LABELS[day]}</p>
             ${list.length ? list.map(e=>`<div class="wp-all-entry clickable mb-1.5 pb-1.5" data-id="${e.id}" style="border-bottom:1px solid var(--border)">
                 <p class="text-xs font-medium" style="color:var(--text)">${escapeHtml(e.customer)||'—'}</p>
-                ${e.topic?`<p class="text-[11px]" style="color:var(--text-muted)">${escapeHtml(e.topic)}</p>`:''}
-                ${e.goal?`<p class="text-[11px]" style="color:var(--text-faint)">${wpGoalPreview(e.goal)}</p>`:''}
+                ${e.topic?`<p class="text-xs" style="color:var(--text-muted)">${escapeHtml(e.topic)}</p>`:''}
+                ${e.goal?`<p class="text-xs" style="color:var(--text-faint)">${wpGoalPreview(e.goal)}</p>`:''}
                 ${e.has_attachment?`<i class="fa-solid fa-paperclip" style="color:var(--primary);font-size:10px"></i>`:''}
-              </div>`).join('') : `<p class="text-[11px]" style="color:var(--text-faint)">—</p>`}
+              </div>`).join('') : `<p class="text-xs" style="color:var(--text-faint)">—</p>`}
           </div>`;
         }).join('')}
       </div>
@@ -3583,7 +3696,7 @@ function vtLogo(a,size){
   return `<span class="inline-flex items-center justify-center flex-shrink-0" style="width:${Math.round(w*1.5)}px;height:${w}px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:3px;overflow:hidden">${inner}</span>`;
 }
 const vtShort=n=>n.replace(/^(PT\.?|CV)\s+/i,'').replace(/\s*\(.*\)$/,'');
-const vtTaskLine=t=>`<div class="text-[11px] leading-snug"><b>${escapeHtml(t.activity)}</b>${!['done','planned'].includes(vtBeh(t.status))?' ('+t.status+')':''}${t.topic?': '+escapeHtml(t.topic):''}</div>`;
+const vtTaskLine=t=>`<div class="text-xs leading-snug"><b>${escapeHtml(t.activity)}</b>${!['done','planned'].includes(vtBeh(t.status))?' ('+t.status+')':''}${t.topic?': '+escapeHtml(t.topic):''}</div>`;
 const vtDayCell=(list,empty)=>list.length?list.map(vtTaskLine).join(''):vtNone(empty);
 
 async function renderVisits(){
@@ -3622,7 +3735,7 @@ async function vtOverview(body){
                ['overdue','Overdue',t.overdue,'var(--danger)'],['no_plan','No visit planned',t.no_plan,'var(--warning)'],['blockers','Open blockers',t.open_blockers,'var(--danger)']];
   const chartCard=(id,title,sub)=>`<div class="card elev p-4"><p class="text-sm font-medium" style="color:var(--text)">${title}</p><p class="text-[10px] mb-2" style="color:var(--text-faint)">${sub}</p><div id="${id}" style="height:230px"></div></div>`;
   body.innerHTML=`
-    <p class="text-[11px] mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Double-click any tile, chart bar or account manager for the detail behind it.</p>
+    <p class="text-xs mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Double-click any tile, chart bar or account manager for the detail behind it.</p>
     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">${tiles.map(([k,l,v,c])=>`<div class="stat-card clickable vt-tile" data-kind="${k}" style="--stat-accent:${c}" title="Double-click for details"><p class="stat-label">${l}</p><p class="stat-value">${v}</p></div>`).join('')}</div>
     <div class="grid lg:grid-cols-2 gap-4 mb-4">
       ${chartCard('vtChStatus','Priority accounts by status','Per account manager')}
@@ -3722,17 +3835,16 @@ async function vtWeekly(body){
   const seg=(w,l,c)=>`<div style="flex:${w};background:${c};color:#fff;font-size:12px;font-weight:600;padding:9px 8px;text-align:center;border-radius:6px">${l}</div>`;
   const yn=(ok,t)=>vtChip(t,ok?'vt-ok':'vt-warn');
   body.innerHTML=`
-    <div class="card elev p-5 mb-4"><div class="flex flex-wrap items-start gap-4"><div class="flex-1" style="min-width:260px"><p class="text-[11px] font-semibold tracking-wide" style="color:var(--primary)">WEEKLY PLAN MEETING · MANDATORY</p>
-        <p class="text-xl font-bold" style="color:var(--text)">1 hour every Monday, three questions</p>
+    <div class="card elev p-5 mb-4"><div class="flex flex-wrap items-start gap-4"><div class="flex-1" style="min-width:260px"><p class="text-xl font-semibold" style="color:var(--text)">Weekly plan meeting: 1 hour every Monday, three questions</p>
         <div class="flex flex-wrap gap-2 mt-2 text-[12px]" style="color:var(--text-muted)"><span class="vt-chip" style="background:var(--surface-2)">1 · Did I do what I planned?</span><span class="vt-chip" style="background:var(--surface-2)">2 · What will I achieve this week?</span><span class="vt-chip" style="background:var(--surface-2)">3 · What is stopping me, and who do I need?</span></div></div>
-        <div class="text-right"><p class="text-[10px]" style="color:var(--text-faint)">TIME · DURATION · CADENCE</p><p class="text-lg font-bold" style="color:var(--text)">Mon 09:00 · 60 min · Weekly</p></div></div>
-      <div class="flex gap-1 mt-4">${seg(5,"5' Open",'#3D5A80')}${seg(42,"42' Round-robin: Review · Plan · Blocker (7 min per person)",'#0A2342')}${seg(8,"8' Discuss",'#1d6e92')}${seg(5,"5' Close",'#00A3C4')}</div></div>
+        <div class="text-right"><p class="text-lg font-semibold" style="color:var(--text)">Mon 09:00 · 60 min</p><p class="text-xs" style="color:var(--text-muted)">Attendance is mandatory</p></div></div>
+      <div class="flex gap-1 mt-4">${seg(5,"5' Open",'#46627f')}${seg(42,"42' Round-robin: Review · Plan · Blocker (7 min per person)",'#0b5cd5')}${seg(8,"8' Discuss",'#0e7490')}${seg(5,"5' Close",'#0f7b4b')}</div></div>
     <div class="flex flex-wrap items-center gap-2 mb-3"><button type="button" id="wkPrev" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
       <button type="button" id="wkThis" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">This week</button>
       <button type="button" id="wkNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
       <p class="text-sm font-semibold ml-1" style="color:var(--text)">Week of ${wkWeekLabel()}</p><p class="text-xs" style="color:var(--text-faint)">reviewing ${vtDate(B.last_week_start)} onward</p><div class="flex-1"></div>
       <button type="button" id="wkStart" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-play mr-1.5"></i>Start round-robin</button></div>
-    <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-[11px] font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
+    <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-xs font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
       <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account manager</th><th>Attendance</th><th>Last week updated</th><th>Salesforce</th><th>Week plan Mon–Fri</th><th>Priority accounts planned</th><th>Blocker</th><th>Written update</th><th>After meeting</th></tr></thead><tbody>
       ${B.ams.map(a=>{ const bs=a.blockers.state, after=['a_plan','a_calendar','a_blocker','a_changes'].filter(k=>a.checks[k]).length;
         return `<tr><td><span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></td>
@@ -3744,7 +3856,7 @@ async function vtWeekly(body){
         <td>${bs==='ready'?vtChip(a.blockers.open+' open · ready','vt-ok'):bs==='none_declared'?vtChip('no blocker','vt-ok'):bs==='missing'?vtChip('needs owner/date','vt-bad'):vtChip('not declared','vt-warn')}</td>
         <td>${a.written_update_at?vtChip(a.written_update_at.slice(5,16),(a.written_update_at.slice(0,10)<WK.week||a.written_update_at.slice(0,10)===WK.week&&a.written_update_at.slice(11,16)<='08:45')?'vt-ok':'vt-warn'):'—'}</td>
         <td>${after}/4</td></tr>`; }).join('')}</tbody></table></div></div>
-    <div class="grid lg:grid-cols-2 gap-4"><div class="card elev p-4"><p class="text-sm font-medium mb-2" style="color:var(--text)">Discuss &amp; follow-ups <span class="text-[11px] font-normal" style="color:var(--text-faint)">(8 min)</span></p>
+    <div class="grid lg:grid-cols-2 gap-4"><div class="card elev p-4"><p class="text-sm font-medium mb-2" style="color:var(--text)">Discuss &amp; follow-ups <span class="text-xs font-normal" style="color:var(--text-faint)">(8 min)</span></p>
         <textarea id="wkNotes" rows="5" class="field w-full px-3 py-2 text-sm" placeholder="Topics parked for the discuss slot, follow-ups, who owns them…" ${admin?'':'readonly'}>${escapeHtml(B.notes)}</textarea>${admin?'<button type="button" id="wkNotesSave" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2">Save notes</button>':''}</div>
       <details class="card elev p-4"><summary class="text-sm font-medium clickable" style="color:var(--text)">Meeting rules &amp; escalation path</summary>
         <div class="grid sm:grid-cols-2 gap-x-4 gap-y-2 mt-3">${WK_RULES.map(([t,d],i)=>`<div class="text-[12px]"><b style="color:var(--text)">${i+1}. ${t}</b><p style="color:var(--text-muted)">${d}</p></div>`).join('')}</div>
@@ -3778,9 +3890,9 @@ async function wkSheet(body){
       <button type="button" id="wkPresent" class="btn-primary text-xs px-3 py-1.5 rounded-lg"><i class="fa-solid fa-display mr-1"></i>Present</button></div>` : '';
   const taskRow=t=>{ const stale=t.not_updated; return `<div class="wk-item ${stale?'wk-stale':''}"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="wk-acct">${escapeHtml(vtShort(t.account_name))} <span class="wk-day">${vtLong(t.task_date)}</span></p>
       <p class="wk-sub">${escapeHtml(t.activity)}${t.topic?' — '+escapeHtml(t.topic):''}</p>${t.goal?`<p class="wk-sub" style="color:var(--text-faint)">Goal: ${escapeHtml(t.goal)}</p>`:''}${t.deal_name?`<p class="wk-sub"><i class="fa-solid fa-handshake text-[9px]"></i> ${escapeHtml(t.deal_name)}</p>`:''}</div>${stale?vtChip('not updated','vt-warn'):''}</div>
-      ${can?`<div class="flex flex-wrap items-center gap-1.5 mt-1.5"><select class="wk-st field text-[11px] px-1.5 py-1" data-id="${t.id}">${statusOpts(t.status)}</select>
-        <input type="text" class="wk-out field text-[11px] px-2 py-1 flex-1" style="min-width:120px" data-id="${t.id}" placeholder="Result / reason" value="${escapeHtml(t.outcome)}">
-        <input type="date" class="wk-moved field text-[11px] px-1.5 py-1" data-id="${t.id}" value="${t.moved_to}" title="New date" style="${beh(t.status)==='moved'?'':'display:none'}"></div>`
+      ${can?`<div class="flex flex-wrap items-center gap-1.5 mt-1.5"><select class="wk-st field text-xs px-1.5 py-1" data-id="${t.id}">${statusOpts(t.status)}</select>
+        <input type="text" class="wk-out field text-xs px-2 py-1 flex-1" style="min-width:120px" data-id="${t.id}" placeholder="Result / reason" value="${escapeHtml(t.outcome)}">
+        <input type="date" class="wk-moved field text-xs px-1.5 py-1" data-id="${t.id}" value="${t.moved_to}" title="New date" style="${beh(t.status)==='moved'?'':'display:none'}"></div>`
        :`<div class="mt-1 flex gap-1.5">${vtChip(t.status,vtStatusCls(t.status))}${t.outcome?`<span class="wk-sub">→ ${escapeHtml(t.outcome)}</span>`:''}</div>`}</div>`; };
   const lw=S.last_week, tw=S.this_week;
   const done=lw.filter(t=>beh(t.status)==='done').length;
@@ -3801,8 +3913,8 @@ async function wkSheet(body){
       <div class="card elev p-4"><p class="wk-num">02</p><p class="wk-title">Plan: Monday to Friday</p><p class="wk-meta">THIS WEEK · ABOUT 3 MIN</p><p class="wk-q">"What will I achieve this week?"</p>
         <div class="flex flex-wrap gap-1.5 my-2">${ok(sig.week_plan.ready,`${sig.week_plan.days_planned}/${sig.week_plan.days_required} days planned`)}${ok(sig.priority.ready,`${sig.priority.planned_or_done}/${sig.priority.total} priority accounts visited this week`)}</div>
         <div class="space-y-2">${days.map(d=>{ const l=byDay(d); return `<div><p class="wk-dayhead">${vtLong(d)}</p>${l.length?l.map(taskRow).join(''):'<p class="cad-empty cad-warn">No plan yet</p>'}</div>`; }).join('')}</div>
-        ${S.priority.filter(p=>!p.planned&&!p.done).length?`<p class="text-[11px] mt-2" style="color:var(--warning)">Priority accounts with no visit planned this week: ${S.priority.filter(p=>!p.planned&&!p.done).map(p=>escapeHtml(vtShort(p.name))).join(', ')}</p>`:''}
-        ${can?`<div class="rounded-lg p-3 mt-3" style="border:1px dashed var(--border)"><p class="text-[11px] font-medium mb-2" style="color:var(--text-muted)">Add to the plan</p>
+        ${S.priority.filter(p=>!p.planned&&!p.done).length?`<p class="text-xs mt-2" style="color:var(--warning)">Priority accounts with no visit planned this week: ${S.priority.filter(p=>!p.planned&&!p.done).map(p=>escapeHtml(vtShort(p.name))).join(', ')}</p>`:''}
+        ${can?`<div class="rounded-lg p-3 mt-3" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Add to the plan</p>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkAddDay" class="field text-xs px-2 py-1.5">${days.map(d=>`<option value="${d}">${vtLong(d)}</option>`).join('')}</select><select id="wkAddAct" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.activities,firstVisit)}</select></div>
           <select id="wkAddAcc" class="field w-full text-xs px-2 py-1.5 mb-1.5">${accts.map(a=>`<option value="${a.id}">${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('')}</select>
           <input id="wkAddTopic" type="text" placeholder="Topic" class="field w-full text-xs px-2 py-1.5 mb-1.5"><input id="wkAddGoal" type="text" placeholder="Goal of the visit / call" class="field w-full text-xs px-2 py-1.5 mb-1.5">
@@ -3812,7 +3924,7 @@ async function wkSheet(body){
         <p class="text-[10px] my-2" style="color:var(--text-faint)">Name the deal and the blocker in one sentence · state the ask: who, what and by when · no blocker? Say "no blocker" and hand over.</p>
         <div class="space-y-2">${openB.map(b=>`<div class="wk-item"><p class="wk-acct" style="font-weight:600">${escapeHtml(b.text)}</p><p class="wk-sub">→ ${escapeHtml(b.escalate_to)} · due ${vtDate(b.due_date)} ${b.overdue?vtChip('overdue','vt-bad'):''} ${vtChip(b.status,b.status==='Escalated'?'vt-warn':'')}</p></div>`).join('')||`<p class="cad-empty ${S.checks.no_blocker?'':'cad-warn'}">${S.checks.no_blocker?'No blocker this week.':'No blocker raised yet.'}</p>`}</div>
         ${can?`<label class="flex items-center gap-2 text-xs mt-2" style="color:var(--text)"><input type="checkbox" id="wkNoBlocker" ${S.checks.no_blocker?'checked':''}> No blocker this week</label>
-          <div class="rounded-lg p-3 mt-2" style="border:1px dashed var(--border)"><p class="text-[11px] font-medium mb-2" style="color:var(--text-muted)">Raise a blocker</p>
+          <div class="rounded-lg p-3 mt-2" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Raise a blocker</p>
           <textarea id="wkBText" rows="2" class="field w-full text-xs px-2 py-1.5 mb-1.5" placeholder="Deal + blocker in one sentence"></textarea>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkBEsc" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.escalate_to,'PODS Lead')}</select><input id="wkBDue" type="date" class="field text-xs px-2 py-1.5" title="Due date (required)"></div>
           <button type="button" id="wkBAdd" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Raise blocker</button></div>`:''}</div></div>
@@ -3820,10 +3932,10 @@ async function wkSheet(body){
       <div class="card elev p-4"><p class="wk-chead">Before the meeting <span>ready by Mon 08:45</span></p>${WK_BEFORE.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span>${k==='b_dashboard'?ok(sig.last_week.updated,'dashboard agrees'):k==='b_plan'?ok(sig.week_plan.ready,'plan agrees'):k==='b_blocker'?ok(sig.blockers.state==='ready'||sig.blockers.state==='none_declared','blocker agrees'):''}</label>`).join('')}</div>
       <div class="card elev p-4"><p class="wk-chead">After the meeting <span>same day</span></p>${WK_AFTER.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span></label>`).join('')}</div></div>
     <div class="card elev p-4"><p class="wk-chead">Written update <span>if you cannot attend — send before Mon 08:45</span></p>
-      ${S.update?`<p class="text-[11px] mb-2">${vtChip('sent '+S.update.submitted_at.slice(0,16),submittedOnTime?'vt-ok':'vt-warn')}</p>`:''}
-      <div class="grid md:grid-cols-3 gap-3"><div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Review — plan vs actual, with reasons</label><textarea id="wkUR" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.review:'')}</textarea></div>
-        <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Plan this week — day, customer, topic</label><textarea id="wkUP" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.plan:'')}</textarea></div>
-        <div><label class="block text-[11px] mb-1" style="color:var(--text-muted)">Blocker and ask — who, what, by when</label><textarea id="wkUB" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.blocker_ask:'')}</textarea></div></div>
+      ${S.update?`<p class="text-xs mb-2">${vtChip('sent '+S.update.submitted_at.slice(0,16),submittedOnTime?'vt-ok':'vt-warn')}</p>`:''}
+      <div class="grid md:grid-cols-3 gap-3"><div><label class="block text-xs mb-1" style="color:var(--text-muted)">Review — plan vs actual, with reasons</label><textarea id="wkUR" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.review:'')}</textarea></div>
+        <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Plan this week — day, customer, topic</label><textarea id="wkUP" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.plan:'')}</textarea></div>
+        <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Blocker and ask — who, what, by when</label><textarea id="wkUB" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.blocker_ask:'')}</textarea></div></div>
       ${can?'<button type="button" id="wkUSend" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2"><i class="fa-solid fa-paper-plane mr-1"></i>Send written update</button>':''}</div>`;
   // wiring
   const again=()=>vtWeekly(body);
@@ -3903,8 +4015,8 @@ async function vtCadence(body){
       <div class="grid lg:grid-cols-3 gap-4 mb-4">${cols.map(([l,d,k])=>`<div class="card elev p-4 ${k==='today'?'cad-today-card':''}"><p class="cad-colhead2">${l} <span>${vtDate(d)}</span></p><div class="space-y-2 mt-3">${cell(a.id,k,d)}</div></div>`).join('')}</div>
       <div class="grid lg:grid-cols-3 gap-4"><div class="card elev p-4 lg:col-span-2"><p class="cad-colhead2">Priority accounts <span>${p.length}</span></p>
         <div class="grid sm:grid-cols-2 gap-2 mt-3">${p.map(x=>`<div class="flex items-center gap-3 rounded-lg px-3 py-2" style="background:var(--surface-2)">${vtLogo(x,32)}<div class="min-w-0 flex-1"><p class="text-sm font-medium truncate" style="color:var(--text)">${escapeHtml(vtShort(x.name))}</p>
-          <p class="text-[11px]" style="color:var(--text-muted)">${x.last_visit?`visited ${vtDate(x.last_visit)} · ${x.days_since}d ago`:'not visited yet'}${x.next_planned_visit?` · next ${vtDate(x.next_planned_visit)}`:' · no visit planned'}</p></div>${vtChip(x.status,VT_STATUS_CLS[x.status])}</div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">No priority accounts.</p>'}</div></div>
-        <div class="card elev p-4"><p class="cad-colhead2">Blockers <span>${b.length}</span></p><div class="space-y-2 mt-3">${b.map(x=>`<div class="rounded-lg px-3 py-2 text-sm" style="background:var(--surface-2);color:var(--text)">${escapeHtml(x.text)}<p class="text-[11px] mt-1" style="color:var(--text-muted)">→ ${escapeHtml(x.escalate_to)}${x.due_date?' · due '+vtDate(x.due_date):''} ${x.overdue?vtChip('overdue','vt-bad'):''}</p></div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">No open blockers.</p>'}</div></div></div>`;
+          <p class="text-xs" style="color:var(--text-muted)">${x.last_visit?`visited ${vtDate(x.last_visit)} · ${x.days_since}d ago`:'not visited yet'}${x.next_planned_visit?` · next ${vtDate(x.next_planned_visit)}`:' · no visit planned'}</p></div>${vtChip(x.status,VT_STATUS_CLS[x.status])}</div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">No priority accounts.</p>'}</div></div>
+        <div class="card elev p-4"><p class="cad-colhead2">Blockers <span>${b.length}</span></p><div class="space-y-2 mt-3">${b.map(x=>`<div class="rounded-lg px-3 py-2 text-sm" style="background:var(--surface-2);color:var(--text)">${escapeHtml(x.text)}<p class="text-xs mt-1" style="color:var(--text-muted)">→ ${escapeHtml(x.escalate_to)}${x.due_date?' · due '+vtDate(x.due_date):''} ${x.overdue?vtChip('overdue','vt-bad'):''}</p></div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">No open blockers.</p>'}</div></div></div>`;
   }
   body.innerHTML=ctrl+main;
   const rerender=()=>vtCadence(body);
@@ -3955,7 +4067,7 @@ async function vtTeamWeek(body){
       <button type="button" id="vtWkToday" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">This week</button>
       <button type="button" id="vtWkNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
       <p class="text-sm font-semibold ml-1" style="color:var(--text)">${rangeLabel}</p><div class="flex-1"></div>
-      <p class="text-[11px]" style="color:var(--text-faint)"><span class="vt-dot" style="background:var(--success)"></span>done &nbsp;<span class="vt-dot" style="background:var(--warning)"></span>planned &nbsp;click a cell to open that AM's day</p></div>
+      <p class="text-xs" style="color:var(--text-faint)"><span class="vt-dot" style="background:var(--success)"></span>done &nbsp;<span class="vt-dot" style="background:var(--warning)"></span>planned &nbsp;click a cell to open that AM's day</p></div>
     <div class="card elev p-3"><div class="overflow-x-auto"><table class="vt-tw"><thead><tr><th style="min-width:150px">Account manager</th>${cols.map((d,i)=>`<th class="${d===D.today?'vt-tw-today':''}">${vtLong(d)}<div class="vt-tw-sub">${colTotals[i].total?`${colTotals[i].done} visit${colTotals[i].done===1?'':'s'} done · ${colTotals[i].planned} planned`:'&nbsp;'}</div></th>`).join('')}</tr></thead><tbody>
     ${D.ams.map(a=>{ const mine=by[a.id]||{}, all=Object.values(mine).flat(), s=stat(all);
       return `<tr><td class="vt-tw-am"><p class="font-medium" style="color:var(--text)">${escapeHtml(a.name)}</p><p class="text-[10px]" style="color:var(--text-muted)">${s.done} visit${s.done===1?'':'s'} done · ${s.planned} planned · ${all.length} task${all.length===1?'':'s'}</p></td>
@@ -3987,7 +4099,7 @@ async function vtAmPage(body, keep){
     <div class="flex flex-wrap items-center gap-3 mb-3"><p class="text-lg font-semibold" style="color:var(--text)">${escapeHtml(vtAmName(amId))}</p><div class="flex-1"></div>${canEdit?`<button type="button" id="vtPrioBtn" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-star mr-1" style="color:var(--warning)"></i>Choose priority accounts</button>`:''}${picker}</div>
     ${noPlan.length?`<div class="rounded-lg px-4 py-3 mb-3 text-sm" style="background:rgba(230,170,40,.12);color:var(--text)"><i class="fa-solid fa-triangle-exclamation mr-1.5" style="color:var(--warning)"></i><b>${noPlan.length} priority account${noPlan.length>1?'s':''} with no visit planned</b> &mdash; plan before 16:45 for the 17:00 sync: ${noPlan.map(a=>escapeHtml(vtShort(a.name))).join(', ')}</div>`:''}
     <div class="card elev p-5 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">${me.sees_all?'Priority accounts':'My priority accounts'} (${pri.length})</p>
-      <p class="text-[11px] mb-3" style="color:var(--text-faint)">Which accounts matter most, whether they've been visited, and what was done yesterday / is planned tomorrow.${canEdit?' Click a logo to change it.':''}</p>
+      <p class="text-xs mb-3" style="color:var(--text-faint)">Which accounts matter most, whether they've been visited, and what was done yesterday / is planned tomorrow.${canEdit?' Click a logo to change it.':''}</p>
       <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account</th><th>Status</th><th>Plan check</th><th>Last visit</th><th>Days</th><th>Done yesterday (${vtDate(D.prev_day)})</th><th>Next working day (${vtDate(D.next_day)})</th><th>Opps</th></tr></thead><tbody>
       ${pri.map(a=>`<tr><td><div class="flex items-center gap-2.5"><span class="vt-logo-btn ${canEdit?'clickable':''}" data-id="${a.id}">${vtLogo(a,34)}</span><span class="font-medium">${escapeHtml(vtShort(a.name))}</span></div></td>
         <td>${vtChip(a.status,VT_STATUS_CLS[a.status])}</td><td>${vtChip(a.plan_check,VT_PLAN_CLS[a.plan_check])}</td>
@@ -4025,7 +4137,7 @@ function vtCalendar(){
           const ds=`${VT.month}-${String(k).padStart(2,'0')}`, list=byDate[ds]||[], wk=new Date(y,m-1,k).getDay(), weekend=wk===0||wk===6;
           const stale=list.some(t=>t.not_updated);
           return `<div class="vt-day ${ds===sel?'sel':''} ${ds===today?'today':''}" data-d="${ds}" style="${weekend?'opacity:.55':''}">
-            <div class="flex items-center justify-between"><span class="text-[11px] font-semibold" style="color:${ds===today?'var(--primary)':'var(--text-muted)'}">${k}</span>${stale?'<i class="fa-solid fa-circle-exclamation text-[9px]" style="color:var(--warning)" title="Planned task not updated"></i>':''}</div>
+            <div class="flex items-center justify-between"><span class="text-xs font-semibold" style="color:${ds===today?'var(--primary)':'var(--text-muted)'}">${k}</span>${stale?'<i class="fa-solid fa-circle-exclamation text-[9px]" style="color:var(--warning)" title="Planned task not updated"></i>':''}</div>
             ${list.slice(0,3).map(t=>`<div class="vt-chipline" title="${escapeHtml(t.account_name+' — '+t.activity)}"><span class="vt-dot" style="background:${dot(t.status)}"></span>${escapeHtml(vtShort(t.account_name))}</div>`).join('')}
             ${list.length>3?`<div class="text-[10px]" style="color:var(--text-faint)">+${list.length-3} more</div>`:''}</div>`; }).join('')}</div>
         <p class="text-[10px] mt-2" style="color:var(--text-faint)"><span class="vt-dot" style="background:var(--success)"></span> done &nbsp; <span class="vt-dot" style="background:var(--warning)"></span> planned &nbsp; click a day to see and add tasks</p>
@@ -4033,9 +4145,9 @@ function vtCalendar(){
       <div class="card elev p-4">
         <p class="text-sm font-semibold" style="color:var(--text)">${vtLong(sel)} ${sel===today?vtChip('today','vt-ok'):sel===D.prev_day?vtChip('yesterday',''):sel===D.next_day?vtChip('tomorrow',''):''}</p>
         <div class="space-y-2 my-3">${selTasks.map(t=>`<div class="rounded-lg px-3 py-2" style="background:var(--surface-2)"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="text-xs font-medium" style="color:var(--text)">${escapeHtml(vtShort(t.account_name))}</p>
-            <p class="text-[11px]" style="color:var(--text-muted)">${escapeHtml(t.activity)}${t.topic?' · '+escapeHtml(t.topic):''}</p>${t.outcome?`<p class="text-[11px]" style="color:var(--text-faint)">→ ${escapeHtml(t.outcome)}</p>`:''}</div>
+            <p class="text-xs" style="color:var(--text-muted)">${escapeHtml(t.activity)}${t.topic?' · '+escapeHtml(t.topic):''}</p>${t.outcome?`<p class="text-xs" style="color:var(--text-faint)">→ ${escapeHtml(t.outcome)}</p>`:''}</div>
             <div class="text-right whitespace-nowrap">${vtChip(t.status,vtStatusCls(t.status))}${canEdit?`<div class="mt-1">${vtBeh(t.status)==='planned'?`<button type="button" class="vt-done text-xs mr-2" data-id="${t.id}" style="color:var(--success)" title="Mark done"><i class="fa-solid fa-check"></i></button>`:''}<button type="button" class="vt-edit text-xs" data-id="${t.id}" style="color:var(--primary)" title="Edit"><i class="fa-solid fa-pen"></i></button></div>`:''}</div></div></div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">Nothing logged or planned for this day.</p>'}</div>
-        ${canEdit?`<div class="rounded-lg p-3" style="border:1px dashed var(--border)"><p class="text-[11px] font-medium mb-2" style="color:var(--text-muted)">Quick add</p>
+        ${canEdit?`<div class="rounded-lg p-3" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Quick add</p>
           <select id="vtQAcc" class="field w-full text-xs px-2 py-1.5 mb-1.5">${accts.map(a=>`<option value="${a.id}">${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('')}</select>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="vtQAct" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.activities,defAct)}</select><select id="vtQStat" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.task_statuses,defStatus)}</select></div>
           <input id="vtQTopic" type="text" placeholder="What was / will be done… (Enter to save)" class="field w-full text-xs px-2 py-1.5 mb-1.5">
@@ -4084,7 +4196,7 @@ function vtAccounts(body){
       ${f.fin?`<td>${a.target_idr_mn==null?'—':a.target_idr_mn.toLocaleString()}</td><td>${a.mrc_idr_mn==null?'—':a.mrc_idr_mn}</td><td>${c&&can?`<input type="text" class="vt-cov-notes field text-xs px-2 py-1" data-id="${c.id}" value="${escapeHtml(c.notes)}" style="min-width:160px">`:escapeHtml((c&&c.notes)||a.note)}</td>`:''}
       ${me.is_admin?`<td class="whitespace-nowrap"><button type="button" class="vt-acc-edit text-xs" data-id="${a.id}" style="color:var(--primary)" title="Edit / logo"><i class="fa-solid fa-pen"></i></button>${a.is_manual?` <button type="button" class="vt-acc-del text-xs ml-2" data-id="${a.id}" style="color:var(--text-faint)" title="Remove (added by hand)"><i class="fa-solid fa-trash"></i></button>`:''}</td>`:(a.is_manual&&can?`<td><button type="button" class="vt-acc-del text-xs" data-id="${a.id}" style="color:var(--text-faint)" title="Remove (added by hand)"><i class="fa-solid fa-trash"></i></button></td>`:'<td></td>')}</tr>`; }).join('')}</tbody></table></div></div>
     ${me.is_admin?`<div id="vtOptsCard" class="card elev p-5 mb-4"></div>`:''}
-    ${me.is_admin?`<div class="card elev p-5"><p class="text-sm font-medium mb-1" style="color:var(--text)">Account manager &harr; login</p><p class="text-[11px] mb-3" style="color:var(--text-faint)">Matched automatically by name. Set a login explicitly only if an AM can't see their own page.</p>
+    ${me.is_admin?`<div class="card elev p-5"><p class="text-sm font-medium mb-1" style="color:var(--text)">Account manager &harr; login</p><p class="text-xs mb-3" style="color:var(--text-faint)">Matched automatically by name. Set a login explicitly only if an AM can't see their own page.</p>
       <div class="grid md:grid-cols-2 gap-2">${d.ams.map(a=>`<div class="flex items-center gap-2 text-xs"><span class="flex-1" style="color:var(--text)">${escapeHtml(a.name)}</span>
         <select class="vt-link-sel field text-xs px-2 py-1.5" data-id="${a.id}"><option value="">Auto-match by name</option>${USERS.filter(u=>u.role==='account_manager').map(u=>`<option value="${u.id}" ${u.id===a.user_id?'selected':''}>${escapeHtml(u.full_name||u.username)}</option>`).join('')}</select></div>`).join('')}</div></div>`:''}`;
   const re=()=>vtAccounts(body);
@@ -4184,7 +4296,7 @@ async function vtLoadOptsCard(){
     <div class="flex flex-wrap items-center gap-1.5 mt-2"><input type="text" id="vtNew_${kind}" placeholder="New ${kind}…" class="field text-xs px-2 py-1.5 flex-1" style="min-width:140px">
       <select id="vtNewBeh_${kind}" class="field text-xs px-2 py-1.5">${behs.map(([v,l])=>`<option value="${v}">${l}</option>`).join('')}</select>
       <button type="button" class="vt-opt-add btn-primary text-xs px-2.5 py-1.5 rounded-lg" data-kind="${kind}"><i class="fa-solid fa-plus"></i></button></div></div>`;
-  el.innerHTML=`<p class="text-sm font-medium mb-1" style="color:var(--text)">Dropdown wording</p><p class="text-[11px] mb-3" style="color:var(--text-faint)">Rename the activities and statuses people pick from. Renaming updates every existing task. "Behavior" is what the rules use, so a renamed option keeps working.</p>
+  el.innerHTML=`<p class="text-sm font-medium mb-1" style="color:var(--text)">Dropdown wording</p><p class="text-xs mb-3" style="color:var(--text-faint)">Rename the activities and statuses people pick from. Renaming updates every existing task. "Behavior" is what the rules use, so a renamed option keeps working.</p>
     <div class="grid md:grid-cols-2 gap-6">${col('activity','Activities','Only a Done activity set to "Counts as a visit" resets an account\'s visit clock.',o.activities,VT_ACT_BEH)}${col('status','Statuses','Need at least one Planned and one Done.',o.statuses,VT_STAT_BEH)}</div>`;
   const save=async(id,patch)=>{ try{ await api('/api/visit/options/'+id,{method:'PUT',body:JSON.stringify(patch)}); showToast('Saved'); await renderVisits(); }catch(e){ showToast(e.message,true); vtLoadOptsCard(); } };
   el.querySelectorAll('.vt-opt-label').forEach(i=>i.addEventListener('change',()=>save(i.dataset.id,{label:i.value})));
@@ -4215,6 +4327,25 @@ function vtFillAccounts(amId, sel){
   document.getElementById('vtTaskAccount').innerHTML = VT.data.accounts.filter(a=>a.am_id===amId)
     .map(a=>`<option value="${a.id}" ${a.id===sel?'selected':''}>${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('');
 }
+function vtNewTask(){
+  const d=VT.data, me=d.me; VT.editTask=null;
+  document.getElementById('vtTaskTitle').textContent='Log a visit or task';
+  const amSel=document.getElementById('vtTaskAm');
+  amSel.innerHTML=d.ams.map(a=>`<option value="${a.id}">${escapeHtml(a.name)}</option>`).join('');
+  const amId=me.am_id||VT.amId||(d.ams[0]&&d.ams[0].id); amSel.value=amId; amSel.disabled=!me.is_admin;
+  vtFillAccounts(amId, null);
+  amSel.onchange=()=>vtFillAccounts(parseInt(amSel.value), null);
+  document.getElementById('vtTaskDate').value=d.today;
+  const act=(d.enums.activity_opts.find(a=>a.behavior==='visit')||d.enums.activity_opts[0]);
+  document.getElementById('vtTaskActivity').innerHTML=vtOpts(d.enums.activities,act&&act.label);
+  document.getElementById('vtTaskStatus').innerHTML=vtOpts(d.enums.task_statuses,d.enums.default_planned);
+  ['vtTaskTopic','vtTaskOutcome','vtTaskGoal','vtTaskMoved'].forEach(i=>document.getElementById(i).value='');
+  const amName=vtAmName(amId);
+  document.getElementById('vtTaskDeal').innerHTML='<option value="">— none —</option>'+(ALL_DEALS||[]).filter(x=>am_matches(x.assigned_am,amName)).map(x=>`<option value="${x.id}">${escapeHtml(x.deal_name)} · ${escapeHtml(x.customer||'')}</option>`).join('');
+  document.getElementById('vtTaskMovedWrap').style.display='none';
+  document.getElementById('vtTaskDeleteBtn').style.display='none';
+  openModal('vtTaskModal');
+}
 function vtOpenTask(t){
   const d=VT.data, me=d.me; VT.editTask=t;
   document.getElementById('vtTaskTitle').textContent = 'Edit task';
@@ -4237,10 +4368,11 @@ function vtOpenTask(t){
 document.getElementById('vtTaskStatus').addEventListener('change',e=>{ document.getElementById('vtTaskMovedWrap').style.display=vtBeh(e.target.value)==='moved'?'':'none'; });
 document.getElementById('vtTaskForm').addEventListener('submit',async ev=>{
   ev.preventDefault();
+  const isNew=!VT.editTask;
   const body={task_date:vtv('vtTaskDate'), am_id:parseInt(vtv('vtTaskAm')), account_id:parseInt(vtv('vtTaskAccount')), activity:vtv('vtTaskActivity'),
               status:vtv('vtTaskStatus'), topic:vtv('vtTaskTopic'), outcome:vtv('vtTaskOutcome'), goal:vtv('vtTaskGoal'), deal_id:vtv('vtTaskDeal')?parseInt(vtv('vtTaskDeal')):null, moved_to:vtv('vtTaskMoved')};
-  try{ const r=await api('/api/visit/tasks/'+VT.editTask.id,{method:'PUT',body:JSON.stringify(body)});
-    closeModal('vtTaskModal'); showToast(r.warning||'Task saved',!!r.warning); vtAfterChange();
+  try{ const r=isNew?await api('/api/visit/tasks',{method:'POST',body:JSON.stringify(body)}):await api('/api/visit/tasks/'+VT.editTask.id,{method:'PUT',body:JSON.stringify(body)});
+    closeModal('vtTaskModal'); showToast(r.warning||(isNew?'Activity added':'Task saved'),!!r.warning); vtAfterChange();
   }catch(e){ showToast(e.message,true); }
 });
 document.getElementById('vtTaskDeleteBtn').addEventListener('click',()=>openConfirm('Delete this task?',async()=>{
@@ -4399,7 +4531,7 @@ function renderFrameworkAnalytics(ds){
       <div class="flex items-center gap-2 mb-0.5">
         <span class="proof-num" style="background:${c.done===total?'var(--success)':'var(--surface-3)'};color:${c.done===total?'#fff':'var(--text-muted)'};width:18px;height:18px;font-size:10px">${i+1}</span>
         <span class="text-xs flex-1" style="color:${active?'var(--primary)':'var(--text)'};font-weight:${active?'600':'400'}">${escapeHtml(p.name)}</span>
-        <span class="text-[11px]" style="color:var(--text-muted)">${c.done} done · ${c.in_progress} in progress · ${c.not_started} not started${c.na?` · ${c.na} n/a`:''}</span>
+        <span class="text-xs" style="color:var(--text-muted)">${c.done} done · ${c.in_progress} in progress · ${c.not_started} not started${c.na?` · ${c.na} n/a`:''}</span>
       </div>
       <div class="w-full rounded-full overflow-hidden flex" style="height:8px;background:var(--surface-3)">
         <div style="width:${w(c.done)}%;background:var(--success)"></div>
@@ -4422,7 +4554,7 @@ function renderFrameworkAnalytics(ds){
     return `<div class="flex items-center gap-3">
       <span class="text-xs" style="color:var(--text);width:130px">${escapeHtml(am)}</span>
       <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${p}%;background:${color}"></div></div>
-      <span class="text-[11px]" style="color:var(--text-muted);width:76px;text-align:right">${arr.length} opps · <b style="color:${color}">${p}%</b></span>
+      <span class="text-xs" style="color:var(--text-muted);width:76px;text-align:right">${arr.length} opps · <b style="color:${color}">${p}%</b></span>
     </div>`;
   }).join('');
 
@@ -4435,9 +4567,9 @@ function renderFrameworkAnalytics(ds){
   drill.innerHTML=`<div class="rounded-lg p-3" style="background:var(--surface-2)">
     <div class="flex items-center justify-between mb-2">
       <p class="text-xs font-medium" style="color:var(--text)">${escapeHtml(meta.name)} — ${stuck.length} opportunity(ies) not yet done</p>
-      <button id="fwDrillClear" class="text-[11px]" style="color:var(--primary)">Clear</button>
+      <button id="fwDrillClear" class="text-xs" style="color:var(--primary)">Clear</button>
     </div>
-    <p class="text-[11px] mb-2" style="color:var(--text-faint)">${escapeHtml(meta.description)}</p>
+    <p class="text-xs mb-2" style="color:var(--text-faint)">${escapeHtml(meta.description)}</p>
     ${stuck.slice(0,10).map(d=>{ const it=normalizeProofs(d.proofs)[fwDrillKey];
       return `<div class="fw-drill-row clickable flex items-center gap-2 text-xs py-1" data-deal="${d.id}">
         <span class="flex-1 truncate" style="color:var(--text)">${escapeHtml(d.deal_name)}</span>
@@ -4445,7 +4577,7 @@ function renderFrameworkAnalytics(ds){
         <span style="color:var(--text-muted);width:74px;text-align:right">${fmtIDR(d.estimated_value)}</span>
         <span class="chip" style="color:${it.status==='in_progress'?'var(--primary)':'var(--text-faint)'}">${PROOF_STATUS_META[it.status].label}</span>
       </div>`; }).join('')||`<p class="text-xs" style="color:var(--success)">All done at this proof.</p>`}
-    ${stuck.length>10?`<p class="text-[11px] mt-1" style="color:var(--text-faint)">+${stuck.length-10} more</p>`:''}
+    ${stuck.length>10?`<p class="text-xs mt-1" style="color:var(--text-faint)">+${stuck.length-10} more</p>`:''}
   </div>`;
   const clr=document.getElementById('fwDrillClear');
   if(clr) clr.addEventListener('click',()=>{ fwDrillKey=null; renderFrameworkAnalytics(ds); });
@@ -4471,7 +4603,7 @@ function renderStrategyPlaybook(ds){
     return `<div class="flex items-center gap-3">
       <span class="text-xs" style="color:var(--text);width:130px">${escapeHtml(am)}</span>
       <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${p}%;background:${color}"></div></div>
-      <span class="text-[11px]" style="color:var(--text-muted);width:92px;text-align:right">${x.has}/${x.tot} &middot; <b style="color:${color}">${p}%</b></span>
+      <span class="text-xs" style="color:var(--text-muted);width:92px;text-align:right">${x.has}/${x.tot} &middot; <b style="color:${color}">${p}%</b></span>
     </div>`;
   }).join('')||`<p class="text-xs" style="color:var(--text-faint)">No opportunities match the current filters.</p>`;
 
@@ -4479,7 +4611,7 @@ function renderStrategyPlaybook(ds){
   document.getElementById('strategyMissing').innerHTML = without.length
     ? `<div class="rounded-lg px-3 py-2" style="background:var(--danger-soft)">
          <p class="text-xs font-medium mb-1" style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation mr-1"></i>${without.length} opportunity(ies) still have no strategy (${fmtIDR(without.reduce((s,d)=>s+d.estimated_value,0))})</p>
-         <p class="text-[11px]" style="color:var(--text-muted)">${without.sort((a,b)=>b.estimated_value-a.estimated_value).slice(0,6).map(d=>escapeHtml(d.deal_name)+' ('+escapeHtml((d.assigned_am||'').split(' ')[0])+')').join(' &middot; ')}${without.length>6?' &hellip;':''}</p>
+         <p class="text-xs" style="color:var(--text-muted)">${without.sort((a,b)=>b.estimated_value-a.estimated_value).slice(0,6).map(d=>escapeHtml(d.deal_name)+' ('+escapeHtml((d.assigned_am||'').split(' ')[0])+')').join(' &middot; ')}${without.length>6?' &hellip;':''}</p>
        </div>` : '';
 
   // Documented strategies — one collapsed line each, click to read
@@ -4489,7 +4621,7 @@ function renderStrategyPlaybook(ds){
         <summary class="clickable px-3 py-2 text-sm flex items-center gap-2" style="color:var(--text);list-style:none">
           <i class="fa-solid fa-chevron-right text-[10px]" style="color:var(--text-faint)"></i>
           <span class="font-medium">${escapeHtml(d.deal_name)}</span>
-          <span class="text-[11px]" style="color:var(--text-muted)">${escapeHtml(d.customer)}</span>
+          <span class="text-xs" style="color:var(--text-muted)">${escapeHtml(d.customer)}</span>
           <span class="flex-1"></span>
           <span class="chip" style="color:var(--text-muted)">${escapeHtml((d.assigned_am||'').split(' ')[0])}</span>
           <span class="text-xs" style="color:var(--text-muted)">${fmtIDR(d.estimated_value)}</span>
@@ -4514,14 +4646,14 @@ function renderAmTargetChart(ds){
     const gapColor=gap<=0?'var(--success)':(covered/(t||1)>=0.6?'var(--warning)':'var(--danger)');
     const bar=`<div class="w-full rounded-full overflow-hidden flex" style="height:10px;background:var(--surface-3)">
         <div style="width:${pctOf(y)}%;background:var(--success)" title="YTD actual"></div>
-        <div style="width:${pctOf(r)}%;background:#12b5cb" title="Recurring FY26"></div>
+        <div style="width:${pctOf(r)}%;background:#0e8aa0" title="Recurring FY26"></div>
         <div style="width:${pctOf(p)}%;background:var(--primary)" title="2026 pipeline"></div>
       </div>`;
     return `<tr style="border-top:1px solid var(--border)">
       <td class="py-2 font-medium" style="color:var(--text)">${escapeHtml(am)}</td>
       <td class="py-2 text-right" style="color:var(--text)">${t?fmtIDR(t):'—'}</td>
       <td class="py-2 text-right" style="color:var(--success)">${fmtIDR(y)}</td>
-      <td class="py-2 text-right" style="color:#12b5cb">${fmtIDR(r)}</td>
+      <td class="py-2 text-right" style="color:#0e8aa0">${fmtIDR(r)}</td>
       <td class="py-2 text-right" style="color:var(--primary)">${fmtIDR(p)}</td>
       <td class="py-2 text-right" style="color:var(--text-muted)">${fmtIDR(covered)}</td>
       <td class="py-2 text-right font-medium" style="color:${gapColor}">${gap>0?fmtIDR(gap):'covered'}</td>
@@ -4687,7 +4819,7 @@ async function loadApiKeys(){
   let keys=[]; try{ keys=await api('/api/admin/api_keys'); }catch(e){ return; }
   body.innerHTML=keys.map(k=>`<tr style="${k.revoked?'opacity:.5':''}"><td class="font-medium">${escapeHtml(k.name)}</td><td>${escapeHtml(k.acts_as)} <span class="text-[10px]" style="color:var(--text-faint)">${k.role.replace('_',' ')}</span></td>
     <td>${vtChip(k.scope==='read'?'Read-only':'Read & write',k.scope==='read'?'':'vt-warn')}</td><td><code>${escapeHtml(k.key_prefix)}…</code></td><td>${escapeHtml((k.created_at||'').slice(0,10))}</td><td>${escapeHtml(k.last_used_at||'never')}</td>
-    <td>${k.revoked?'<span class="text-[11px]" style="color:var(--text-faint)">revoked</span>':`<button type="button" class="ak-revoke text-xs" data-id="${k.id}" style="color:var(--danger)">Revoke</button>`}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--text-faint)">No API keys yet.</td></tr>';
+    <td>${k.revoked?'<span class="text-xs" style="color:var(--text-faint)">revoked</span>':`<button type="button" class="ak-revoke text-xs" data-id="${k.id}" style="color:var(--danger)">Revoke</button>`}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--text-faint)">No API keys yet.</td></tr>';
   body.querySelectorAll('.ak-revoke').forEach(b=>b.addEventListener('click',()=>openConfirm('Revoke this key? Anything using it stops working immediately.',async()=>{
     try{ await api('/api/admin/api_keys/'+b.dataset.id,{method:'DELETE'}); showToast('Key revoked'); loadApiKeys(); }catch(e){ showToast(e.message,true); } })));
 }
@@ -4715,10 +4847,10 @@ async function loadAmMismatches(){
       listEl.innerHTML=`<p class="text-xs" style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>No stray names found — everything matches a registered user.</p>`;
       return;
     }
-    listEl.innerHTML=`<p class="text-[11px] mb-1.5" style="color:var(--text-faint)">Stray names found — click one to fill in "From":</p>`
+    listEl.innerHTML=`<p class="text-xs mb-1.5" style="color:var(--text-faint)">Stray names found — click one to fill in "From":</p>`
       + rows.map(r=>`<div class="am-mismatch-row clickable flex items-center gap-2 rounded-lg px-3 py-2" data-name="${escapeHtml(r.name)}" style="background:var(--surface-2)">
           <span class="text-sm flex-1" style="color:var(--text)">${escapeHtml(r.name)}</span>
-          <span class="text-[11px]" style="color:var(--text-muted)">${r.sources.map(escapeHtml).join(', ')}</span>
+          <span class="text-xs" style="color:var(--text-muted)">${r.sources.map(escapeHtml).join(', ')}</span>
           <span class="chip" style="color:var(--text-muted)">${r.count} row${r.count===1?'':'s'}</span>
         </div>`).join('');
     document.querySelectorAll('.am-mismatch-row').forEach(el=>el.addEventListener('click',()=>{
@@ -4979,7 +5111,7 @@ async function renderLoginLogs(){
     if(!data.logs.length){ tbody.innerHTML=''; empty.style.display=''; return; }
     empty.style.display='none';
     tbody.innerHTML = data.logs.map(l=>`<tr style="border-top:1px solid var(--border)">
-      <td class="py-2.5 px-4"><span class="font-medium" style="color:var(--text)">${escapeHtml(l.full_name||l.username)}</span> <span class="text-[11px]" style="color:var(--text-faint)">@${escapeHtml(l.username)}</span></td>
+      <td class="py-2.5 px-4"><span class="font-medium" style="color:var(--text)">${escapeHtml(l.full_name||l.username)}</span> <span class="text-xs" style="color:var(--text-faint)">@${escapeHtml(l.username)}</span></td>
       <td class="py-2.5 px-4"><span class="chip" style="color:var(--text-muted)">${escapeHtml((l.role||'').replace('_',' '))}</span></td>
       <td class="py-2.5 px-4 tabular" style="color:var(--text-muted)">${escapeHtml(l.login_at||'')}</td>
       <td class="py-2.5 px-4 tabular" style="color:var(--text-faint)">${escapeHtml(l.ip_address||'–')}</td>
@@ -5067,12 +5199,14 @@ function acctLogoHtml(r,size){
 }
 function setTkView(v){
   TK_VIEW=v;
+  document.getElementById('tkViewBoard').classList.toggle('active',v==='board');
+  document.getElementById('dealsBoard').style.display = v==='board'?'':'none';
   document.getElementById('tkViewOpps').classList.toggle('active',v==='opps');
   document.getElementById('tkViewAccts').classList.toggle('active',v==='accounts');
   document.getElementById('dealsTable').style.display = v==='opps'?'':'none';
   document.getElementById('accountsView').style.display = v==='accounts'?'':'none';
-  document.getElementById('sortSelect').closest('.select-ico').style.display = v==='opps'?'':'none';
-  if(v==='opps') renderDealsTable(); else renderAccountsView();
+  document.getElementById('sortSelect').closest('.select-ico').style.display = v==='accounts'?'none':'';
+  if(v==='accounts') renderAccountsView(); else renderDealsTable();
 }
 document.querySelectorAll('[data-tkview]').forEach(b=>b.addEventListener('click',()=>setTkView(b.dataset.tkview)));
 async function renderAccountsView(){
@@ -5086,13 +5220,13 @@ async function renderAccountsView(){
   if(q) rows=rows.filter(r=>r.name.toLowerCase().includes(q)||r.deals.some(d=>(d.deal_name+' '+d.customer).toLowerCase().includes(q)));
   rows.sort((a,b)=>b.tcv-a.tcv||b.count-a.count||a.name.localeCompare(b.name));
   const withOpps=rows.filter(r=>r.count).length, tot=rows.reduce((s,r)=>s+r.tcv,0), n=rows.reduce((s,r)=>s+r.count,0);
-  el.innerHTML=`<p class="text-[11px] mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>${rows.length}</b> accounts · <b>${withOpps}</b> with ongoing opportunities · <b>${n}</b> opportunities worth <b>${fmtIDR(tot)}</b>. Click a row to expand, double-click for the full account view.</p>
+  el.innerHTML=`<p class="text-xs mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i><b>${rows.length}</b> accounts · <b>${withOpps}</b> with ongoing opportunities · <b>${n}</b> opportunities worth <b>${fmtIDR(tot)}</b>. Click a row to expand, double-click for the full account view.</p>
     <div class="card elev p-2"><div class="overflow-x-auto"><table class="vt-table"><thead><tr><th style="width:24px"></th><th>Account</th><th>AM</th><th>Ongoing opps</th><th>TCV</th><th>Rev 2026</th><th>Avg progress</th><th>Stages</th></tr></thead><tbody>
     ${rows.map(r=>{ const open=tkOpen.has(r.key); const stages={}; r.open.forEach(d=>stages[d.stage]=(stages[d.stage]||0)+1);
       return `<tr class="tk-acct-row clickable" data-key="${escapeHtml(r.key)}"><td><i class="fa-solid fa-chevron-${open?'down':'right'} text-[10px]" style="color:var(--text-faint)"></i></td>
         <td><div class="flex items-center gap-2.5">${acctLogoHtml(r,28)}<div><span class="font-medium">${escapeHtml(vtShort(r.name))}</span>${r.managed&&r.managed.type==='Priority'?' <i class="fa-solid fa-star text-[10px]" style="color:var(--warning)" title="Priority account"></i>':''}${!r.managed?` <span class="text-[10px]" style="color:var(--text-faint)">not in account list</span>`:''}</div></div></td>
         <td>${escapeHtml(r.am||'—')}</td><td>${r.count||vtNone('0')}</td><td>${r.count?fmtIDR(r.tcv):vtNone('—')}</td><td>${r.count?fmtIDR(r.rev):vtNone('—')}</td>
-        <td>${r.count?`<div class="flex items-center gap-2"><div style="width:60px;height:6px;background:var(--surface-2);border-radius:4px"><div style="width:${r.avg}%;height:6px;background:var(--primary);border-radius:4px"></div></div><span class="text-[11px]">${r.avg}%</span></div>`:''}</td>
+        <td>${r.count?`<div class="flex items-center gap-2"><div style="width:60px;height:6px;background:var(--surface-2);border-radius:4px"><div style="width:${r.avg}%;height:6px;background:var(--primary);border-radius:4px"></div></div><span class="text-xs">${r.avg}%</span></div>`:''}</td>
         <td>${Object.entries(stages).map(([k,v])=>vtChip(`${k} ${v}`,'')).join(' ')}</td></tr>
         ${open?`<tr class="tk-child"><td></td><td colspan="7" style="background:var(--surface-2)">${r.deals.length?`<table class="vt-table" style="font-size:12px"><tbody>${r.deals.map(d=>`<tr class="tk-deal-row clickable" data-id="${d.id}"><td class="font-medium">${escapeHtml(d.deal_name)}</td><td>${escapeHtml(d.stage)}</td><td>${fmtIDR(d.estimated_value)}</td><td>${d.progress}%</td><td>${escapeHtml(d.target_quarter||'')}</td><td>${escapeHtml(d.assigned_am||'')}</td></tr>`).join('')}</tbody></table>`:'<p class="text-xs py-2" style="color:var(--text-faint)">No opportunities on this account yet.</p>'}</td></tr>`:''}`; }).join('')||'<tr><td colspan="8" style="color:var(--text-faint)">No accounts match.</td></tr>'}</tbody></table></div></div>`;
   const byKey=Object.fromEntries(rows.map(r=>[r.key,r]));
@@ -5105,10 +5239,10 @@ async function renderAccountsView(){
 function openAcctModal(r){
   const m=r.managed;
   document.getElementById('acctModalHead').innerHTML=`${acctLogoHtml(r,44)}<div><p class="text-base font-semibold" style="color:var(--text)">${escapeHtml(r.name)}</p><p class="text-xs" style="color:var(--text-muted)">${escapeHtml(r.am||'—')}${m?` · ${m.type} · ${m.cadence} visits`:''}</p></div>`;
-  const kpi=(l,v)=>`<div class="card p-3"><p class="text-[11px]" style="color:var(--text-muted)">${l}</p><p class="text-sm font-semibold mt-0.5" style="color:var(--text)">${v}</p></div>`;
+  const kpi=(l,v)=>`<div class="card p-3"><p class="text-xs" style="color:var(--text-muted)">${l}</p><p class="text-sm font-semibold mt-0.5" style="color:var(--text)">${v}</p></div>`;
   document.getElementById('acctModalBody').innerHTML=`
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-4">${kpi('Ongoing opportunities',r.count)}${kpi('Total TCV',fmtIDR(r.tcv))}${kpi('Rev 2026',fmtIDR(r.rev))}
-      ${kpi('Visit status',m?`${vtChip(m.status,VT_STATUS_CLS[m.status])} <span class="text-[11px] font-normal" style="color:var(--text-muted)">${m.last_visit?'last '+vtDate(m.last_visit):'no visit yet'}</span>`:'—')}</div>
+      ${kpi('Visit status',m?`${vtChip(m.status,VT_STATUS_CLS[m.status])} <span class="text-xs font-normal" style="color:var(--text-muted)">${m.last_visit?'last '+vtDate(m.last_visit):'no visit yet'}</span>`:'—')}</div>
     <p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Opportunities on this account</p>
     <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Opportunity</th><th>Stage</th><th>TCV</th><th>Rev 2026</th><th>Progress</th><th>Quarter</th><th>AM</th></tr></thead><tbody>
     ${r.deals.map(d=>`<tr class="clickable acct-deal" data-id="${d.id}"><td class="font-medium">${escapeHtml(d.deal_name)}</td><td>${escapeHtml(d.stage)}</td><td>${fmtIDR(d.estimated_value)}</td><td>${fmtIDR(d.revenue_2026||0)}</td><td>${d.progress}%</td><td>${escapeHtml(d.target_quarter||'')}</td><td>${escapeHtml(d.assigned_am||'')}</td></tr>`).join('')||'<tr><td colspan="7" style="color:var(--text-faint)">No opportunities yet.</td></tr>'}</tbody></table></div>`;
@@ -5167,7 +5301,7 @@ function renderCmdResults(){
       <i class="fa-solid ${x.icon} w-4 text-center" style="color:var(--primary)"></i>
       <div class="flex-1 min-w-0">
         <p class="text-sm font-medium truncate" style="color:var(--text)">${escapeHtml(x.label)}</p>
-        <p class="text-[11px] truncate" style="color:var(--text-faint)">${escapeHtml(x.desc||'')}</p>
+        <p class="text-xs truncate" style="color:var(--text-faint)">${escapeHtml(x.desc||'')}</p>
       </div>
       ${(x.tab||x.kind)?'<i class="fa-solid fa-arrow-right text-xs" style="color:var(--text-faint)"></i>':''}
     </div>`; }).join('') || `<p class="text-xs px-4 py-6 text-center" style="color:var(--text-faint)">No opportunity, account or feature matches "${escapeHtml(q)}".</p>`;

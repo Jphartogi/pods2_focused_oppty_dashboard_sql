@@ -1,0 +1,21 @@
+# Design system
+
+Standard enterprise software (Google Cloud Console, AWS Console, Salesforce Lightning), played straight. Chosen by the user at the direction round on 2026-12-03; Inter is binding. Mode: Operate. Color strategy: Restrained.
+
+## Type
+Inter 400/500/600/700, `font-variant-numeric: tabular-nums` on every figure. Page title 22/600, section 15-16/600, body 14, dense data 13, labels and helper text 12. Sentence case; no tracked micro-caps.
+
+## Color
+Light: canvas #f4f6f9, surface #fff, border #dce2ea, text #1a2332, muted #455264, faint #5e6b7d, primary #0b5cd5. Dark: canvas #0e141c, surface #151d27, text #e8edf3, primary #5b9bf5. Status only: success #0f7b4b, warning #8a5a00, danger #c62828 (soft tints for pills). Stages: Lead slate, Prospecting amber, Negotiation blue, Closed green, Blocked red. Tokens live in `:root` and `[data-theme="dark"]` in `templates/index.html`.
+
+## Shape and density
+8px card radius with a 1px border and almost no shadow; 6px controls, 34px high; 44px table rows; underline tabs; pills for status and stage.
+
+## Shell
+White top bar (logo, global search, primary **+ New** menu, notifications, theme, profile) and a light left nav with section labels. KPI band on the Tracker: four figures and a coverage bar. Tracker views: Opportunities (table with inline stage and progress), Board (drag or use the stage dropdown), Accounts.
+
+## Motion
+State only: 120-240ms fades, a count-up on the headline figures, a 600ms coverage-bar fill. Reduced motion keeps a short fade and drops movement.
+
+## Do not
+Colored side stripes, gradient text, decorative blur, hero-metric ring, uppercase tracked labels, display fonts in UI.
