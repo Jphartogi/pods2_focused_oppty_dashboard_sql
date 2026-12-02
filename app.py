@@ -22,7 +22,7 @@ from functools import wraps
 import psycopg
 from psycopg.rows import dict_row
 from psycopg_pool import ConnectionPool
-from flask import Flask, g, jsonify, render_template, request, send_file
+from flask import Flask, g, jsonify, redirect, render_template, request, send_file, url_for
 from werkzeug.security import check_password_hash, generate_password_hash
 from werkzeug.utils import secure_filename
 
@@ -5264,6 +5264,11 @@ def export_pdf():
     buf.seek(0)
     filename = f"deal_tracker_report_{date.today().isoformat()}.pdf"
     return send_file(buf, mimetype="application/pdf", as_attachment=True, download_name=filename)
+
+
+@app.route("/favicon.ico")
+def favicon():
+    return redirect(url_for("static", filename="img/favicon-32.png"), code=301)
 
 
 @app.route("/healthz", methods=["GET"])

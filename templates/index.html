@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.5.1/chart.umd.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.0/css/tabulator.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.0/js/tabulator.min.js"></script>
@@ -28,27 +28,30 @@
        looks broken against a dark-themed page. */
     color-scheme: light;
     --bg:#f2f3f5; --surface:#ffffff; --surface-2:#f8f9fb; --surface-3:#eef0f3;
-    --border:#eceef1; --text:#16191f; --text-muted:#545b64; --text-faint:#8b929c;
-    --primary:#0972d3; --primary-hover:#075fb0; --primary-soft:#eaf3fd; --on-primary:#ffffff;
+    --border:#eceef1; --text:#16191f; --text-muted:#545b64; --text-faint:#636b76;
+    --primary:#0a68bf; --primary-hover:#075ba8; --primary-soft:#eaf3fd; --on-primary:#ffffff;
     --nav-active-bg:#eaf3fd; --nav-active-text:#075fb0;
     --navy:#16222c; --navy-2:#1f2e3d;
     --success:#037f51; --warning:#8a5900; --danger:#cc1b1b; --danger-soft:#fbe9e7;
     --shadow:rgba(15,20,30,.05); --shadow-2:rgba(15,20,30,.13);
     --chart-grid:#eceef1; --chart-text:#545b64;
+    --on-danger:#ffffff; --brass:#8a6420; --brass-line:#b8893a;
+    --ease-out:cubic-bezier(.16,1,.3,1);
   }
   [data-theme="dark"] {
     color-scheme: dark;
     --bg:#0d1826; --surface:#141f2d; --surface-2:#1a2836; --surface-3:#243547;
-    --border:#22303f; --text:#e9edf1; --text-muted:#9aa7b6; --text-faint:#6d7a8c;
+    --border:#22303f; --text:#e9edf1; --text-muted:#9aa7b6; --text-faint:#8593a5;
     --primary:#539fe5; --primary-hover:#7cb9f0; --primary-soft:#1b3350; --on-primary:#0f1b2a;
     --nav-active-bg:#1b3350; --nav-active-text:#7cb9f0;
     --navy:#0a141f; --navy-2:#111f2e;
     --success:#4fd39e; --warning:#e0a336; --danger:#f27272; --danger-soft:#3a2321;
     --shadow:rgba(0,0,0,.28); --shadow-2:rgba(0,0,0,.5);
     --chart-grid:#22303f; --chart-text:#9aa7b6;
+    --on-danger:#2a0d0d; --brass:#d7b06a; --brass-line:#d7b06a;
   }
   html, body { background: var(--bg); color: var(--text); }
-  body { font-family:'Inter','Amazon Ember','Helvetica Neue',Roboto,Arial,sans-serif; -webkit-font-smoothing: antialiased; letter-spacing:-0.003em; }
+  body { font-family:'IBM Plex Sans','Helvetica Neue',Roboto,Arial,sans-serif; -webkit-font-smoothing: antialiased; letter-spacing:-0.003em; }
   h1,h2,.metric-value { letter-spacing:-0.02em; }
   .page-title { font-size:22px; font-weight:600; letter-spacing:-0.02em; color:var(--text); }
   .section-label { font-size:11px; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--text-faint); }
@@ -139,7 +142,7 @@
      so an overscroll at the top/bottom doesn't chain into the whole page. */
   .app-scroll-main { -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
   .tab-panel { display:none; }
-  .tab-panel.active { display:block; animation: fade .15s ease; will-change: opacity; }
+  .tab-panel.active { display:block; }
   @keyframes fade { from { opacity:0; } to { opacity:1; } }
   .stage-dot { width:8px; height:8px; border-radius:9999px; display:inline-block; }
   .chip { border:1px solid var(--border); background:var(--surface-2); border-radius:9999px; padding:2px 10px; font-size:11px; font-weight:500; }
@@ -193,8 +196,7 @@
   .card.elev:hover { box-shadow: 0 2px 4px var(--shadow), 0 10px 24px -8px var(--shadow-2); }
   .btn-primary, .nav-link, .chip, button { transition: background .15s ease, color .15s ease, opacity .15s ease; }
   @keyframes riseIn { from { opacity:0; transform: translateY(6px);} to { opacity:1; transform:none;} }
-  .tab-panel.active { animation: riseIn .22s ease both; }
-  @media (prefers-reduced-motion: reduce) { *, .tab-panel.active { animation:none !important; transition:none !important; } }
+  .tab-panel.active { animation: riseIn .24s var(--ease-out) both; }
   /* --- collapsible left rail --- */
   #sideRail { transition: width .2s ease; }
   body.rail-collapsed #sideRail { width:64px; }
@@ -302,7 +304,6 @@
   .metric-tile { display:flex; align-items:center; gap:13px; background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:16px 17px; position:relative; overflow:hidden; box-shadow:0 1px 2px var(--shadow); transition:box-shadow .18s ease, transform .18s ease; }
   [data-theme="dark"] .metric-tile { background:var(--surface-2); box-shadow:none; }
   .metric-tile:hover { box-shadow:0 6px 16px -6px var(--shadow-2); transform:translateY(-1px); }
-  .metric-tile::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--tile-accent,var(--primary)); }
   .metric-tile-icon { width:40px; height:40px; border-radius:11px; display:flex; align-items:center; justify-content:center; font-size:15px;
     background:linear-gradient(155deg, color-mix(in srgb, var(--tile-accent) 22%, transparent), color-mix(in srgb, var(--tile-accent) 10%, transparent));
     color:var(--tile-accent); flex-shrink:0; }
@@ -317,7 +318,6 @@
   @media (max-width:1100px) { .mg-kpi-grid { grid-template-columns:repeat(3,1fr); } }
   @media (max-width:560px) { .mg-kpi-grid { grid-template-columns:repeat(2,1fr); } }
   .exec-banner { border-radius:18px; padding:20px 24px; display:flex; align-items:center; gap:16px; position:relative; overflow:hidden; }
-  .exec-banner::before { content:''; position:absolute; left:0; top:0; bottom:0; width:4px; background:var(--banner-accent, var(--primary)); }
   .exec-banner-icon { width:46px; height:46px; border-radius:9999px; display:flex; align-items:center; justify-content:center; font-size:19px; background:color-mix(in srgb, var(--banner-accent) 16%, transparent); color:var(--banner-accent); flex-shrink:0; }
   .exec-banner-title { font-size:15.5px; font-weight:700; letter-spacing:-0.01em; color:var(--text); }
   .exec-banner-sub { font-size:12.5px; color:var(--text-muted); margin-top:3px; line-height:1.5; }
@@ -337,10 +337,8 @@
   .stat-card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:13px 16px 13px 18px; position:relative; overflow:hidden; box-shadow:0 1px 2px var(--shadow); transition: box-shadow .18s ease, transform .18s ease; }
   [data-theme="dark"] .stat-card { box-shadow:none; }
   .stat-card:hover { box-shadow:0 4px 12px -3px var(--shadow-2); transform:translateY(-1px); }
-  .stat-card::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--stat-accent, var(--primary)); }
   .stat-label { font-size:10.5px; font-weight:600; letter-spacing:.05em; text-transform:uppercase; color:var(--text-faint); }
   .stat-value { font-size:19px; font-weight:600; letter-spacing:-0.01em; margin-top:3px; font-variant-numeric:tabular-nums; color:var(--stat-accent, var(--text)); }
-  .metric-card::before { content:''; position:absolute; inset:0 0 auto 0; height:3px; background:linear-gradient(90deg,var(--metric-accent),transparent 85%); }
   .metric-card:hover { transform:translateY(-3px); box-shadow:0 10px 24px -8px var(--shadow-2); border-color:var(--metric-accent); }
   .metric-icon { width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:15px; flex-shrink:0; background:var(--metric-soft); color:var(--metric-accent); }
   .metric-label { font-size:11.5px; color:var(--text-muted); margin-bottom:2px; }
@@ -406,9 +404,68 @@
   body.vt-present .wk-title { font-size:21px; } body.vt-present .wk-acct { font-size:15px; } body.vt-present .wk-sub { font-size:14px; }
   .vt-link { color:var(--primary); cursor:pointer; text-decoration:underline; }
   .metric-context-item { display:inline-flex; align-items:center; gap:7px; font-size:12px; padding:5px 12px; border-radius:9999px; background:var(--surface-2); }
+
+  /* ===================== Design pass: type, identity, states, motion ===================== */
+  /* Type scale (fixed rem, ~1.2 steps). Unstyled headings only: Tailwind utilities still win. */
+  h1 { font-size:1.5rem; line-height:1.2; font-weight:600; letter-spacing:-0.02em; }
+  h2 { font-size:1.25rem; line-height:1.25; font-weight:600; letter-spacing:-0.018em; }
+  h3 { font-size:1.0625rem; line-height:1.3; font-weight:600; letter-spacing:-0.012em; }
+  .tabular, .metric-tile-value, .stat-value, .tabulator-cell { font-variant-numeric: tabular-nums lining-nums; }
+  .section-label, .metric-tile-label, .stat-label { font-weight:600; }
+  .metric-tile-label, .stat-label, .metric-gauge-caption { font-size:11px; }
+
+  /* Brand: the PODS-2 mark is black and brass, so brass is the identity accent. Functional blue stays for actions and selection. */
+  header.app-topbar { border-bottom:1px solid color-mix(in srgb, var(--brass-line) 40%, transparent); }
+  #homeBtn img, #loginScreen img[alt="PODS-2"] { box-shadow:0 0 0 1px color-mix(in srgb, var(--brass-line) 55%, transparent); }
+
+  /* One-sided stripes replaced by a full tinted border */
+  .metric-tile { border-color:color-mix(in srgb, var(--tile-accent, var(--primary)) 28%, var(--border)); }
+  .stat-card { border-color:color-mix(in srgb, var(--stat-accent, var(--primary)) 22%, var(--border)); padding-left:16px; }
+  .exec-banner { border:1px solid color-mix(in srgb, var(--banner-accent, var(--primary)) 36%, var(--border)); background:color-mix(in srgb, var(--banner-accent, var(--primary)) 7%, var(--surface)); }
+
+  /* Browser surfaces */
+  ::selection { background:color-mix(in srgb, var(--primary) 30%, transparent); color:inherit; }
+  input, textarea, [contenteditable] { caret-color:var(--primary); }
+  :where(a, button, [role=button], summary, [tabindex]:not([tabindex="-1"])):focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+  header.app-topbar :where(a, button):focus-visible { outline-color:#a9d2f7; }
+  .nav-link:focus-visible { outline-offset:-2px; }
+  .skip-link { position:absolute; left:12px; top:-48px; z-index:100; background:var(--primary); color:var(--on-primary); padding:8px 14px; border-radius:8px; font-size:13px; font-weight:600; transition:top .15s var(--ease-out); }
+  .skip-link:focus { top:10px; }
+  .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+
+  /* Hit areas: icon-only row actions were 12-14px */
+  .edit-btn, .del-btn { min-width:28px; min-height:28px; display:inline-flex; align-items:center; justify-content:center; border-radius:8px; margin-left:0 !important; }
+  .edit-btn:hover { background:var(--primary-soft); } .del-btn:hover { background:var(--danger-soft); }
+  button:active:not(:disabled), .btn-primary:active { transform:scale(.97); }
+  .btn-danger { background:var(--danger); color:var(--on-danger); }
+
+  /* Empty state that teaches the next step */
+  .empty-state { display:flex; flex-direction:column; align-items:center; text-align:center; gap:6px; padding:44px 24px; }
+  .empty-state svg { width:132px; height:auto; margin-bottom:10px; }
+  .empty-state-title { font-size:1.0625rem; font-weight:600; color:var(--text); letter-spacing:-0.012em; }
+  .empty-state-body { max-width:46ch; font-size:13px; line-height:1.55; color:var(--text-muted); }
+  .empty-state code { font-size:12px; padding:1px 6px; border-radius:6px; background:var(--surface-3); color:var(--text); }
+
+  /* Login: authored route graphic */
+  .route-path { stroke-dasharray:1; stroke-dashoffset:1; animation:routeDraw 1.5s var(--ease-out) .25s forwards; }
+  .route-node { opacity:0; transform-box:fill-box; transform-origin:center; animation:nodeIn .45s var(--ease-out) forwards; }
+  .route-halo { opacity:0; transform-box:fill-box; transform-origin:center; animation:haloOut 2.4s var(--ease-out) 1.7s 2 both; }
+  @keyframes routeDraw { to { stroke-dashoffset:0; } }
+  @keyframes nodeIn { from { opacity:0; transform:scale(.4); } to { opacity:1; transform:scale(1); } }
+  @keyframes haloOut { 0% { opacity:.55; transform:scale(.6); } 100% { opacity:0; transform:scale(1.9); } }
+
+  /* Reduced motion: keep the state change (a short fade), drop movement */
+  @media (prefers-reduced-motion: reduce) {
+    .tab-panel.active { animation:fade .12s linear both; }
+    .btn-primary:hover, .btn-primary:active, button:active:not(:disabled), .icon-btn:hover, .card.elev:hover,
+    .metric-tile:hover, .stat-card:hover, .metric-card:hover { transform:none; }
+    .drawer, #sideRail { transition:none; }
+    .route-path { animation:none; stroke-dashoffset:0; } .route-node { animation:none; opacity:1; } .route-halo { display:none; }
+  }
 </style>
 </head>
 <body>
+<a class="skip-link" href="#mainContent">Skip to main content</a>
 
 <!-- ===================== LOGIN ===================== -->
 <div id="loginScreen" class="min-h-screen flex items-center justify-center p-4 sm:p-8" style="background:var(--bg)">
@@ -443,42 +500,30 @@
       <p class="text-[10px] mt-2" style="color:var(--text-faint)">v{{ app_version }}</p>
     </div>
 
-    <!-- Right: dark-navy brand panel, matching the app's fixed AWS-style header -->
-    <div class="hidden md:flex relative flex-col items-center justify-center px-8 py-10 overflow-hidden" style="background:#16222c">
-      <div class="absolute rounded-full" style="width:280px;height:280px;top:-60px;right:-70px;background:rgba(124,185,240,.10);filter:blur(6px)"></div>
-      <div class="absolute rounded-full" style="width:220px;height:220px;bottom:-70px;left:-60px;background:rgba(124,185,240,.14);filter:blur(10px)"></div>
-
-      <div class="relative z-10 text-center mb-2">
-        <h2 class="text-white text-xl font-semibold leading-snug">Welcome to the<br>Dashboard Tracker</h2>
-        <p class="text-[12px] mt-2" style="color:rgba(255,255,255,.72)">Track every opportunity, strategy and target in one place</p>
+    <!-- Right: brand panel. Black and brass like the PODS-2 mark; the graphic is the product's own rhythm: plan the week, visit, move the pipeline -->
+    <div class="hidden md:flex relative flex-col items-center justify-center px-8 py-10 overflow-hidden" style="background:#0b141d">
+      <div class="relative z-10 text-center mb-4">
+        <h2 class="text-xl font-semibold leading-snug" style="color:#f4f7fb">Welcome to the<br>Dashboard Tracker</h2>
+        <p class="text-[12px] mt-2" style="color:rgba(244,247,251,.74)">Track every opportunity, strategy and target in one place</p>
       </div>
-
-      <svg viewBox="0 0 400 300" class="relative z-10 w-full max-w-[340px] mt-2" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <polygon points="60,255 118,255 260,95 232,60" fill="#4fc3f7" opacity="0.85"/>
-        <polygon points="232,60 260,95 285,70 250,32" fill="#8fdcff" opacity="0.85"/>
-        <rect x="150" y="95" width="140" height="98" rx="8" fill="#f2f7ff"/>
-        <rect x="160" y="105" width="120" height="66" rx="4" fill="#0d2c66"/>
-        <polyline points="168,155 190,140 208,150 226,120 244,132 262,112 272,118" stroke="#4fc3f7" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="272" cy="118" r="4" fill="#8fdcff"/>
-        <rect x="205" y="193" width="30" height="14" fill="#dbe7fb"/>
-        <rect x="188" y="207" width="64" height="8" rx="4" fill="#c7d8f2"/>
-        <circle cx="112" cy="150" r="14" fill="#ffe0b2"/>
-        <rect x="98" y="164" width="28" height="46" rx="10" fill="#ffffff"/>
-        <rect x="98" y="164" width="28" height="46" rx="10" fill="#eef4ff" opacity="0.4"/>
-        <rect x="103" y="205" width="8" height="34" rx="4" fill="#173a7a"/>
-        <rect x="115" y="205" width="8" height="34" rx="4" fill="#173a7a"/>
-        <path d="M124 176 L152 158" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
-        <path d="M100 178 L82 190" stroke="#ffffff" stroke-width="9" stroke-linecap="round"/>
-        <circle cx="300" cy="185" r="12" fill="#ffe0b2"/>
-        <rect x="288" y="197" width="24" height="42" rx="9" fill="#e8f1ff"/>
-        <rect x="292" y="235" width="7" height="30" rx="3.5" fill="#173a7a"/>
-        <rect x="302" y="235" width="7" height="30" rx="3.5" fill="#173a7a"/>
-        <path d="M290 207 L272 222" stroke="#e8f1ff" stroke-width="8" stroke-linecap="round"/>
-        <circle cx="70" cy="90" r="5" fill="#ffffff" opacity="0.7"/>
-        <circle cx="330" cy="70" r="4" fill="#ffffff" opacity="0.5"/>
-        <circle cx="345" cy="200" r="6" fill="#ffffff" opacity="0.5"/>
-        <circle cx="55" cy="220" r="4" fill="#ffffff" opacity="0.6"/>
+      <svg viewBox="0 0 360 260" class="relative z-10 w-full max-w-[340px]" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="A route climbing across Monday to Friday, one account visit each day">
+        <g stroke="rgba(244,247,251,.09)" stroke-width="1"><path d="M40 40V210M110 40V210M180 40V210M250 40V210M320 40V210"/></g>
+        <path d="M24 210H336" stroke="rgba(244,247,251,.22)" stroke-width="1"/>
+        <path d="M24 150H336M24 90H336" stroke="rgba(244,247,251,.06)" stroke-width="1" stroke-dasharray="2 5"/>
+        <g font-family="IBM Plex Sans, sans-serif" font-size="10" font-weight="600" letter-spacing="1.4" fill="rgba(244,247,251,.62)" text-anchor="middle">
+          <text x="40" y="232">MON</text><text x="110" y="232">TUE</text><text x="180" y="232">WED</text><text x="250" y="232">THU</text><text x="320" y="232">FRI</text>
+        </g>
+        <path class="route-path" pathLength="1" d="M40 180 C72 178 84 144 110 140 S150 138 180 112 S222 104 250 84 S298 62 320 48" stroke="#d7b06a" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#0b141d" stroke="#d7b06a" stroke-width="2">
+          <circle class="route-node" style="animation-delay:.35s" cx="40" cy="180" r="5"/>
+          <circle class="route-node" style="animation-delay:.6s" cx="110" cy="140" r="5"/>
+          <circle class="route-node" style="animation-delay:.85s" cx="180" cy="112" r="5"/>
+          <circle class="route-node" style="animation-delay:1.1s" cx="250" cy="84" r="5"/>
+        </g>
+        <circle class="route-halo" cx="320" cy="48" r="12" fill="#d7b06a"/>
+        <circle class="route-node" style="animation-delay:1.35s" cx="320" cy="48" r="7" fill="#d7b06a" stroke="#0b141d" stroke-width="2"/>
       </svg>
+      <p class="relative z-10 text-[12px] mt-3 text-center" style="color:rgba(244,247,251,.74)">Plan the week. Visit the accounts. Move the pipeline.</p>
     </div>
   </div>
 </div>
@@ -494,7 +539,7 @@
       <span class="text-sm font-semibold leading-tight hidden sm:inline" style="color:var(--text);letter-spacing:-0.01em">Dashboard Tracker</span>
     </button>
     <button id="searchTriggerBtn" type="button" class="hidden md:flex items-center gap-2.5 flex-1 mx-3 px-4 py-2 rounded-full text-sm" style="background:var(--surface-2);color:var(--text-faint);border:1px solid var(--border);min-width:0" title="Search (Ctrl+K)">
-      <i class="fa-solid fa-magnifying-glass flex-shrink-0"></i><span class="flex-1 text-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search opportunities, accounts, features…</span><span class="chip flex-shrink-0" style="padding:1px 6px;font-size:9px;color:var(--text-faint)">Ctrl K</span>
+      <i class="fa-solid fa-magnifying-glass flex-shrink-0"></i><span class="flex-1 text-left" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis">Search opportunities, accounts, features…</span><span class="chip flex-shrink-0" style="padding:1px 6px;font-size:11px;color:var(--text-faint)">Ctrl K</span>
     </button>
     <button id="searchTriggerBtnMobile" type="button" class="icon-btn md:hidden" title="Search (Ctrl+K)"><i class="fa-solid fa-magnifying-glass"></i></button>
     <button id="quickConfigBtn" title="Configuration" class="icon-btn" style="display:none"><i class="fa-solid fa-list-check"></i></button>
@@ -572,9 +617,10 @@
     </aside>
 
     <!-- Main -->
-    <main class="flex-1 min-w-0 overflow-y-auto app-scroll-main" style="max-height:calc(100vh - 4rem)">
+    <main id="mainContent" tabindex="-1" class="flex-1 min-w-0 overflow-y-auto app-scroll-main" style="max-height:calc(100vh - 4rem)">
 
       <!-- Metric strip -->
+      <h1 id="pageH1" class="sr-only">Dashboard Tracker</h1>
       <div id="metricStripWrap" class="px-6 pt-6">
         <div class="card elev metric-hero">
           <div class="metric-hero-eyebrow">
@@ -1309,9 +1355,18 @@
             <button id="perfImportBtn" class="btn-primary text-sm px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-arrow-up mr-1"></i>Upload monthly file</button>
           </span>
         </div>
-        <p id="perfEmpty" class="card elev p-8 text-center text-sm" style="color:var(--text-muted)">
-          No performance data yet. An admin can upload the monthly <b>PODS 2 - ACH</b> workbook from the performance team using the button above.
-        </p>
+        <div id="perfEmpty" class="card elev empty-state">
+          <svg viewBox="0 0 132 96" fill="none" aria-hidden="true">
+            <rect x="22" y="10" width="88" height="76" rx="8" fill="var(--surface-2)" stroke="var(--border)" stroke-width="1.5"/>
+            <path d="M36 30H96M36 44H84M36 58H92" stroke="var(--surface-3)" stroke-width="5" stroke-linecap="round"/>
+            <path d="M36 72H62" stroke="var(--brass-line)" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="104" cy="70" r="17" fill="var(--surface)" stroke="var(--brass-line)" stroke-width="2"/>
+            <path d="M104 78V62M97 68.5L104 61.5L111 68.5" stroke="var(--brass-line)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="empty-state-title">No performance snapshot yet</p>
+          <p class="empty-state-body">An admin uploads the monthly ACH workbook from the performance team. It needs a <code>PODS (2)</code> sheet for the AM targets and a <code>byAccount (BP)</code> sheet for revenue by account.</p>
+          <button id="perfEmptyUpload" type="button" class="btn-primary text-sm px-4 py-2 rounded-lg mt-3" style="display:none"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Choose workbook</button>
+        </div>
 
         <div id="perfBody" style="display:none">
           <!-- Team scorecard -->
@@ -1599,7 +1654,7 @@
 
 <!-- ===================== CONFIRM ===================== -->
 <div id="confirmModal" class="hidden fixed inset-0 modal-overlay flex items-center justify-center z-50 px-4">
-  <div class="card w-full max-w-sm elev p-6"><p id="confirmMessage" class="text-sm mb-5" style="color:var(--text)">Are you sure?</p><div class="flex justify-end gap-2"><button id="confirmCancelBtn" class="text-sm px-4 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text-muted)">Cancel</button><button id="confirmOkBtn" class="text-sm px-4 py-2 rounded-lg text-white" style="background:var(--danger)">Delete</button></div></div>
+  <div class="card w-full max-w-sm elev p-6"><p id="confirmMessage" class="text-sm mb-5" style="color:var(--text)">Are you sure?</p><div class="flex justify-end gap-2"><button id="confirmCancelBtn" class="text-sm px-4 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text-muted)">Cancel</button><button id="confirmOkBtn" class="btn-danger text-sm px-4 py-2 rounded-lg">Delete</button></div></div>
 </div>
 
 <!-- ===================== COMMAND PALETTE (feature search) ===================== -->
@@ -1865,6 +1920,8 @@ async function enterApp(){
   document.getElementById('quickSettingsBtn').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('quickConfigBtn').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('perfUploadWrap').style.display = ROLE==='admin' ? '' : 'none';
+  document.getElementById('perfEmptyUpload').style.display = ROLE==='admin' ? '' : 'none';
+  document.getElementById('perfEmptyUpload').onclick=()=>document.getElementById('perfFile').click();
   document.getElementById('amTargetsImportWrap').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('addDealBtn').style.display = (ROLE==='admin'||ROLE==='account_manager') ? '' : 'none';
   // Legacy Solution / Project / Product logins can still view opportunities (read-only)
@@ -1879,7 +1936,6 @@ async function enterApp(){
   try { PROOF_FRAMEWORK = await api('/api/proof_framework'); } catch(e) { /* keep fallback */ }
   await loadConfig();
   await loadAMs();
-  await loadAssignableUsers();
   // An Account Manager lands focused on their own opportunities by default
   if(ROLE==='account_manager'){
     if(AMS.includes(FULLNAME)) setSelectValue('filterAM', FULLNAME);
@@ -1901,11 +1957,29 @@ async function enterApp(){
 
 /* ================= TABS ================= */
 document.querySelectorAll('.nav-link').forEach(b=>b.addEventListener('click',()=>switchTab(b.dataset.tab)));
+const A11Y_ICONS={'fa-pen':'Edit','fa-pen-to-square':'Edit','fa-trash':'Delete','fa-xmark':'Close','fa-bars':'Toggle menu','fa-magnifying-glass':'Search','fa-bell':'Notifications','fa-gear':'Settings','fa-sun':'Switch theme','fa-moon':'Switch theme','fa-circle-half-stroke':'Switch theme','fa-right-from-bracket':'Sign out','fa-plus':'Add','fa-copy':'Copy','fa-download':'Download','fa-eye':'Show','fa-eye-slash':'Hide','fa-chevron-left':'Previous','fa-chevron-right':'Next','fa-angle-left':'Previous','fa-angle-right':'Next','fa-list-check':'Tasks'};
+function a11yPass(root){
+  (root||document).querySelectorAll('button:not([aria-label]),a[href]:not([aria-label])').forEach(el=>{
+    if(el.textContent.trim()) return;
+    const ico=el.querySelector('i[class*="fa-"]'); const cls=ico?[...ico.classList].find(c=>A11Y_ICONS[c]):null;
+    const name=el.title||(cls&&A11Y_ICONS[cls]); if(name) el.setAttribute('aria-label',name);
+  });
+  (root||document).querySelectorAll('input:not([type=hidden]):not([aria-label]),select:not([aria-label]),textarea:not([aria-label])').forEach(el=>{
+    if(el.id&&document.querySelector('label[for="'+el.id+'"]')||el.closest('label')) return;
+    const name=el.type==='range'?'Progress %':el.getAttribute('placeholder')||el.title||(el.id?el.id.replace(/([A-Z])/g,' $1').replace(/^./,c=>c.toUpperCase()):'');
+    if(name) el.setAttribute('aria-label',name);
+  });
+}
+let _a11yQueued=false;
+new MutationObserver(()=>{ if(_a11yQueued) return; _a11yQueued=true; requestAnimationFrame(()=>{ _a11yQueued=false; a11yPass(); }); })
+  .observe(document.documentElement,{childList:true,subtree:true});
 function switchTab(tab){
   if((tab==='settings'||tab==='configuration'||tab==='loginlogs') && ROLE!=='admin') return;
   if(tab==='management' && !(ROLE==='admin'||ROLE==='management')) return;
   if(['weeklyplan','visits','analytics','performance'].includes(tab) && CROSS_FUNCTIONAL_ROLES_JS.includes(ROLE)) return;
-  document.querySelectorAll('.nav-link').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+  document.querySelectorAll('.nav-link').forEach(b=>{ const on=b.dataset.tab===tab; b.classList.toggle('active',on); if(on) b.setAttribute('aria-current','page'); else b.removeAttribute('aria-current'); });
+  const _h1=document.getElementById('pageH1'), _nb=document.querySelector('.nav-link[data-tab="'+tab+'"]');
+  if(_h1&&_nb) _h1.textContent=(_nb.title||_nb.textContent.trim())+' · Dashboard Tracker';
   document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('active'));
   document.getElementById('tab-'+tab).classList.add('active');
   // The FY target / achieved / pipeline / gap strip only matters where it's actually
@@ -1997,7 +2071,6 @@ async function goToNotification(idx){
 /* ================= CONFIG / AMS ================= */
 async function loadConfig(){ CONFIG = await api('/api/config'); populateSelectors(); updateMetrics(); }
 async function loadAMs(){ try { AMS = await api('/api/account_managers'); } catch(e){ AMS=[]; } populateSelectors(); }
-async function loadAssignableUsers(){ try { ASSIGNABLE_USERS = await api('/api/assignable_users'); } catch(e){ ASSIGNABLE_USERS=[]; } }
 
 function populateSelectors(){
   const pl=CONFIG.strategic_pillars||[];
@@ -2030,6 +2103,17 @@ function selectedAMForMetrics(){
   if(document.getElementById('tab-management').classList.contains('active')) return document.getElementById('mgmtFilterAM').value;
   return '';
 }
+const _tweenPrev = {};
+function tweenText(id, to, fmt){
+  const el=document.getElementById(id); if(!el) return;
+  const from=_tweenPrev[id]; _tweenPrev[id]=to;
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(still || from===undefined || from===to || !isFinite(to)){ el.textContent=fmt(to); return; }
+  const t0=performance.now(), dur=520;
+  const step=now=>{ const k=Math.min((now-t0)/dur,1), e=1-Math.pow(1-k,4);
+    el.textContent=fmt(from+(to-from)*e); if(k<1) requestAnimationFrame(step); else el.textContent=fmt(to); };
+  requestAnimationFrame(step);
+}
 function updateMetrics(){
   // Picking a specific AM in the active tab's own filter scopes the whole strip to
   // them (target, achieved, pipeline, gap, gauge) instead of the whole-team totals -
@@ -2045,11 +2129,11 @@ function updateMetrics(){
   const covered=achieved+recurring+pipeline2026;
   const gap=Math.max(target-covered,0);
   document.getElementById('metricTargetLabel').textContent = !isAM ? 'Full-Year 2026 Target' : (am===FULLNAME ? 'Your FY 2026 Target' : `${am} — FY 2026 Target`);
-  document.getElementById('metricTarget').textContent=fmtIDR(target);
-  document.getElementById('metricAchieved').textContent=fmtIDR(achieved);
-  document.getElementById('metricPipeline').textContent=fmtIDR(pipeline2026+recurring);
-  document.getElementById('metricGap').textContent=fmtIDR(gap);
-  document.getElementById('coveragePct').textContent=target>0?`${Math.round(covered/target*100)}%`:'–';
+  tweenText('metricTarget', target, fmtIDR);
+  tweenText('metricAchieved', achieved, fmtIDR);
+  tweenText('metricPipeline', pipeline2026+recurring, fmtIDR);
+  tweenText('metricGap', gap, fmtIDR);
+  if(target>0) tweenText('coveragePct', Math.round(covered/target*100), v=>`${Math.round(v)}%`); else document.getElementById('coveragePct').textContent='–';
   renderCoverageGauge(achieved, recurring, pipeline2026, gap);
   renderHeroContext(am, scopedPool);
 }
