@@ -31,3 +31,6 @@ Same briefing grammar as Analytics: a verdict sentence first, then sections that
 
 ## Tracker grid
 Every block on the Tracker (band, header, tabs, filter bar, chips, table) shares the same left and right edges. Table header text and cell text share the same 12px padding, so headers sit exactly over their columns; numeric columns right-align in both. Top bar: the search box starts at the page content edge.
+
+## Weekly meeting and AM page
+Same briefing grammar: verdict sentence and figures first, then one section per question. The weekly meeting reads as three numbered questions (step badges, not display numerals) because the sequence is the agenda. Forms live in solid panels, never dashed boxes.

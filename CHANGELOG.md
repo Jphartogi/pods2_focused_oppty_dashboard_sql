@@ -6,6 +6,14 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.25.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Changed
+- **Weekly meeting board** opens with the verdict and six readiness figures (ready, last week updated, week plan, Salesforce, blocker, attendance), then "Who is ready for Monday?" as a table with the week navigation and **Start round-robin** beside it. How the meeting runs (the three questions, the agenda as a quiet timeline instead of coloured blocks, discuss notes, rules and escalation path) moved below, where it supports the table instead of pushing it down.
+- **Weekly meeting sheet (per account manager)** opens with who they are, a plain statement of what is still missing ("Ruly still needs: last week is not updated, the plan covers 1 of 5 days") or "is ready for Monday", then the three questions as numbered panels (Review, Plan, Blocker). The giant faint numerals and small-caps captions are gone; forms sit in solid panels; the timer, previous/next and present controls use the same buttons as the rest of the app.
+- **AM page** opens with the account manager, a picker for admins and management, and a verdict ("0 of 5 priority accounts are on track, 5 overdue, and 4 have no visit planned. Plan a visit for each one below.") with five figures. Priority accounts are listed most urgent first with the opportunity count under each name and "days ago" under the last visit. The calendar is cleaner (today is a filled date, the selected day is outlined) and the day panel is "Log or plan an activity".
+### Fixed
+- Text under 12px on these screens is now 12px or larger.
+
 ## [2.24.0] - 2026-12-03 (branch: design/impeccable-pass)
 ### Changed
 - **Tracker aligned on one grid.** The coverage band, page header, tabs, filter bar, stage chips and table all start and end at the same edges. The coverage band is now five equal columns (FY target, achieved, pipeline + recurring, remaining gap, covered) with the bar underneath. Search, owner, pillar and sort sit in one 36px-high row with the stage chips below, split into stage chips on the left and the "Has a blocker" and "Not updated" quick filters on the right. Table headers sit exactly over their columns (they were about 7px left), and the Value header is right-aligned over its numbers. The stray scrollbar next to the tabs is gone. The search box in the top bar now lines up with the page content.

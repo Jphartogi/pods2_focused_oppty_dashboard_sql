@@ -784,6 +784,31 @@
   .vt-tw td.vt-tw-cell.vt-tw-today:hover { background:color-mix(in srgb, var(--primary) 11%, var(--surface)); }
 
   @media (max-width:640px) { #vtTabs { flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; } #vtTabs::-webkit-scrollbar { display:none; } #vtTabs .vt-tabbtn { flex-shrink:0; } }
+
+  /* ===================== Weekly meeting and AM page ===================== */
+  .wk-who { display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; } .wk-who .av { width:44px; height:44px; font-size:15px; }
+  .wk-qs { display:flex; flex-wrap:wrap; gap:8px 20px; font-size:13.5px; color:var(--text); margin-bottom:16px; } .wk-qs span { display:inline-flex; align-items:center; gap:8px; }
+  .wk-qs b, .wk-step { width:24px; height:24px; border-radius:9999px; background:var(--primary-soft); color:var(--primary); font-size:12px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; flex-shrink:0; }
+  .wk-agenda { display:flex; gap:4px; } .wk-agenda span { display:flex; flex-direction:column; justify-content:center; padding:9px 12px; border-radius:6px; background:var(--surface-3); color:var(--text); font-size:13px; font-weight:600; min-width:0; line-height:1.3; }
+  .wk-agenda span.rr { background:var(--primary-soft); color:var(--primary); } .wk-agenda small { font-size:12px; font-weight:400; color:var(--text-muted); } .wk-agenda span.rr small { color:var(--primary); }
+  @media (max-width:700px) { .wk-agenda { flex-wrap:wrap; } .wk-agenda span { flex:1 1 40% !important; } }
+  .wk-ph { display:flex; align-items:flex-start; gap:12px; margin-bottom:6px; } .wk-ph .card-h { margin:0; }
+  .wk-step { width:28px; height:28px; font-size:13px; }
+  .wk-q { font-size:13px; color:var(--text-muted); font-style:normal; margin-top:1px; }
+  .wk-item { border-radius:6px; background:var(--surface-2); } .wk-acct { font-size:13.5px; } .wk-sub { font-size:12.5px; } .wk-day { font-size:12px; }
+  .wk-dayhead { font-size:12px; letter-spacing:0; text-transform:none; color:var(--text-muted); font-weight:600; margin:10px 0 4px; }
+  .wk-add { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:12px; margin-top:12px; } .wk-add-t { font-size:13px; font-weight:600; color:var(--text); margin-bottom:8px; }
+  .wk-chead { font-size:15px; font-weight:600; letter-spacing:-0.005em; text-transform:none; color:var(--text); margin-bottom:10px; } .wk-chead span { float:none; margin-left:8px; font-size:12px; font-weight:400; color:var(--text-muted); }
+  .wk-check { font-size:13.5px; padding:7px 0; border-top:1px solid var(--border); } .wk-chead + .wk-check { border-top:0; }
+  .wk-sig { font-size:12px; }
+  .wk-clock { font-size:20px; border-radius:6px; }
+  .vt-month { font-size:18px; font-weight:600; letter-spacing:-0.01em; color:var(--text); }
+  .vt-wd { text-align:center; font-size:12px; font-weight:600; color:var(--text-muted); padding:4px 0; }
+  .vt-day { min-height:88px; border-radius:6px; padding:6px 7px; border-color:var(--border); background:var(--surface); }
+  .vt-day:hover { border-color:var(--border-strong); background:var(--surface-2); } .vt-day.sel { border-color:var(--primary); background:var(--primary-soft); box-shadow:0 0 0 1px var(--primary); } .vt-day.today { box-shadow:none; }
+  .vt-day.today .text-xs:first-child { background:var(--primary); color:var(--on-primary) !important; border-radius:9999px; padding:1px 7px; }
+  .vt-chipline { font-size:12px; margin-top:3px; line-height:1.3; }
+  .vt-trow { background:var(--surface-2); border:1px solid var(--border); border-radius:6px; padding:9px 11px; }
 </style>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}?v={{ app_version }}">
 </head>
@@ -3564,21 +3589,17 @@ async function vtWeekly(body){
   const noPlan=B.ams.filter(a=>!a.week_plan.ready).length, noUpd=B.ams.filter(a=>!a.last_week.updated).length, noBl=B.ams.filter(a=>a.blockers.state==='not_declared'||a.blockers.state==='missing').length;
   const rtone=nReady===nAm?'var(--success)':nReady>=nAm/2?'var(--warning)':'var(--danger)';
   const wverdict=nAm?`<b style="color:${rtone}">${nReady} of ${nAm}</b> account managers are ready for Monday.${nReady<nAm?` ${[noPlan?`${noPlan} ${noPlan>1?'have':'has'} no plan for the week`:'',noUpd?`${noUpd} ${noUpd>1?'have':'has'} not updated last week`:'',noBl?`${noBl} ${noBl>1?'have':'has'} not declared a blocker or "no blocker"`:''].filter(Boolean).join(', ')}.`:' Everything is in.'}`:'No account managers yet.';
+  const cnt=f=>B.ams.filter(f).length;
+  const stat=(l,v,h)=>`<div class="an-stat"><p class="an-stat-label">${l}</p><p class="an-stat-val">${v}</p><p class="an-stat-hint">${h}</p></div>`;
   body.innerHTML=`
-    <div class="card an-verdict" style="margin-top:0;margin-bottom:16px"><p class="an-verdict-text" style="font-size:22px">${wverdict}</p></div>
-    <div class="card elev p-5 mb-4"><div class="flex flex-wrap items-start gap-4"><div class="flex-1" style="min-width:260px"><p class="text-xl font-semibold" style="color:var(--text)">Weekly plan meeting: 1 hour every Monday, three questions</p>
-        <div class="flex flex-wrap gap-2 mt-2 text-[12px]" style="color:var(--text-muted)"><span class="vt-chip" style="background:var(--surface-2)">1 · Did I do what I planned?</span><span class="vt-chip" style="background:var(--surface-2)">2 · What will I achieve this week?</span><span class="vt-chip" style="background:var(--surface-2)">3 · What is stopping me, and who do I need?</span></div></div>
-        <div class="text-right"><p class="text-lg font-semibold" style="color:var(--text)">Mon 09:00 · 60 min</p><p class="text-xs" style="color:var(--text-muted)">Attendance is mandatory</p></div></div>
-      <div class="flex gap-1 mt-4">${seg(5,"5' Open",'#46627f')}${seg(42,"42' Round-robin: Review · Plan · Blocker (7 min per person)",'#0b5cd5')}${seg(8,"8' Discuss",'#0e7490')}${seg(5,"5' Close",'#0f7b4b')}</div></div>
-    <div class="flex flex-wrap items-center gap-2 mb-3"><button type="button" id="wkPrev" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-left"></i></button>
-      <button type="button" id="wkThis" class="btn-secondary">This week</button>
-      <button type="button" id="wkNext" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-right"></i></button>
-      <p class="text-sm font-semibold ml-1" style="color:var(--text)">Week of ${wkWeekLabel()}</p><p class="text-xs" style="color:var(--text-faint)">reviewing ${vtDate(B.last_week_start)} onward</p><div class="flex-1"></div>
-      <button type="button" id="wkStart" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-play mr-1.5"></i>Start round-robin</button></div>
-    <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-xs font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
-      <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account manager</th><th>Attendance</th><th>Last week updated</th><th>Salesforce</th><th>Week plan Mon–Fri</th><th>Priority accounts planned</th><th>Blocker</th><th>Written update</th><th>After meeting</th></tr></thead><tbody>
+    <div class="card an-verdict" style="margin-top:0"><p class="an-verdict-text" style="font-size:22px">${wverdict}</p>
+      <div class="an-stats six">${stat('Ready',`${nReady}/${nAm}`,'all four checks done')}${stat('Last week updated',`${cnt(a=>a.last_week.updated)}/${nAm}`,'done, not done or moved')}${stat('Week plan',`${cnt(a=>a.week_plan.ready)}/${nAm}`,'Monday to Friday covered')}${stat('Salesforce',`${cnt(a=>a.checks.b_salesforce)}/${nAm}`,'ticked as up to date')}${stat('Blocker',`${cnt(a=>a.blockers.state==='ready'||a.blockers.state==='none_declared')}/${nAm}`,'declared or "no blocker"')}${stat('Attendance',`${cnt(a=>a.attendance==='attended'||a.attendance==='written')}/${nAm}`,'attended or written update')}</div></div>
+    <section class="an-sec" style="margin-top:24px"><div class="an-sec-head vt-head"><div><h2>Who is ready for Monday?</h2><p class="an-answer">Everyone ready by Mon 08:45. Click a name to open their sheet. Reviewing ${vtDate(B.last_week_start)} onward.</p></div>
+      <div class="vt-nav"><button type="button" id="wkPrev" class="btn-secondary vt-nav-btn" aria-label="Previous week"><i class="fa-solid fa-angle-left"></i></button><button type="button" id="wkThis" class="btn-secondary">This week</button><button type="button" id="wkNext" class="btn-secondary vt-nav-btn" aria-label="Next week"><i class="fa-solid fa-angle-right"></i></button><span class="vt-range">${wkWeekLabel()}</span>
+        <button type="button" id="wkStart" class="btn-primary" style="margin-left:8px"><i class="fa-solid fa-play mr-1.5"></i>Start round-robin</button></div></div>
+      <div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th style="padding-left:16px">Account manager</th><th>Attendance</th><th>Last week updated</th><th>Salesforce</th><th>Week plan Mon–Fri</th><th>Priority accounts planned</th><th>Blocker</th><th>Written update</th><th>After meeting</th></tr></thead><tbody>
       ${B.ams.map(a=>{ const bs=a.blockers.state, after=['a_plan','a_calendar','a_blocker','a_changes'].filter(k=>a.checks[k]).length;
-        return `<tr><td><span class="tk-owner">${avHtml(a.name)}<span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></span></td>
+        return `<tr><td style="padding-left:16px"><span class="tk-owner">${avHtml(a.name)}<span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></span></td>
         <td>${admin?`<select class="wk-att field text-xs px-2 py-1" data-am="${a.am_id}"><option value="">—</option><option value="attended" ${a.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${a.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${a.attendance==='absent'?'selected':''}>Absent</option></select>`:escapeHtml(({attended:'Attended',written:'Written update',absent:'Absent'})[a.attendance]||'—')}</td>
         <td>${yn(a.last_week.updated,a.last_week.total?`${a.last_week.done}/${a.last_week.total} done${a.last_week.unupdated?` · ${a.last_week.unupdated} not updated`:''}`:'nothing logged')}</td>
         <td>${a.checks.b_salesforce?vtChip('ticked','vt-ok'):vtChip('not yet','vt-warn')}</td>
@@ -3586,12 +3607,15 @@ async function vtWeekly(body){
         <td>${yn(a.priority.ready,`${a.priority.planned_or_done}/${a.priority.total}`)}</td>
         <td>${bs==='ready'?vtChip(a.blockers.open+' open · ready','vt-ok'):bs==='none_declared'?vtChip('no blocker','vt-ok'):bs==='missing'?vtChip('needs owner/date','vt-bad'):vtChip('not declared','vt-warn')}</td>
         <td>${a.written_update_at?vtChip(a.written_update_at.slice(5,16),(a.written_update_at.slice(0,10)<WK.week||a.written_update_at.slice(0,10)===WK.week&&a.written_update_at.slice(11,16)<='08:45')?'vt-ok':'vt-warn'):'—'}</td>
-        <td>${after}/4</td></tr>`; }).join('')}</tbody></table></div></div>
-    <div class="grid lg:grid-cols-2 gap-4"><div class="card elev p-4"><p class="text-sm font-medium mb-2" style="color:var(--text)">Discuss &amp; follow-ups <span class="text-xs font-normal" style="color:var(--text-faint)">(8 min)</span></p>
-        <textarea id="wkNotes" rows="5" class="field w-full px-3 py-2 text-sm" placeholder="Topics parked for the discuss slot, follow-ups, who owns them…" ${admin?'':'readonly'}>${escapeHtml(B.notes)}</textarea>${admin?'<button type="button" id="wkNotesSave" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2">Save notes</button>':''}</div>
-      <details class="card elev p-4"><summary class="text-sm font-medium clickable" style="color:var(--text)">Meeting rules &amp; escalation path</summary>
-        <div class="grid sm:grid-cols-2 gap-x-4 gap-y-2 mt-3">${WK_RULES.map(([t,d],i)=>`<div class="text-[12px]"><b style="color:var(--text)">${i+1}. ${t}</b><p style="color:var(--text-muted)">${d}</p></div>`).join('')}</div>
-        <p class="text-[12px] mt-3" style="color:var(--text-muted)"><b style="color:var(--text)">Escalation path (same day):</b> raised in the meeting → owner and date logged → escalated today → tracked to closure, status checked every Monday. Counts as an escalation: deal at risk of slipping, approval needed (pricing, financing, discount, contract), customer issue needing senior involvement, support from another team.</p></details></div>`;
+        <td>${after}/4</td></tr>`; }).join('')}</tbody></table></div></div></section>
+    <section class="an-sec"><div class="an-sec-head"><h2>How the meeting runs</h2><p class="an-answer">Monday 09:00, 60 minutes, three questions per person. Attendance is mandatory.</p></div>
+      <div class="card an-card"><div class="wk-qs"><span><b>1</b> Did I do what I planned?</span><span><b>2</b> What will I achieve this week?</span><span><b>3</b> What is stopping me, and who do I need?</span></div>
+        <div class="wk-agenda" role="img" aria-label="Agenda: 5 minutes open, 42 minutes round-robin, 8 minutes discuss, 5 minutes close"><span style="flex:5">Open<small>5 min</small></span><span class="rr" style="flex:42">Round-robin: Review, Plan, Blocker<small>7 min per person</small></span><span style="flex:8">Discuss<small>8 min</small></span><span style="flex:5">Close<small>5 min</small></span></div></div>
+      <div class="an-two"><div class="card an-card"><h2 class="card-h">Discuss &amp; follow-ups <span class="an-note" style="display:inline;margin:0">(8 min)</span></h2>
+        <textarea id="wkNotes" rows="5" class="field w-full px-3 py-2 text-sm" style="margin-top:8px" placeholder="Topics parked for the discuss slot, follow-ups, who owns them…" ${admin?'':'readonly'}>${escapeHtml(B.notes)}</textarea>${admin?'<button type="button" id="wkNotesSave" class="btn-primary" style="margin-top:10px">Save notes</button>':''}</div>
+      <details class="card an-card"><summary class="card-h clickable">Meeting rules &amp; escalation path</summary>
+        <div class="grid sm:grid-cols-2 gap-x-6 gap-y-3 mt-3">${WK_RULES.map(([t,d],i)=>`<div class="text-[13px]"><b style="color:var(--text)">${i+1}. ${t}</b><p style="color:var(--text-muted)">${d}</p></div>`).join('')}</div>
+        <p class="text-[13px] mt-4" style="color:var(--text-muted)"><b style="color:var(--text)">Escalation path (same day):</b> raised in the meeting, owner and date logged, escalated today, tracked to closure and checked every Monday. Counts as an escalation: a deal at risk of slipping, an approval needed (pricing, financing, discount, contract), a customer issue needing senior involvement, or support from another team.</p></details></div></section>`;
   const go=n=>{ const x=new Date(WK.week+'T00:00:00'); x.setDate(x.getDate()+7*n); WK.week=vtIso(x); vtWeekly(body); };
   document.getElementById('wkPrev').addEventListener('click',()=>go(-1)); document.getElementById('wkNext').addEventListener('click',()=>go(1));
   document.getElementById('wkThis').addEventListener('click',()=>{ WK.week=vtIso(vtMonday(D.today)); vtWeekly(body); });
@@ -3610,15 +3634,15 @@ async function wkSheet(body){
   const statusOpts=(sel)=>D.enums.task_statuses.map(l=>`<option value="${escapeHtml(l)}" ${l===sel?'selected':''}>${escapeHtml(l)}</option>`).join('');
   const days=S.required_days;
   const rrBar = me.sees_all ? `<div class="flex flex-wrap items-center gap-2 mb-3">
-      <button type="button" id="wkBack" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-table-list mr-1"></i>Readiness board</button>
-      <button type="button" id="wkPrevAm" class="px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+      <button type="button" id="wkBack" class="btn-secondary"><i class="fa-solid fa-table-list mr-1.5"></i>Readiness board</button>
+      <button type="button" id="wkPrevAm" class="btn-secondary vt-nav-btn" aria-label="Previous account manager"><i class="fa-solid fa-angle-left"></i></button>
       <span class="text-xs" style="color:var(--text-muted)">${idx+1} of ${ams.length}</span>
-      <button type="button" id="wkNextAm" class="px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
+      <button type="button" id="wkNextAm" class="btn-secondary vt-nav-btn" aria-label="Next account manager"><i class="fa-solid fa-angle-right"></i></button>
       <div class="flex-1"></div>
       <span id="wkClock" class="wk-clock">${wkFmt(WK.secs)}</span>
-      <button type="button" id="wkTStart" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)">${WK.running?'Pause':'Start 7:00'}</button>
-      <button type="button" id="wkTReset" class="text-xs px-2.5 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text-muted)">Reset</button>
-      <button type="button" id="wkPresent" class="btn-primary text-xs px-3 py-1.5 rounded-lg"><i class="fa-solid fa-display mr-1"></i>Present</button></div>` : '';
+      <button type="button" id="wkTStart" class="btn-secondary">${WK.running?'Pause':'Start 7:00'}</button>
+      <button type="button" id="wkTReset" class="btn-secondary">Reset</button>
+      <button type="button" id="wkPresent" class="btn-primary"><i class="fa-solid fa-display mr-1.5"></i>Present</button></div>` : '';
   const taskRow=t=>{ const stale=t.not_updated; return `<div class="wk-item ${stale?'wk-stale':''}"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="wk-acct">${escapeHtml(vtShort(t.account_name))} <span class="wk-day">${vtLong(t.task_date)}</span></p>
       <p class="wk-sub">${escapeHtml(t.activity)}${t.topic?' — '+escapeHtml(t.topic):''}</p>${t.goal?`<p class="wk-sub" style="color:var(--text-faint)">Goal: ${escapeHtml(t.goal)}</p>`:''}${t.deal_name?`<p class="wk-sub"><i class="fa-solid fa-handshake text-[9px]"></i> ${escapeHtml(t.deal_name)}</p>`:''}</div>${stale?vtChip('not updated','vt-warn'):''}</div>
       ${can?`<div class="flex flex-wrap items-center gap-1.5 mt-1.5"><select class="wk-st field text-xs px-1.5 py-1" data-id="${t.id}">${statusOpts(t.status)}</select>
@@ -3634,40 +3658,41 @@ async function wkSheet(body){
   const ok=(b,t)=>`<span class="wk-sig ${b?'wk-sig-ok':'wk-sig-no'}">${b?'✓':'•'} ${t}</span>`;
   const submittedOnTime=S.update&&(S.update.submitted_at.slice(0,10)<WK.week||(S.update.submitted_at.slice(0,10)===WK.week&&S.update.submitted_at.slice(11,16)<='08:45'));
   body.innerHTML=`${rrBar}
-    <div class="flex flex-wrap items-center gap-3 mb-3"><p class="cad-big">${escapeHtml(S.am.name)}</p><span class="text-xs" style="color:var(--text-faint)">Week of ${wkWeekLabel()}</span>
-      ${me.is_admin?`<select id="wkAtt" class="field text-xs px-2 py-1.5"><option value="">Attendance…</option><option value="attended" ${S.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${S.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${S.attendance==='absent'?'selected':''}>Absent</option></select>`:''}</div>
+    ${(()=>{ const miss=[!sig.last_week.updated?'last week is not updated':'', !sig.week_plan.ready?`the plan covers ${sig.week_plan.days_planned} of ${sig.week_plan.days_required} days`:'', !S.checks.b_salesforce?'Salesforce is not ticked':'', !(sig.blockers.state==='ready'||sig.blockers.state==='none_declared')?'no blocker or "no blocker" is declared':''].filter(Boolean); const first=escapeHtml(S.am.name.split(' ')[0]);
+      return `<div class="card an-verdict wk-head" style="margin-top:0;margin-bottom:16px"><div class="wk-who">${avHtml(S.am.name)}<div><p class="cad-big">${escapeHtml(S.am.name)}</p><p class="an-answer" style="margin:0">Week of ${wkWeekLabel()} · reviewing ${vtDate(S.last_week_start)} onward</p></div><div class="flex-1"></div>${me.is_admin?`<select id="wkAtt" class="field text-xs px-2 py-1.5"><option value="">Attendance…</option><option value="attended" ${S.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${S.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${S.attendance==='absent'?'selected':''}>Absent</option></select>`:''}</div>
+        <p class="an-verdict-text" style="font-size:20px;margin-top:14px">${miss.length?`<b>${first}</b> still needs: ${miss.join(', ')}.`:`<b style="color:var(--success)">${first}</b> is ready for Monday.`}</p></div>`; })()}
     <div class="grid lg:grid-cols-3 gap-4 mb-4">
-      <div class="card elev p-4"><p class="wk-num">01</p><p class="wk-title">Review: plan vs actual</p><p class="wk-meta">LAST WEEK · ABOUT 2 MIN</p><p class="wk-q">"Did I do what I planned?"</p>
+      <div class="card an-card"><div class="wk-ph"><span class="wk-step">1</span><div><h2 class="card-h">Review: plan vs actual</h2><p class="wk-q">Did I do what I planned? Last week, about 2 min.</p></div></div>
         <div class="flex flex-wrap gap-1.5 my-2">${lw.length?vtChip(`${done} of ${lw.length} done`,done===lw.length?'vt-ok':'vt-warn'):vtChip('nothing was planned last week','vt-warn')}${sig.last_week.unupdated?vtChip(sig.last_week.unupdated+' not updated','vt-bad'):''}</div>
         <p class="text-[10px] mb-2" style="color:var(--text-faint)">Mark each as Done, Not done or Moved · the result · for not done: the reason and the new date.</p>
         <div class="space-y-2">${lw.map(taskRow).join('')||'<p class="cad-empty cad-warn">Nothing to review.</p>'}</div></div>
-      <div class="card elev p-4"><p class="wk-num">02</p><p class="wk-title">Plan: Monday to Friday</p><p class="wk-meta">THIS WEEK · ABOUT 3 MIN</p><p class="wk-q">"What will I achieve this week?"</p>
+      <div class="card an-card"><div class="wk-ph"><span class="wk-step">2</span><div><h2 class="card-h">Plan: Monday to Friday</h2><p class="wk-q">What will I achieve this week? About 3 min.</p></div></div>
         <div class="flex flex-wrap gap-1.5 my-2">${ok(sig.week_plan.ready,`${sig.week_plan.days_planned}/${sig.week_plan.days_required} days planned`)}${ok(sig.priority.ready,`${sig.priority.planned_or_done}/${sig.priority.total} priority accounts visited this week`)}</div>
         <div class="space-y-2">${days.map(d=>{ const l=byDay(d); return `<div><p class="wk-dayhead">${vtLong(d)}</p>${l.length?l.map(taskRow).join(''):'<p class="cad-empty cad-warn">No plan yet</p>'}</div>`; }).join('')}</div>
         ${S.priority.filter(p=>!p.planned&&!p.done).length?`<p class="text-xs mt-2" style="color:var(--warning)">Priority accounts with no visit planned this week: ${S.priority.filter(p=>!p.planned&&!p.done).map(p=>escapeHtml(vtShort(p.name))).join(', ')}</p>`:''}
-        ${can?`<div class="rounded-lg p-3 mt-3" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Add to the plan</p>
+        ${can?`<div class="wk-add"><p class="wk-add-t">Add to the plan</p>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkAddDay" class="field text-xs px-2 py-1.5">${days.map(d=>`<option value="${d}">${vtLong(d)}</option>`).join('')}</select><select id="wkAddAct" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.activities,firstVisit)}</select></div>
           <select id="wkAddAcc" class="field w-full text-xs px-2 py-1.5 mb-1.5">${accts.map(a=>`<option value="${a.id}">${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('')}</select>
           <input id="wkAddTopic" type="text" placeholder="Topic" class="field w-full text-xs px-2 py-1.5 mb-1.5"><input id="wkAddGoal" type="text" placeholder="Goal of the visit / call" class="field w-full text-xs px-2 py-1.5 mb-1.5">
           <select id="wkAddDeal" class="field w-full text-xs px-2 py-1.5 mb-1.5"><option value="">Opportunity it moves forward (optional)</option>${S.deals.map(d=>`<option value="${d.id}">${escapeHtml(d.name)} · ${escapeHtml(d.customer||'')}</option>`).join('')}</select>
-          <button type="button" id="wkAddBtn" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Add</button></div>`:''}</div>
-      <div class="card elev p-4"><p class="wk-num">03</p><p class="wk-title">Blocker &amp; escalation</p><p class="wk-meta">WHAT I NEED FROM OTHERS · ABOUT 2 MIN</p><p class="wk-q">"What is stopping me, and who do I need?"</p>
+          <button type="button" id="wkAddBtn" class="btn-primary w-full"><i class="fa-solid fa-plus mr-1.5"></i>Add to the plan</button></div>`:''}</div>
+      <div class="card an-card"><div class="wk-ph"><span class="wk-step">3</span><div><h2 class="card-h">Blocker &amp; escalation</h2><p class="wk-q">What is stopping me, and who do I need? About 2 min.</p></div></div>
         <p class="text-[10px] my-2" style="color:var(--text-faint)">Name the deal and the blocker in one sentence · state the ask: who, what and by when · no blocker? Say "no blocker" and hand over.</p>
         <div class="space-y-2">${openB.map(b=>`<div class="wk-item"><p class="wk-acct" style="font-weight:600">${escapeHtml(b.text)}</p><p class="wk-sub">→ ${escapeHtml(b.escalate_to)} · due ${vtDate(b.due_date)} ${b.overdue?vtChip('overdue','vt-bad'):''} ${vtChip(b.status,b.status==='Escalated'?'vt-warn':'')}</p></div>`).join('')||`<p class="cad-empty ${S.checks.no_blocker?'':'cad-warn'}">${S.checks.no_blocker?'No blocker this week.':'No blocker raised yet.'}</p>`}</div>
         ${can?`<label class="flex items-center gap-2 text-xs mt-2" style="color:var(--text)"><input type="checkbox" id="wkNoBlocker" ${S.checks.no_blocker?'checked':''}> No blocker this week</label>
-          <div class="rounded-lg p-3 mt-2" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Raise a blocker</p>
+          <div class="wk-add"><p class="wk-add-t">Raise a blocker</p>
           <textarea id="wkBText" rows="2" class="field w-full text-xs px-2 py-1.5 mb-1.5" placeholder="Deal + blocker in one sentence"></textarea>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="wkBEsc" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.escalate_to,'PODS Lead')}</select><input id="wkBDue" type="date" class="field text-xs px-2 py-1.5" title="Due date (required)"></div>
-          <button type="button" id="wkBAdd" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Raise blocker</button></div>`:''}</div></div>
+          <button type="button" id="wkBAdd" class="btn-primary w-full"><i class="fa-solid fa-plus mr-1.5"></i>Raise blocker</button></div>`:''}</div></div>
     <div class="grid lg:grid-cols-2 gap-4 mb-4">
-      <div class="card elev p-4"><p class="wk-chead">Before the meeting <span>ready by Mon 08:45</span></p>${WK_BEFORE.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span>${k==='b_dashboard'?ok(sig.last_week.updated,'dashboard agrees'):k==='b_plan'?ok(sig.week_plan.ready,'plan agrees'):k==='b_blocker'?ok(sig.blockers.state==='ready'||sig.blockers.state==='none_declared','blocker agrees'):''}</label>`).join('')}</div>
-      <div class="card elev p-4"><p class="wk-chead">After the meeting <span>same day</span></p>${WK_AFTER.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span></label>`).join('')}</div></div>
-    <div class="card elev p-4"><p class="wk-chead">Written update <span>if you cannot attend — send before Mon 08:45</span></p>
+      <div class="card an-card"><p class="wk-chead">Before the meeting <span>ready by Mon 08:45</span></p>${WK_BEFORE.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span>${k==='b_dashboard'?ok(sig.last_week.updated,'dashboard agrees'):k==='b_plan'?ok(sig.week_plan.ready,'plan agrees'):k==='b_blocker'?ok(sig.blockers.state==='ready'||sig.blockers.state==='none_declared','blocker agrees'):''}</label>`).join('')}</div>
+      <div class="card an-card"><p class="wk-chead">After the meeting <span>same day</span></p>${WK_AFTER.map(([k,l])=>`<label class="wk-check"><input type="checkbox" class="wk-cb" data-k="${k}" ${S.checks[k]?'checked':''} ${can?'':'disabled'}><span>${l}</span></label>`).join('')}</div></div>
+    <div class="card an-card"><p class="wk-chead">Written update <span>if you cannot attend — send before Mon 08:45</span></p>
       ${S.update?`<p class="text-xs mb-2">${vtChip('sent '+S.update.submitted_at.slice(0,16),submittedOnTime?'vt-ok':'vt-warn')}</p>`:''}
       <div class="grid md:grid-cols-3 gap-3"><div><label class="block text-xs mb-1" style="color:var(--text-muted)">Review — plan vs actual, with reasons</label><textarea id="wkUR" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.review:'')}</textarea></div>
         <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Plan this week — day, customer, topic</label><textarea id="wkUP" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.plan:'')}</textarea></div>
         <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Blocker and ask — who, what, by when</label><textarea id="wkUB" rows="3" class="field w-full text-xs px-2 py-1.5" ${can?'':'readonly'}>${escapeHtml(S.update?S.update.blocker_ask:'')}</textarea></div></div>
-      ${can?'<button type="button" id="wkUSend" class="btn-primary text-xs px-3 py-1.5 rounded-lg mt-2"><i class="fa-solid fa-paper-plane mr-1"></i>Send written update</button>':''}</div>`;
+      ${can?'<button type="button" id="wkUSend" class="btn-primary" style="margin-top:10px"><i class="fa-solid fa-paper-plane mr-1.5"></i>Send written update</button>':''}</div>`;
   // wiring
   const again=()=>vtWeekly(body);
   const bk=document.getElementById('wkBack'); if(bk) bk.addEventListener('click',()=>{ WK.view='board'; wkClearTimer(); again(); });
@@ -3831,18 +3856,24 @@ async function vtAmPage(body, keep){
   const D=VT.data, accts=D.accounts.filter(a=>a.am_id===amId), pri=accts.filter(a=>a.type==='Priority');
   const noPlan=pri.filter(a=>a.plan_check==='No visit planned');
   const canEdit=vtCanEdit(amId);
-  const picker = me.sees_all ? `<label class="text-xs" style="color:var(--text-muted)">Account manager ${vtSel('vtAmPick',D.ams.map(a=>`<option value="${a.id}" ${a.id===amId?'selected':''}>${escapeHtml(a.name)}</option>`).join(''))}</label>` : '';
+  const picker = me.sees_all ? `<label class="text-xs" style="color:var(--text-muted)"><span class="sr-only">Account manager</span> ${vtSel('vtAmPick',D.ams.map(a=>`<option value="${a.id}" ${a.id===amId?'selected':''}>${escapeHtml(a.name)}</option>`).join(''))}</label>` : '';
+  const onT=pri.filter(a=>a.status==='On track').length, slip=pri.filter(a=>a.status==='Slipping').length, over=pri.filter(a=>a.status==='Overdue').length;
+  const first=escapeHtml(vtAmName(amId).split(' ')[0]);
+  const verdict=!pri.length?`${first} has no priority accounts yet. ${canEdit?'Choose them with Manage priority accounts.':''}`
+    :`<b style="color:${over?'var(--danger)':slip?'var(--warning)':'var(--success)'}">${onT}</b> of ${pri.length} priority accounts are on track${over?`, <b style="color:var(--danger)">${over}</b> overdue`:''}${noPlan.length?`, and <b>${noPlan.length}</b> have no visit planned`:''}.${noPlan.length?' Plan a visit for each one below.':''}`;
+  const rank={Overdue:0,Slipping:1,'On track':2};
+  const worst=pri.slice().sort((a,b)=>(rank[a.status]??3)-(rank[b.status]??3)||(b.days_since||0)-(a.days_since||0));
+  const stat=(l,v,c)=>`<div class="an-stat"><p class="an-stat-label">${l}</p><p class="an-stat-val" style="color:${c||'var(--text)'}">${v}</p></div>`;
   body.innerHTML=`
-    <div class="flex flex-wrap items-center gap-3 mb-3"><p class="text-lg font-semibold" style="color:var(--text)">${escapeHtml(vtAmName(amId))}</p><div class="flex-1"></div>${canEdit?`<button type="button" id="vtPrioBtn" class="text-xs px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-star mr-1" style="color:var(--warning)"></i>Choose priority accounts</button>`:''}${picker}</div>
-    ${noPlan.length?`<div class="rounded-lg px-4 py-3 mb-3 text-sm" style="background:rgba(230,170,40,.12);color:var(--text)"><i class="fa-solid fa-triangle-exclamation mr-1.5" style="color:var(--warning)"></i><b>${noPlan.length} priority account${noPlan.length>1?'s':''} with no visit planned</b> &mdash; plan before 16:45 for the 17:00 sync: ${noPlan.map(a=>escapeHtml(vtShort(a.name))).join(', ')}</div>`:''}
-    <div class="card elev p-5 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">${me.sees_all?'Priority accounts':'My priority accounts'} (${pri.length})</p>
-      <p class="text-xs mb-3" style="color:var(--text-faint)">Which accounts matter most, whether they've been visited, and what was done yesterday / is planned tomorrow.${canEdit?' Click a logo to change it.':''}</p>
-      <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account</th><th>Status</th><th>Plan check</th><th>Last visit</th><th>Days</th><th>Done yesterday (${vtDate(D.prev_day)})</th><th>Next working day (${vtDate(D.next_day)})</th><th>Opps</th></tr></thead><tbody>
-      ${pri.map(a=>`<tr><td><div class="flex items-center gap-2.5"><span class="vt-logo-btn ${canEdit?'clickable':''}" data-id="${a.id}">${vtLogo(a,34)}</span><span class="font-medium">${escapeHtml(vtShort(a.name))}</span></div></td>
+    <div class="card an-verdict" style="margin-top:0"><div class="wk-who">${avHtml(vtAmName(amId))}<div><p class="cad-big">${escapeHtml(vtAmName(amId))}</p><p class="an-answer" style="margin:0">${me.sees_all?'Account manager page':'Your page'}</p></div><div class="flex-1"></div>${picker}${canEdit?`<button type="button" id="vtPrioBtn" class="btn-secondary"><i class="fa-solid fa-star mr-1.5"></i>Manage priority accounts</button>`:''}</div>
+      <p class="an-verdict-text" style="font-size:22px;margin-top:16px">${verdict}</p>
+      <div class="an-stats">${stat('Priority accounts',pri.length,'var(--primary)')}${stat('On track',onT,'var(--success)')}${stat('Slipping',slip,'var(--warning)')}${stat('Overdue',over,'var(--danger)')}${stat('No visit planned',noPlan.length,'var(--warning)')}</div></div>
+    <section class="an-sec" style="margin-top:24px"><div class="an-sec-head"><h2>Which priority accounts need a visit?</h2><p class="an-answer">Most urgent first. Shows the last visit, what was done yesterday and what is planned for the next working day.${canEdit?' Click a logo to change it.':''}</p></div>
+      <div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th style="padding-left:16px">Account</th><th>Status</th><th>Plan check</th><th>Last visit</th><th>Done yesterday (${vtDate(D.prev_day)})</th><th>Next working day (${vtDate(D.next_day)})</th></tr></thead><tbody>
+      ${worst.map(a=>`<tr><td style="padding-left:16px"><div class="flex items-center gap-2.5"><span class="vt-logo-btn ${canEdit?'clickable':''}" data-id="${a.id}">${vtLogo(a,34)}</span><span class="vt-tw-who"><b>${escapeHtml(vtShort(a.name))}</b><small>${a.opp_count?`${a.opp_count} opportunit${a.opp_count>1?'ies':'y'} · ${fmtIDR(a.opp_value)}`:'no opportunities'}</small></span></div></td>
         <td>${vtChip(a.status,VT_STATUS_CLS[a.status])}</td><td>${vtChip(a.plan_check,VT_PLAN_CLS[a.plan_check])}</td>
-        <td>${a.last_visit?vtDate(a.last_visit):vtNone('none yet')}</td><td>${a.days_since}</td><td>${vtDayCell(a.prev_day_tasks,'nothing logged')}</td><td>${vtDayCell(a.next_day_tasks,'nothing planned')}</td>
-        <td>${a.opp_count?`${a.opp_count} · ${fmtIDR(a.opp_value)}`:vtNone('—')}</td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--text-faint)">No priority accounts.</td></tr>'}</tbody></table></div></div>
-    <div id="vtCal"></div>`;
+        <td>${a.last_visit?`${vtDate(a.last_visit)}<small class="block" style="color:var(--text-muted)">${a.days_since} days ago</small>`:vtNone('none yet')}</td><td>${vtDayCell(a.prev_day_tasks,'nothing logged')}</td><td>${vtDayCell(a.next_day_tasks,'nothing planned')}</td></tr>`).join('')||'<tr><td colspan="6" class="an-empty" style="padding:14px 16px">No priority accounts.</td></tr>'}</tbody></table></div></div></section>
+    <section class="an-sec"><div class="an-sec-head"><h2>Plan and log</h2><p class="an-answer">Click a day to see it, add a visit, or mark a planned one done.</p></div><div id="vtCal"></div></section>`;
   const pick=document.getElementById('vtAmPick'); if(pick) pick.addEventListener('change',e=>{ VT.amId=parseInt(e.target.value); renderVisits(); });
   const pb=document.getElementById('vtPrioBtn'); if(pb) pb.addEventListener('click',vtOpenPriority);
   body.querySelectorAll('.vt-logo-btn.clickable').forEach(el=>el.addEventListener('click',()=>vtOpenAccount(VT.data.accounts.find(a=>String(a.id)===el.dataset.id))));
@@ -3863,12 +3894,11 @@ function vtCalendar(){
   const defAct=(D.enums.activity_opts.find(a=>a.behavior==='visit')||D.enums.activity_opts[0]).label;
   document.getElementById('vtCal').innerHTML=`
     <div class="grid lg:grid-cols-3 gap-4">
-      <div class="card elev p-4 lg:col-span-2">
-        <div class="flex items-center gap-2 mb-3"><button type="button" id="vtPrev" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-left"></i></button>
-          <p class="text-sm font-semibold flex-1 text-center" style="color:var(--text)">${title}</p>
-          <button type="button" id="vtToday" class="btn-secondary">Today</button>
-          <button type="button" id="vtNext" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-right"></i></button></div>
-        <div class="grid grid-cols-7 gap-1 mb-1">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="text-[10px] text-center font-medium" style="color:var(--text-muted)">${x}</div>`).join('')}</div>
+      <div class="card an-card lg:col-span-2">
+        <div class="flex items-center gap-2 mb-3"><p class="vt-month flex-1">${title}</p>
+          <button type="button" id="vtToday" class="btn-secondary">Today</button><button type="button" id="vtPrev" class="btn-secondary vt-nav-btn" aria-label="Previous month"><i class="fa-solid fa-angle-left"></i></button>
+          <button type="button" id="vtNext" class="btn-secondary vt-nav-btn" aria-label="Next month"><i class="fa-solid fa-angle-right"></i></button></div>
+        <div class="grid grid-cols-7 gap-1 mb-1">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="vt-wd">${x}</div>`).join('')}</div>
         <div class="grid grid-cols-7 gap-1">${cells.map(k=>{
           if(!k) return '<div></div>';
           const ds=`${VT.month}-${String(k).padStart(2,'0')}`, list=byDate[ds]||[], wk=new Date(y,m-1,k).getDay(), weekend=wk===0||wk===6;
@@ -3877,18 +3907,18 @@ function vtCalendar(){
             <div class="flex items-center justify-between"><span class="text-xs font-semibold" style="color:${ds===today?'var(--primary)':'var(--text-muted)'}">${k}</span>${stale?'<i class="fa-solid fa-circle-exclamation text-[9px]" style="color:var(--warning)" title="Planned task not updated"></i>':''}</div>
             ${list.slice(0,3).map(t=>`<div class="vt-chipline" title="${escapeHtml(t.account_name+' — '+t.activity)}"><span class="vt-dot" style="background:${dot(t.status)}"></span>${escapeHtml(vtShort(t.account_name))}</div>`).join('')}
             ${list.length>3?`<div class="text-[10px]" style="color:var(--text-faint)">+${list.length-3} more</div>`:''}</div>`; }).join('')}</div>
-        <p class="text-[10px] mt-2" style="color:var(--text-faint)"><span class="vt-dot" style="background:var(--success)"></span> done &nbsp; <span class="vt-dot" style="background:var(--warning)"></span> planned &nbsp; click a day to see and add tasks</p>
+        <p class="text-xs mt-3" style="color:var(--text-muted)"><span class="vt-dot" style="background:var(--success)"></span>done &nbsp; <span class="vt-dot" style="background:var(--warning)"></span>planned</p>
       </div>
-      <div class="card elev p-4">
-        <p class="text-sm font-semibold" style="color:var(--text)">${vtLong(sel)} ${sel===today?vtChip('today','vt-ok'):sel===D.prev_day?vtChip('yesterday',''):sel===D.next_day?vtChip('tomorrow',''):''}</p>
-        <div class="space-y-2 my-3">${selTasks.map(t=>`<div class="rounded-lg px-3 py-2" style="background:var(--surface-2)"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="text-xs font-medium" style="color:var(--text)">${escapeHtml(vtShort(t.account_name))}</p>
-            <p class="text-xs" style="color:var(--text-muted)">${escapeHtml(t.activity)}${t.topic?' · '+escapeHtml(t.topic):''}</p>${t.outcome?`<p class="text-xs" style="color:var(--text-faint)">→ ${escapeHtml(t.outcome)}</p>`:''}</div>
+      <div class="card an-card">
+        <p class="card-h" style="font-size:15px">${vtLong(sel)} ${sel===today?vtChip('today','vt-ok'):sel===D.prev_day?vtChip('yesterday',''):sel===D.next_day?vtChip('tomorrow',''):''}</p>
+        <div class="space-y-2 my-3">${selTasks.map(t=>`<div class="vt-trow"><div class="flex items-start gap-2"><div class="flex-1 min-w-0"><p class="text-[13px] font-semibold" style="color:var(--text)">${escapeHtml(vtShort(t.account_name))}</p>
+            <p class="text-xs" style="color:var(--text-muted)">${escapeHtml(t.activity)}${t.topic?' · '+escapeHtml(t.topic):''}</p>${t.outcome?`<p class="text-xs" style="color:var(--text-muted)">→ ${escapeHtml(t.outcome)}</p>`:''}</div>
             <div class="text-right whitespace-nowrap">${vtChip(t.status,vtStatusCls(t.status))}${canEdit?`<div class="mt-1">${vtBeh(t.status)==='planned'?`<button type="button" class="vt-done text-xs mr-2" data-id="${t.id}" style="color:var(--success)" title="Mark done"><i class="fa-solid fa-check"></i></button>`:''}<button type="button" class="vt-edit text-xs" data-id="${t.id}" style="color:var(--primary)" title="Edit"><i class="fa-solid fa-pen"></i></button></div>`:''}</div></div></div>`).join('')||'<p class="text-xs" style="color:var(--text-faint)">Nothing logged or planned for this day.</p>'}</div>
-        ${canEdit?`<div class="rounded-lg p-3" style="border:1px dashed var(--border)"><p class="text-xs font-medium mb-2" style="color:var(--text-muted)">Quick add</p>
+        ${canEdit?`<div class="wk-add"><p class="wk-add-t">Log or plan an activity</p>
           <select id="vtQAcc" class="field w-full text-xs px-2 py-1.5 mb-1.5">${accts.map(a=>`<option value="${a.id}">${a.type==='Priority'?'★ ':''}${escapeHtml(a.name)}</option>`).join('')}</select>
           <div class="grid grid-cols-2 gap-1.5 mb-1.5"><select id="vtQAct" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.activities,defAct)}</select><select id="vtQStat" class="field text-xs px-2 py-1.5">${vtOpts(D.enums.task_statuses,defStatus)}</select></div>
           <input id="vtQTopic" type="text" placeholder="What was / will be done… (Enter to save)" class="field w-full text-xs px-2 py-1.5 mb-1.5">
-          <button type="button" id="vtQAdd" class="btn-primary w-full text-xs py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Add to ${vtDate(sel)}</button></div>`:''}
+          <button type="button" id="vtQAdd" class="btn-primary w-full"><i class="fa-solid fa-plus mr-1.5"></i>Add to ${vtDate(sel)}</button></div>`:''}
       </div>
     </div>`;
   const go=async delta=>{ const dt=new Date(y,m-1+delta,1); VT.month=`${dt.getFullYear()}-${String(dt.getMonth()+1).padStart(2,'0')}`; VT.day=`${VT.month}-01`; await vtLoadMonth(); vtCalendar(); };
