@@ -25,3 +25,6 @@ One scrolling page, not tabs. Order: verdict sentence and five headline figures,
 
 ## Tracker, Management, Performance
 Same briefing grammar as Analytics: a verdict sentence first, then sections that each answer one question. Tracker is built for entry: coverage in one line, stage chips with counts, quick filters for blockers and stale deals, two-line rows with inline stage and progress. Management View lists people worst first with a one-line reason. Performance reads forecast against target per account manager before the detail.
+
+## Tailwind and navigation
+`static/css/tailwind.css` is a generated snapshot of the Tailwind utilities used by the page; it loads last in the head so utilities keep the same cascade position they had under the Play CDN. Regenerate it when adding new utility classes. Below 768px the left rail is a slide-over (hamburger, backdrop, Escape).

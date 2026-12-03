@@ -6,6 +6,18 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.23.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Fixed
+- **Phone navigation**: the menu button now opens the navigation as a slide-over below 768px (it did nothing before, so pages were only reachable through search). It closes when you pick a page, tap outside, or press Escape, and reports its open state to screen readers.
+- **Unnamed form fields**: the 12 AM target inputs in Settings, the 10 list editors in Configuration, and the user edit/delete and list remove icons now have accessible names.
+- **Small touch targets**: the progress slider is a proper 28px-high control (44px on touch devices) with a larger thumb; row edit/delete, user and list icons, pagination and checkboxes are bigger; on touch devices primary controls grow to 44px.
+### Changed
+- **Page loading**: Tailwind CSS no longer compiles in the browser on every page load. The utilities the app uses ship as a normal stylesheet (`static/css/tailwind.css`), removing a render-blocking script and a constant background watcher. Verified identical: about 3,200 elements compared (position, size, colours, spacing) on all screens at desktop and phone width, no differences. The logo is a 96px image (19KB) instead of 109KB.
+- **Settings, Configuration and Login logs** now have page titles and descriptions, a section menu (Settings), consistent card headings, buttons and tables.
+- **Accounts & Visits overview and the weekly meeting** open with a one-sentence verdict ("32 of 32 priority accounts are overdue for a visit...", "4 of 6 account managers are ready for Monday...") followed by the answer and the supporting charts, matching the other screens.
+### Note for developers
+- `static/css/tailwind.css` is a generated snapshot. If you add a Tailwind utility class that is not already in it, regenerate the file (Tailwind CLI, or the in-browser Play CDN once and save its output).
+
 ## [2.22.0] - 2026-12-03 (branch: design/impeccable-pass)
 ### Changed
 - **Tracker redesigned for fast updating.** A one-line coverage band replaces the large overview panel. Stage is now a row of chips with counts (All, Lead, Prospecting, ...) plus quick filters for deals that **have a blocker** or are **not updated in 14+ days**. The table has two-line rows (opportunity with customer and pillar, owner with avatar, value with the 2026 revenue underneath, target quarter with PO date, and **when the deal was last updated**). Stage and progress still change in the row; 25 rows per page.

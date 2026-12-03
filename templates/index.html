@@ -7,7 +7,6 @@
 <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='img/favicon-32.png') }}">
 <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='img/favicon-16.png') }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ url_for('static', filename='img/apple-touch-icon.png') }}">
-<script src="https://cdn.tailwindcss.com"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,9 +16,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/tabulator/6.3.0/js/tabulator.min.js"></script>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/choices.js/10.2.0/choices.min.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/choices.js/10.2.0/choices.min.js"></script>
-<script>
-  tailwind.config = { darkMode: ['selector', '[data-theme="dark"]'] };
-</script>
 <style>
   :root {
     color-scheme: light;
@@ -675,7 +671,49 @@
   .pf-delta .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--text-muted); font-size:12.5px; } .pf-delta .d { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; min-width:84px; }
   .pf-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; } .pf-card-head .an-card-title { margin:0; }
   .pf-snap { font-size:12.5px; color:var(--text-muted); }
+
+  /* ===================== Phone navigation, hit areas, slider ===================== */
+  #navBackdrop { display:none; }
+  @media (max-width:767px) {
+    body.nav-open #sideRail { display:block !important; position:fixed; top:56px; left:0; bottom:0; width:280px; max-width:86vw; z-index:70; overflow-y:auto; box-shadow:0 12px 32px rgba(16,24,40,.28); }
+    body.nav-open #navBackdrop { display:block; position:fixed; inset:56px 0 0 0; background:rgba(16,24,40,.45); z-index:65; }
+    body.rail-collapsed.nav-open #sideRail { width:280px; }
+    body.rail-collapsed.nav-open .rail-label { display:revert; }
+    body.rail-collapsed.nav-open .nav-group-head { display:flex; }
+    body.rail-collapsed.nav-open button.nav-link { width:calc(100% - 16px); justify-content:flex-start; padding:7px 12px; }
+    body.nav-open { overflow:hidden; }
+  }
+  input[type=range].progress-slider { -webkit-appearance:none; appearance:none; height:28px; background:transparent; cursor:pointer; margin:0; }
+  input[type=range].progress-slider::-webkit-slider-runnable-track { height:4px; border-radius:2px; background:var(--surface-3); }
+  input[type=range].progress-slider::-moz-range-track { height:4px; border-radius:2px; background:var(--surface-3); }
+  input[type=range].progress-slider::-webkit-slider-thumb { -webkit-appearance:none; appearance:none; width:18px; height:18px; margin-top:-7px; border-radius:50%; background:var(--primary); border:2px solid var(--surface); box-shadow:0 0 0 1px var(--primary); }
+  input[type=range].progress-slider::-moz-range-thumb { width:14px; height:14px; border-radius:50%; background:var(--primary); border:2px solid var(--surface); box-shadow:0 0 0 1px var(--primary); }
+  input[type=range].progress-slider:disabled { opacity:.5; cursor:not-allowed; }
+  input[type=range].progress-slider:focus-visible { outline:2px solid var(--primary); outline-offset:2px; border-radius:4px; }
+  .eu-btn, .du-btn, .rm-btn { min-width:32px; min-height:32px; display:inline-flex; align-items:center; justify-content:center; border-radius:6px; }
+  .eu-btn:hover { background:var(--primary-soft); } .du-btn:hover, .rm-btn:hover { background:var(--danger-soft); }
+  .edit-btn, .del-btn { min-width:34px; min-height:34px; }
+  .tabulator .tabulator-footer .tabulator-page { min-width:32px; min-height:32px; border-radius:6px; }
+  .tabulator .tabulator-footer .tabulator-page-size { min-height:32px; border-radius:6px; padding:0 8px; }
+  .tabulator .tabulator-footer label { color:var(--text-muted); }
+  input[type=checkbox], input[type=radio] { width:18px; height:18px; accent-color:var(--primary); }
+  .ed-inp { min-height:28px; }
+  @media (pointer:coarse) {
+    .edit-btn, .del-btn, .eu-btn, .du-btn, .rm-btn, .icon-btn, .tabulator .tabulator-footer .tabulator-page { min-width:44px; min-height:44px; }
+    .tk-chip, .vt-tabbtn, .an-nav button, button.btn-primary, .btn-secondary, .stage-select, .board-move { min-height:44px; }
+    button.nav-link { min-height:44px; }
+    input[type=range].progress-slider { height:44px; }
+  }
+
+  .card-h { font-size:15px; font-weight:600; letter-spacing:-0.005em; color:var(--text); margin-bottom:4px; }
+  .st-sec { scroll-margin-top:84px; }
+  .tk-owner { display:inline-flex; align-items:center; gap:8px; font-size:13px; }
+
+  .an-stats.six { grid-template-columns:repeat(6,minmax(0,1fr)); }
+  @media (max-width:900px) { .an-stats.six { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .an-stat.vt-tile:hover { background:var(--surface-2); border-radius:6px; }
 </style>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}?v={{ app_version }}">
 </head>
 <body>
 <a class="skip-link" href="#mainContent">Skip to main content</a>
@@ -687,7 +725,7 @@
     <!-- Left: sign-in card, themed like the rest of the app -->
     <div class="relative p-8 sm:p-11 flex flex-col justify-center" style="background:var(--surface)">
       <div class="mb-7">
-        <img src="{{ url_for('static', filename='img/pods2-logo-256.png') }}" alt="PODS-2" class="w-12 h-12 rounded-xl mb-4" style="object-fit:cover">
+        <img src="{{ url_for('static', filename='img/pods2-logo-96.png') }}" alt="PODS-2" class="w-12 h-12 rounded-xl mb-4" style="object-fit:cover">
         <h1 class="text-2xl font-semibold" style="color:var(--text)">Sign in</h1>
         <p class="text-xs mt-1.5" style="color:var(--text-muted)">Dashboard Tracker &mdash; deal execution &amp; strategy</p>
       </div>
@@ -731,9 +769,9 @@
 
   <!-- Top app bar — dark navy chrome, AWS-style, regardless of light/dark theme -->
   <header class="app-topbar flex items-center gap-3 px-4 h-14 flex-shrink-0">
-    <button id="railToggle" class="icon-btn" title="Collapse / expand menu"><i class="fa-solid fa-bars"></i></button>
+    <button id="railToggle" class="icon-btn" title="Menu" aria-label="Menu" aria-controls="sideRail" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     <button id="homeBtn" type="button" class="flex items-center gap-2.5 flex-shrink-0" title="Go to Tracker" style="background:none;border:none;cursor:pointer;padding:0">
-      <img src="{{ url_for('static', filename='img/pods2-logo-256.png') }}" alt="Home" class="w-9 h-9 rounded-lg flex-shrink-0" style="object-fit:cover">
+      <img src="{{ url_for('static', filename='img/pods2-logo-96.png') }}" alt="Home" class="w-9 h-9 rounded-lg flex-shrink-0" style="object-fit:cover">
       <span class="text-sm font-semibold leading-tight hidden sm:inline" style="color:var(--text);letter-spacing:-0.01em">Dashboard Tracker</span>
     </button>
     <button id="searchTriggerBtn" type="button" class="hidden md:flex items-center gap-2.5 flex-1 mx-3 px-4 py-2 rounded-full text-sm" style="background:var(--surface-2);color:var(--text-faint);border:1px solid var(--border);min-width:0" title="Search (Ctrl+K)">
@@ -774,6 +812,7 @@
     </div>
   </header>
 
+  <div id="navBackdrop" aria-hidden="true"></div>
   <div class="flex flex-1 min-h-0">
     <!-- Left nav rail -->
     <aside id="sideRail" class="w-56 flex-shrink-0 py-4 hidden md:block" style="background:var(--surface); border-right:1px solid var(--border)">
@@ -1164,9 +1203,12 @@
       <!-- ============ ACCOUNT COVERAGE ============ -->
       <!-- ============ SETTINGS ============ -->
       <section id="tab-settings" class="tab-panel px-8 py-7">
+        <div class="page-head"><div><p class="page-title">Settings</p><p class="page-sub">Targets, people, integrations and backups.</p></div></div>
+        <div class="an-bar"><nav class="an-nav" aria-label="Sections"><button type="button" data-go="st-targets" class="on">Targets</button><button type="button" data-go="st-people">People</button><button type="button" data-go="st-integrations">Integrations</button><button type="button" data-go="st-data">Data</button></nav></div>
+        <div class="h-4"></div>
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-          <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1">Full-Year 2026 Target &amp; Progress</p>
+          <div id="st-targets" class="card elev p-5 lg:col-span-2 st-sec">
+            <h2 class="card-h">Full-Year 2026 Target &amp; Progress</h2>
             <p class="text-xs mb-3" style="color:var(--text-faint)">The target is the full-year 2026 goal. Enter what you've already achieved this year and the recurring revenue expected in the coming months — the dashboard then shows the real remaining gap to close.</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -1189,13 +1231,13 @@
           </div>
           <div class="card elev p-5 lg:col-span-2">
             <div class="flex items-center justify-between mb-1">
-              <p class="text-sm font-medium">Account Manager Targets, YTD Actual &amp; Recurring (FY 2026)</p>
+              <h2 class="card-h">Account Manager Targets, YTD Actual &amp; Recurring (FY 2026)</h2>
               <button id="saveAmTargetsBtn" class="btn-primary text-xs px-3 py-1.5 rounded-lg">Save AM Figures</button>
             </div>
             <p class="text-xs mb-3" style="color:var(--text-faint)">Per-AM numbers drive the <b>Pipeline vs Account Manager Gap</b> section on Analytics. Recurring FY26 assumes no churn for the rest of the year.</p>
             <div class="overflow-x-auto">
-              <table class="w-full text-sm">
-                <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
+              <table class="vt-table">
+                <thead><tr>
                   <th class="text-left py-2">Account Manager</th><th class="text-left py-2">Target FY26 (IDR)</th>
                   <th class="text-left py-2">YTD Actual (IDR)</th><th class="text-left py-2">Recurring FY26 (IDR)</th>
                 </tr></thead>
@@ -1203,19 +1245,19 @@
               </table>
             </div>
           </div>
-          <div class="card elev p-5 lg:col-span-2">
+          <div id="st-people" class="card elev p-5 lg:col-span-2 st-sec">
             <div class="flex items-center justify-between mb-3">
-              <p class="text-sm font-medium">User Management</p>
+              <h2 class="card-h">User Management</h2>
               <button id="addUserBtn" class="btn-primary text-xs px-3 py-1.5 rounded-lg"><i class="fa-solid fa-user-plus mr-1"></i>Add User</button>
             </div>
-            <div class="overflow-x-auto"><table class="w-full text-sm">
-              <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)"><th class="text-left py-2">Username</th><th class="text-left py-2">Full name</th><th class="text-left py-2">Role</th><th class="text-right py-2">Actions</th></tr></thead>
+            <div class="overflow-x-auto"><table class="vt-table">
+              <thead><tr><th class="text-left py-2">Username</th><th class="text-left py-2">Full name</th><th class="text-left py-2">Role</th><th class="text-right py-2">Actions</th></tr></thead>
               <tbody id="usersTableBody"></tbody>
             </table></div>
           </div>
 
           <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1"><i class="fa-solid fa-code-merge mr-1.5" style="color:var(--primary)"></i>Merge Account Manager Name</p>
+            <h2 class="card-h"><i class="fa-solid fa-code-merge mr-1.5" style="color:var(--primary)"></i>Merge Account Manager Name</h2>
             <p class="text-xs mb-4" style="color:var(--text-faint)">
               A deal, task or coverage row can carry a name that doesn't match any registered user -
               e.g. typed with a short name ("Dimas") before that person's real full name
@@ -1239,8 +1281,8 @@
             <p id="amMergeResult" class="text-xs mt-3" style="color:var(--text-muted)"></p>
           </div>
 
-          <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1"><i class="fa-solid fa-robot mr-1.5" style="color:var(--primary)"></i>API keys &amp; agents</p>
+          <div id="st-integrations" class="card elev p-5 lg:col-span-2 st-sec">
+            <h2 class="card-h"><i class="fa-solid fa-robot mr-1.5" style="color:var(--primary)"></i>API keys &amp; agents</h2>
             <p class="text-xs mb-3" style="color:var(--text-faint)">Let an AI agent (via the MCP server) or another tool read - and optionally update - the dashboard. A key acts as the user you pick and gets exactly that user's permissions; <b>Read-only</b> additionally blocks every change. Prefer a dedicated user. Setup: <code>mcp_server/README.md</code> in the repo.</p>
             <div class="flex flex-wrap items-end gap-2 mb-3">
               <div><label class="block text-xs mb-1" style="color:var(--text-muted)">Key name</label><input id="akName" type="text" placeholder="e.g. Claude Desktop" class="field text-sm px-3 py-2" style="width:200px"></div>
@@ -1252,8 +1294,8 @@
             <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Name</th><th>Acts as</th><th>Access</th><th>Key</th><th>Created</th><th>Last used</th><th></th></tr></thead><tbody id="akList"></tbody></table></div>
           </div>
 
-          <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1"><i class="fa-solid fa-database mr-1.5" style="color:var(--primary)"></i>Data Backup &amp; Restore</p>
+          <div id="st-data" class="card elev p-5 lg:col-span-2 st-sec">
+            <h2 class="card-h"><i class="fa-solid fa-database mr-1.5" style="color:var(--primary)"></i>Data Backup &amp; Restore</h2>
             <p class="text-xs mb-4" style="color:var(--text-faint)">Download everything (opportunities, strategies, next actions with target dates, configuration and users) as one Excel file. The same file is the import template — use it to restore after a problem, or to move this dashboard to another cloud provider. Passwords are never exported; imported new users get the temporary password <b>changeme123</b>.</p>
             <div class="flex flex-wrap items-center gap-3">
               <button id="exportXlsxBtn" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Export all data (.xlsx)</button>
@@ -1266,7 +1308,7 @@
           </div>
 
           <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1"><i class="fa-solid fa-clock-rotate-left mr-1.5" style="color:var(--primary)"></i>Sync from v1.9 (PythonAnywhere)</p>
+            <h2 class="card-h"><i class="fa-solid fa-clock-rotate-left mr-1.5" style="color:var(--primary)"></i>Sync from v1.9 (PythonAnywhere)</h2>
             <p class="text-xs mb-4" style="color:var(--text-faint)">
               While v1.9 (jphartogi.pythonanywhere.com) is still the live day-to-day system, pull its latest data
               into v2.0 directly over the web — no downloading or uploading a file. It's safe to run repeatedly:
@@ -1299,7 +1341,7 @@
           </div>
 
           <div class="card elev p-5 lg:col-span-2">
-            <p class="text-sm font-medium mb-1"><i class="fa-solid fa-arrows-rotate mr-1.5" style="color:var(--primary)"></i>Engine 1 Sync</p>
+            <h2 class="card-h"><i class="fa-solid fa-arrows-rotate mr-1.5" style="color:var(--primary)"></i>Engine 1 Sync</h2>
             <p class="text-xs mb-4" style="color:var(--text-faint)">Push every opportunity here into Engine 1's PODS 2 (engine1.pythonanywhere.com) over its own API — creates new ones and updates ones already synced, so re-running it is always safe. Uses a login on Engine 1 for an account scoped to PODS 2 (or with rights over it); the password is stored here but never shown back.</p>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-3">
               <div>
@@ -1330,8 +1372,8 @@
 
       <!-- ============ LOGIN LOGS (admin only) ============ -->
       <section id="tab-loginlogs" class="tab-panel px-8 py-7">
+        <div class="page-head"><div><p class="page-title">Login logs</p><p class="page-sub">Every successful sign-in with its time (Jakarta, GMT+7) and IP address. Only the most recent logs, up to the limit below, are kept.</p></div></div>
         <div class="card elev px-4 py-3 mb-4 flex flex-wrap items-center gap-3">
-          <span class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-user-clock mr-1" style="color:var(--primary)"></i>Sign-in history</span>
           <span id="loginLogsCount" class="chip" style="color:var(--text-muted)">0 logs</span>
           <div class="flex-1"></div>
           <label class="flex items-center gap-1.5 text-xs" style="color:var(--text-muted)">
@@ -1339,18 +1381,17 @@
             <input id="maxLoginLogsInput" type="number" min="10" max="2000" step="10" class="field text-sm px-2 py-1" style="width:80px">
             most recent logs
           </label>
-          <button id="saveMaxLoginLogsBtn" class="text-sm px-3 py-1.5 rounded-lg" style="border:1px solid var(--border);color:var(--text)">Save</button>
+          <button id="saveMaxLoginLogsBtn" class="btn-secondary">Save</button>
           <button id="exportLoginLogsBtn" class="btn-primary text-sm px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-arrow-down mr-1.5"></i>Export (.xlsx)</button>
         </div>
-        <p class="text-xs mb-3" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Every successful sign-in is recorded with its timestamp (Jakarta time, GMT+7) and IP address so you can see when each Account Manager last used the dashboard. Only the most recent logs (up to the limit above) are kept, so storage never grows unbounded.</p>
         <div class="card elev p-0 overflow-hidden">
           <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-              <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
-                <th class="text-left py-2 px-4">User</th>
-                <th class="text-left py-2 px-4">Role</th>
-                <th class="text-left py-2 px-4">Login At (GMT+7)</th>
-                <th class="text-left py-2 px-4">IP Address</th>
+            <table class="vt-table">
+              <thead><tr>
+                <th style="padding-left:16px">User</th>
+                <th style="padding-left:16px">Role</th>
+                <th style="padding-left:16px">Login At (GMT+7)</th>
+                <th style="padding-left:16px">IP Address</th>
               </tr></thead>
               <tbody id="loginLogsBody"></tbody>
             </table>
@@ -1403,20 +1444,20 @@
 
       <!-- ============ CONFIGURATION ============ -->
       <section id="tab-configuration" class="tab-panel px-8 py-7">
-        <p class="text-xs mb-4" style="color:var(--text-muted)">Manage the lists that drive the dropdowns across the app. Renaming an item here does not rewrite existing opportunities — update those from the Tracker if needed.</p>
+        <div class="page-head"><div><p class="page-title">Lists &amp; Automation</p><p class="page-sub">The lists behind the dropdowns across the app. Renaming an item does not rewrite existing opportunities; update those from the Tracker if needed.</p></div></div>
 
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
           <div class="card elev p-5">
-            <p class="text-sm font-medium mb-1">Deal Stages</p>
+            <h2 class="card-h">Deal Stages</h2>
             <p class="text-xs mb-3" style="color:var(--text-faint)">Order here is the order shown in dropdowns and charts.</p>
             <div id="stagesList" class="space-y-2 mb-3"></div>
-            <div class="flex gap-2"><input id="newStageInput" type="text" placeholder="New stage" class="field flex-1 px-3 py-2 text-sm"><button id="addStageBtn" class="text-sm px-4 py-2 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button></div>
+            <div class="flex gap-2"><input id="newStageInput" type="text" placeholder="New stage" class="field flex-1 px-3 py-2 text-sm"><button id="addStageBtn" class="btn-secondary">Add</button></div>
           </div>
           <div class="card elev p-5">
-            <p class="text-sm font-medium mb-1">Strategic Pillars</p>
+            <h2 class="card-h">Strategic Pillars</h2>
             <p class="text-xs mb-3" style="color:var(--text-faint)">Product / solution categories.</p>
             <div id="pillarsList" class="space-y-2 mb-3"></div>
-            <div class="flex gap-2"><input id="newPillarInput" type="text" placeholder="New pillar" class="field flex-1 px-3 py-2 text-sm"><button id="addPillarBtn" class="text-sm px-4 py-2 rounded-lg" style="background:var(--surface-2);color:var(--text)">Add</button></div>
+            <div class="flex gap-2"><input id="newPillarInput" type="text" placeholder="New pillar" class="field flex-1 px-3 py-2 text-sm"><button id="addPillarBtn" class="btn-secondary">Add</button></div>
           </div>
         </div>
       </section>
@@ -1725,10 +1766,20 @@ function cssVar(name) { return getComputedStyle(document.documentElement).getPro
 
 /* ================= SHELL: collapsible rail + quick access ================= */
 if(localStorage.getItem('dt_rail')==='collapsed') document.body.classList.add('rail-collapsed');
+const isPhone=()=>window.matchMedia('(max-width:767px)').matches;
+function setNavOpen(open){
+  document.body.classList.toggle('nav-open',open);
+  document.getElementById('railToggle').setAttribute('aria-expanded',String(open));
+}
 document.getElementById('railToggle').addEventListener('click',()=>{
+  if(isPhone()){ setNavOpen(!document.body.classList.contains('nav-open')); return; }
   document.body.classList.toggle('rail-collapsed');
   localStorage.setItem('dt_rail',document.body.classList.contains('rail-collapsed')?'collapsed':'open');
 });
+document.getElementById('navBackdrop').addEventListener('click',()=>setNavOpen(false));
+document.getElementById('sideRail').addEventListener('click',e=>{ if(e.target.closest('.nav-link')) setNavOpen(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&document.body.classList.contains('nav-open')){ setNavOpen(false); document.getElementById('railToggle').focus(); } });
+window.matchMedia('(max-width:767px)').addEventListener('change',e=>{ if(!e.matches) setNavOpen(false); });
 document.getElementById('quickSettingsBtn').addEventListener('click',()=>switchTab('settings'));
 document.getElementById('quickConfigBtn').addEventListener('click',()=>switchTab('configuration'));
 
@@ -3327,23 +3378,32 @@ async function vtOverview(body){
   const tiles=[['priority','Priority accounts',t.priority,'var(--primary)'],['on_track','On track',t.on_track,'var(--success)'],['slipping','Slipping',t.slipping,'var(--warning)'],
                ['overdue','Overdue',t.overdue,'var(--danger)'],['no_plan','No visit planned',t.no_plan,'var(--warning)'],['blockers','Open blockers',t.open_blockers,'var(--danger)']];
   const chartCard=(id,title,sub)=>`<div class="card elev p-4"><p class="text-sm font-medium" style="color:var(--text)">${title}</p><p class="text-[10px] mb-2" style="color:var(--text-faint)">${sub}</p><div id="${id}" style="height:230px"></div></div>`;
+  const rate=t.priority?t.overdue/t.priority:0;
+  const tone=!t.priority?'var(--text)':rate>=.5?'var(--danger)':rate>0?'var(--warning)':'var(--success)';
+  const verdict=t.priority
+    ? `<b style="color:${tone}">${t.overdue}</b> of ${t.priority} priority accounts are overdue for a visit${t.no_plan?`, and <b>${t.no_plan}</b> have no visit planned`:''}.${t.open_blockers?` <b style="color:var(--danger)">${t.open_blockers}</b> blocker${t.open_blockers>1?'s are':' is'} open.`:''}`
+    : 'No priority accounts are set yet. Add them under Accounts.';
+  const worst=d.ams.slice().sort((a,b)=>(b.overdue+b.no_plan)-(a.overdue+a.no_plan));
   body.innerHTML=`
-    <p class="text-xs mb-2" style="color:var(--text-faint)"><i class="fa-solid fa-circle-info mr-1"></i>Double-click any tile, chart bar or account manager for the detail behind it.</p>
-    <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3 mb-4">${tiles.map(([k,l,v,c])=>`<div class="stat-card clickable vt-tile" data-kind="${k}" style="--stat-accent:${c}" title="Double-click for details"><p class="stat-label">${l}</p><p class="stat-value">${v}</p></div>`).join('')}</div>
-    <div class="grid lg:grid-cols-2 gap-4 mb-4">
-      ${chartCard('vtChStatus','Priority accounts by status','Per account manager')}
-      ${chartCard('vtChWeekly','Visits done per week','Done in-person visits + video meetings, last 8 weeks')}
+    <div class="card an-verdict" style="margin-top:0">
+      <p class="an-verdict-text">${verdict}</p>
+      <div class="an-stats six">${tiles.map(([k,l,v,c])=>`<div class="an-stat clickable vt-tile" data-kind="${k}" title="Double-click for details"><p class="an-stat-label">${l}</p><p class="an-stat-val" style="color:${c}">${v}</p></div>`).join('')}</div>
     </div>
-    <div class="grid lg:grid-cols-3 gap-4 mb-4">
-      ${chartCard('vtChPlan','Is the next visit planned?','Priority accounts, plan check')}
-      ${chartCard('vtChMix','What the team did (30 days)','Completed tasks by activity')}
-      ${chartCard('vtChLog','Daily logging','Account managers who logged per working day')}
-    </div>
-    <div class="card elev p-5"><p class="text-sm font-medium mb-3" style="color:var(--text)">By account manager</p>
-      <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account manager</th><th>Priority</th><th>On track / Slipping / Overdue</th><th>No visit planned</th><th>Logged today?</th><th>Open blockers</th></tr></thead><tbody>
-      ${d.ams.map(a=>`<tr class="vt-am-row clickable" data-am="${a.id}" title="Double-click to open"><td class="font-medium">${escapeHtml(a.name)}</td><td>${a.priority}</td>
-        <td>${vtChip(a.on_track,'vt-ok')} ${vtChip(a.slipping,'vt-warn')} ${vtChip(a.overdue,'vt-bad')}</td><td>${a.no_plan}</td>
-        <td>${a.logged_today?vtChip('Yes','vt-ok'):vtChip('Not yet','vt-warn')}</td><td>${a.open_blockers}</td></tr>`).join('')}</tbody></table></div></div>`;
+    <section class="an-sec" style="margin-top:24px"><div class="an-sec-head"><h2>Which account managers need to visit?</h2><p class="an-answer">Most overdue first. Double-click a row to open that account manager.</p></div>
+      <div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th style="padding-left:16px">Account manager</th><th class="r">Priority</th><th>On track / Slipping / Overdue</th><th class="r">No visit planned</th><th>Logged today?</th><th class="r">Open blockers</th></tr></thead><tbody>
+      ${worst.map(a=>`<tr class="vt-am-row clickable" data-am="${a.id}" title="Double-click to open"><td style="padding-left:16px"><span class="tk-owner">${avHtml(a.name)}<b>${escapeHtml(a.name)}</b></span></td><td class="r">${a.priority}</td>
+        <td>${vtChip(a.on_track,'vt-ok')} ${vtChip(a.slipping,'vt-warn')} ${vtChip(a.overdue,'vt-bad')}</td><td class="r">${a.no_plan}</td>
+        <td>${a.logged_today?vtChip('Yes','vt-ok'):vtChip('Not yet','vt-warn')}</td><td class="r" style="color:${a.open_blockers?'var(--danger)':'var(--text-faint)'}">${a.open_blockers||'–'}</td></tr>`).join('')}</tbody></table></div></div></section>
+    <section class="an-sec"><div class="an-sec-head"><h2>How has the team been doing?</h2><p class="an-answer">Visit cadence and daily logging over time.</p></div>
+      <div class="grid lg:grid-cols-2 gap-4 mb-4">
+        ${chartCard('vtChStatus','Priority accounts by status','Per account manager')}
+        ${chartCard('vtChWeekly','Visits done per week','Done in-person visits + video meetings, last 8 weeks')}
+      </div>
+      <div class="grid lg:grid-cols-3 gap-4">
+        ${chartCard('vtChPlan','Is the next visit planned?','Priority accounts, plan check')}
+        ${chartCard('vtChMix','What the team did (30 days)','Completed tasks by activity')}
+        ${chartCard('vtChLog','Daily logging','Account managers who logged per working day')}
+      </div></section>`;
   body.querySelectorAll('.vt-tile').forEach(el=>el.addEventListener('dblclick',()=>vtDetail(el.dataset.kind)));
   body.querySelectorAll('.vt-am-row').forEach(el=>el.addEventListener('dblclick',()=>{ VT.amId=parseInt(el.dataset.am); VT.tab='am'; renderVisits(); }));
   vtDrawCharts();
@@ -3427,7 +3487,13 @@ async function vtWeekly(body){
   const admin=B.me.is_admin;
   const seg=(w,l,c)=>`<div style="flex:${w};background:${c};color:#fff;font-size:12px;font-weight:600;padding:9px 8px;text-align:center;border-radius:6px">${l}</div>`;
   const yn=(ok,t)=>vtChip(t,ok?'vt-ok':'vt-warn');
+  const isReady=a=>a.last_week.updated&&a.week_plan.ready&&a.checks.b_salesforce&&(a.blockers.state==='ready'||a.blockers.state==='none_declared');
+  const nReady=B.ams.filter(isReady).length, nAm=B.ams.length;
+  const noPlan=B.ams.filter(a=>!a.week_plan.ready).length, noUpd=B.ams.filter(a=>!a.last_week.updated).length, noBl=B.ams.filter(a=>a.blockers.state==='not_declared'||a.blockers.state==='missing').length;
+  const rtone=nReady===nAm?'var(--success)':nReady>=nAm/2?'var(--warning)':'var(--danger)';
+  const wverdict=nAm?`<b style="color:${rtone}">${nReady} of ${nAm}</b> account managers are ready for Monday.${nReady<nAm?` ${[noPlan?`${noPlan} ${noPlan>1?'have':'has'} no plan for the week`:'',noUpd?`${noUpd} ${noUpd>1?'have':'has'} not updated last week`:'',noBl?`${noBl} ${noBl>1?'have':'has'} not declared a blocker or "no blocker"`:''].filter(Boolean).join(', ')}.`:' Everything is in.'}`:'No account managers yet.';
   body.innerHTML=`
+    <div class="card an-verdict" style="margin-top:0;margin-bottom:16px"><p class="an-verdict-text" style="font-size:22px">${wverdict}</p></div>
     <div class="card elev p-5 mb-4"><div class="flex flex-wrap items-start gap-4"><div class="flex-1" style="min-width:260px"><p class="text-xl font-semibold" style="color:var(--text)">Weekly plan meeting: 1 hour every Monday, three questions</p>
         <div class="flex flex-wrap gap-2 mt-2 text-[12px]" style="color:var(--text-muted)"><span class="vt-chip" style="background:var(--surface-2)">1 · Did I do what I planned?</span><span class="vt-chip" style="background:var(--surface-2)">2 · What will I achieve this week?</span><span class="vt-chip" style="background:var(--surface-2)">3 · What is stopping me, and who do I need?</span></div></div>
         <div class="text-right"><p class="text-lg font-semibold" style="color:var(--text)">Mon 09:00 · 60 min</p><p class="text-xs" style="color:var(--text-muted)">Attendance is mandatory</p></div></div>
@@ -3440,7 +3506,7 @@ async function vtWeekly(body){
     <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-xs font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
       <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Account manager</th><th>Attendance</th><th>Last week updated</th><th>Salesforce</th><th>Week plan Mon–Fri</th><th>Priority accounts planned</th><th>Blocker</th><th>Written update</th><th>After meeting</th></tr></thead><tbody>
       ${B.ams.map(a=>{ const bs=a.blockers.state, after=['a_plan','a_calendar','a_blocker','a_changes'].filter(k=>a.checks[k]).length;
-        return `<tr><td><span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></td>
+        return `<tr><td><span class="tk-owner">${avHtml(a.name)}<span class="vt-link wk-open" data-am="${a.am_id}">${escapeHtml(a.name)}</span></span></td>
         <td>${admin?`<select class="wk-att field text-xs px-2 py-1" data-am="${a.am_id}"><option value="">—</option><option value="attended" ${a.attendance==='attended'?'selected':''}>Attended</option><option value="written" ${a.attendance==='written'?'selected':''}>Written update</option><option value="absent" ${a.attendance==='absent'?'selected':''}>Absent</option></select>`:escapeHtml(({attended:'Attended',written:'Written update',absent:'Absent'})[a.attendance]||'—')}</td>
         <td>${yn(a.last_week.updated,a.last_week.total?`${a.last_week.done}/${a.last_week.total} done${a.last_week.unupdated?` · ${a.last_week.unupdated} not updated`:''}`:'nothing logged')}</td>
         <td>${a.checks.b_salesforce?vtChip('ticked','vt-ok'):vtChip('not yet','vt-warn')}</td>
@@ -4212,7 +4278,7 @@ document.querySelectorAll('.an-nav [data-go]').forEach(b=>b.addEventListener('cl
   const main=document.getElementById('mainContent'); let q=false;
   main.addEventListener('scroll',()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false;
     const tab=document.querySelector('.tab-panel.active'); if(!tab||!tab.querySelector('.an-nav')) return;
-    const secs=[...tab.querySelectorAll('.an-sec')]; if(!secs.length) return;
+    const secs=[...tab.querySelectorAll('.an-sec,.st-sec')]; if(!secs.length) return;
     let cur=secs[0].id; secs.forEach(s=>{ if(s.getBoundingClientRect().top<170) cur=s.id; });
     if(main.scrollTop+main.clientHeight>=main.scrollHeight-6) cur=secs[secs.length-1].id;
     tab.querySelectorAll('.an-nav [data-go]').forEach(b=>b.classList.toggle('on',(b.dataset.go.includes('-')?b.dataset.go:'an-'+b.dataset.go)===cur)); }); },{passive:true});
@@ -4338,7 +4404,8 @@ function renderConfiguration(){
 function renderAmTargets(){
   const el=document.getElementById('amTargetsList');
   const t=CONFIG.am_targets||{}, y=CONFIG.am_achievements||{}, r=CONFIG.am_recurring||{};
-  const cell=(kind,am,val)=>`<td class="py-2 pr-3"><input type="text" inputmode="numeric" data-kind="${kind}" data-am="${escapeHtml(am)}" value="${fmtThousands(val||0)}" class="am-fig-inp field w-full px-2 py-1.5 text-sm"></td>`;
+  const kindLabel={target:'FY26 target',ytd:'YTD actual',recurring:'recurring FY26'};
+  const cell=(kind,am,val)=>`<td class="py-2 pr-3"><input type="text" inputmode="numeric" aria-label="${kindLabel[kind]} for ${escapeHtml(am)} (IDR)" data-kind="${kind}" data-am="${escapeHtml(am)}" value="${fmtThousands(val||0)}" class="am-fig-inp field w-full px-2 py-1.5 text-sm"></td>`;
   el.innerHTML=AMS.map(am=>`<tr style="border-top:1px solid var(--border)">
       <td class="py-2 pr-3 font-medium" style="color:var(--text)">${escapeHtml(am)}</td>
       ${cell('target',am,t[am])}${cell('ytd',am,y[am])}${cell('recurring',am,r[am])}
@@ -4377,7 +4444,7 @@ document.getElementById('saveAmTargetsBtn').addEventListener('click',async()=>{
 function renderEditableList(containerId,key){
   const list=document.getElementById(containerId);
   const items=CONFIG[key]||[];
-  list.innerHTML=items.map((v,i)=>`<div class="flex items-center gap-2 rounded-lg px-3 py-2" style="background:var(--surface-2)">${key==='stages'?`<span class="stage-dot" style="background:${stageColor(v)}"></span>`:''}<input type="text" data-idx="${i}" value="${escapeHtml(v)}" class="ed-inp flex-1 text-sm bg-transparent" style="color:var(--text);outline:none"><button data-idx="${i}" class="rm-btn" style="color:var(--text-faint)"><i class="fa-solid fa-trash"></i></button></div>`).join('')||`<p class="text-xs" style="color:var(--text-faint)">None defined.</p>`;
+  list.innerHTML=items.map((v,i)=>`<div class="flex items-center gap-2 rounded-lg px-3 py-2" style="background:var(--surface-2)">${key==='stages'?`<span class="stage-dot" style="background:${stageColor(v)}"></span>`:''}<input type="text" data-idx="${i}" aria-label="${key==='stages'?'Stage':'Pillar'} ${i+1}" value="${escapeHtml(v)}" class="ed-inp flex-1 text-sm bg-transparent" style="color:var(--text);outline:none"><button data-idx="${i}" class="rm-btn" aria-label="Remove ${escapeHtml(v)}" style="color:var(--text-faint)"><i class="fa-solid fa-trash"></i></button></div>`).join('')||`<p class="text-xs" style="color:var(--text-faint)">None defined.</p>`;
   list.querySelectorAll('.ed-inp').forEach(inp=>inp.addEventListener('change',async e=>{ CONFIG[key][e.target.dataset.idx]=e.target.value.trim(); await persistConfig(); renderConfiguration(); }));
   list.querySelectorAll('.rm-btn').forEach(b=>b.addEventListener('click',async e=>{
     const idx=parseInt(e.currentTarget.dataset.idx), val=CONFIG[key][idx];
@@ -4488,7 +4555,7 @@ async function persistConfig(){ try { CONFIG=await api('/api/config',{method:'PU
 async function loadUsers(){ USERS=await api('/api/users'); }
 function renderUsersTable(){
   const tbody=document.getElementById('usersTableBody');
-  tbody.innerHTML=USERS.map(u=>`<tr style="border-top:1px solid var(--border)"><td class="py-2.5 font-medium" style="color:var(--text)">${escapeHtml(u.username)}</td><td class="py-2.5" style="color:var(--text-muted)">${escapeHtml(u.full_name||'')}</td><td class="py-2.5"><span class="chip" style="color:var(--text-muted)">${u.role.replace('_',' ')}</span></td><td class="py-2.5 text-right"><button class="eu-btn" data-id="${u.id}" style="color:var(--primary)"><i class="fa-solid fa-pen text-xs"></i></button><button class="du-btn ml-3" data-id="${u.id}" style="color:var(--danger)"><i class="fa-solid fa-trash text-xs"></i></button></td></tr>`).join('');
+  tbody.innerHTML=USERS.map(u=>`<tr><td><b>${escapeHtml(u.username)}</b></td><td class="py-2.5" style="color:var(--text-muted)">${escapeHtml(u.full_name||'')}</td><td class="py-2.5"><span class="chip" style="color:var(--text-muted)">${u.role.replace('_',' ')}</span></td><td class="py-2.5 text-right"><button class="eu-btn" data-id="${u.id}" aria-label="Edit ${escapeHtml(u.username)}" style="color:var(--primary)"><i class="fa-solid fa-pen text-xs"></i></button><button class="du-btn" data-id="${u.id}" aria-label="Delete ${escapeHtml(u.username)}" style="color:var(--danger)"><i class="fa-solid fa-trash text-xs"></i></button></td></tr>`).join('');
   tbody.querySelectorAll('.eu-btn').forEach(b=>b.addEventListener('click',()=>openUserModal(parseInt(b.dataset.id))));
   tbody.querySelectorAll('.du-btn').forEach(b=>b.addEventListener('click',()=>confirmDeleteUser(parseInt(b.dataset.id))));
 }
@@ -4560,11 +4627,11 @@ async function renderLoginLogs(){
     document.getElementById('loginLogsCount').textContent = `${data.logs.length} / ${data.max_login_logs} logs`;
     if(!data.logs.length){ tbody.innerHTML=''; empty.style.display=''; return; }
     empty.style.display='none';
-    tbody.innerHTML = data.logs.map(l=>`<tr style="border-top:1px solid var(--border)">
-      <td class="py-2.5 px-4"><span class="font-medium" style="color:var(--text)">${escapeHtml(l.full_name||l.username)}</span> <span class="text-xs" style="color:var(--text-faint)">@${escapeHtml(l.username)}</span></td>
-      <td class="py-2.5 px-4"><span class="chip" style="color:var(--text-muted)">${escapeHtml((l.role||'').replace('_',' '))}</span></td>
-      <td class="py-2.5 px-4 tabular" style="color:var(--text-muted)">${escapeHtml(l.login_at||'')}</td>
-      <td class="py-2.5 px-4 tabular" style="color:var(--text-faint)">${escapeHtml(l.ip_address||'–')}</td>
+    tbody.innerHTML = data.logs.map(l=>`<tr>
+      <td style="padding-left:16px"><span class="tk-owner">${avHtml(l.full_name||l.username)}<span><b>${escapeHtml(l.full_name||l.username)}</b> <span class="text-xs" style="color:var(--text-muted)">@${escapeHtml(l.username)}</span></span></span></td>
+      <td><span class="chip" style="color:var(--text-muted)">${escapeHtml((l.role||'').replace('_',' '))}</span></td>
+      <td class="tabular" style="color:var(--text-muted)">${escapeHtml(l.login_at||'')}</td>
+      <td class="tabular" style="color:var(--text-muted)">${escapeHtml(l.ip_address||'–')}</td>
     </tr>`).join('');
   }catch(err){ showToast(err.message,true); }
 }
