@@ -28,3 +28,6 @@ Same briefing grammar as Analytics: a verdict sentence first, then sections that
 
 ## Tailwind and navigation
 `static/css/tailwind.css` is a generated snapshot of the Tailwind utilities used by the page; it loads last in the head so utilities keep the same cascade position they had under the Play CDN. Regenerate it when adding new utility classes. Below 768px the left rail is a slide-over (hamburger, backdrop, Escape).
+
+## Tracker grid
+Every block on the Tracker (band, header, tabs, filter bar, chips, table) shares the same left and right edges. Table header text and cell text share the same 12px padding, so headers sit exactly over their columns; numeric columns right-align in both. Top bar: the search box starts at the page content edge.

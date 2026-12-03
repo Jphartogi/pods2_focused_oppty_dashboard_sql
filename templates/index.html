@@ -635,7 +635,7 @@
   .tk-chip:hover { border-color:var(--text-faint); color:var(--text); }
   .tk-chip.on { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); font-weight:600; } .tk-chip.on em { background:var(--surface); color:var(--primary); }
   .tk-chip.warn.on { background:var(--warning-soft); border-color:var(--warning); color:var(--warning); } .tk-chip.bad.on { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
-  @media (max-width:640px) { .tk-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-16px; } .tk-chip { white-space:nowrap; flex-shrink:0; } }
+  @media (max-width:640px) { .tk-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-16px; } .tk-grp { flex-wrap:nowrap; } .tk-chip { white-space:nowrap; flex-shrink:0; } }
   .tk-sep { width:1px; height:22px; background:var(--border-strong); margin:0 4px; }
   .tk-name { display:flex; flex-direction:column; min-width:0; line-height:1.3; }
   .tk-name b { font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tk-name small, .tk-two small { font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -712,6 +712,78 @@
   .an-stats.six { grid-template-columns:repeat(6,minmax(0,1fr)); }
   @media (max-width:900px) { .an-stats.six { grid-template-columns:repeat(2,minmax(0,1fr)); } }
   .an-stat.vt-tile:hover { background:var(--surface-2); border-radius:6px; }
+
+  /* ===================== Tracker grid and alignment ===================== */
+  header.app-topbar #searchTriggerBtn { flex:1 1 0%; max-width:640px; margin-right:auto; }
+  .tabs { overflow-y:hidden; scrollbar-width:none; } .tabs::-webkit-scrollbar { display:none; }
+  .kb { padding:18px 24px 20px; }
+  .kb-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px 24px; margin-bottom:16px; }
+  .kb-head .metric-context-row { margin:0; padding:0; border:0; justify-content:flex-end; gap:6px; }
+  .kb-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); }
+  .kb-cell { padding:0 20px; min-width:0; } .kb-cell:first-child { padding-left:0; } .kb-cell:last-child { padding-right:0; } .kb-cell + .kb-cell { border-left:1px solid var(--border); }
+  .kb .kpi-value { font-size:22px; letter-spacing:-0.02em; margin-top:2px; } .kb .cov-bar { margin-top:16px; }
+  @media (max-width:900px) { .kb-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 0; } .kb-cell:nth-child(odd) { padding-left:0; border-left:0; } .kb-cell:nth-child(even) { padding-right:0; } .kb-cell:nth-child(5) { grid-column:1 / -1; padding:0; border-left:0; } .kb-head { flex-direction:column; } .kb-head .metric-context-row { justify-content:flex-start; } }
+  .tk-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:12px; }
+  .tk-bar > .flex { display:contents; }
+  .tk-bar .tk-search { flex:1 1 300px; min-width:240px; }
+  .tk-bar .select-ico { height:36px; } .tk-bar .field-ico, .tk-bar .select-ico .choices__inner, .tk-bar .select-ico .choices { min-height:36px; }
+  .tk-bar .select-ico .choices__inner { padding-top:0; padding-bottom:0; height:36px; display:flex; align-items:center; }
+  .tk-bar input.field-ico { height:36px; padding-top:0; padding-bottom:0; }
+  .tk-bar #clearFilters { height:36px; }
+  .tk-filters { margin-bottom:14px; }
+  .tabulator .tabulator-header .tabulator-col .tabulator-col-content { padding:10px 12px; }
+  .tabulator .tabulator-row .tabulator-cell { padding-left:12px; padding-right:12px; }
+  .tabulator .tabulator-header .tabulator-col { border-right:0; }
+
+  /* ===================== Visit tabs: team week, daily cadence, blockers ===================== */
+  .an-stats.four { grid-template-columns:repeat(4,minmax(0,1fr)); } @media (max-width:900px) { .an-stats.four { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  .vt-head { display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:10px 16px; }
+  .vt-nav { display:flex; align-items:center; gap:8px; } .vt-nav-btn { width:36px; height:36px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  .vt-range { font-size:14px; font-weight:600; color:var(--text); margin-left:6px; white-space:nowrap; }
+  .vt-tw { width:100%; border-collapse:collapse; table-layout:fixed; min-width:720px; }
+  .vt-tw th { text-align:left; font-size:13px; font-weight:600; color:var(--text); padding:12px 14px; background:var(--surface-2); border-bottom:1px solid var(--border); vertical-align:bottom; }
+  .vt-tw th.vt-tw-amh { width:210px; color:var(--text-muted); font-weight:600; }
+  .vt-tw-sub { display:block; font-size:12px; font-weight:400; color:var(--text-muted); margin-top:1px; }
+  .vt-tw td { border-top:1px solid var(--border); padding:12px 14px; vertical-align:top; }
+  .vt-tw tbody tr:first-child td { border-top:0; }
+  .vt-tw-am { background:var(--surface); } .vt-tw-who { display:flex; flex-direction:column; line-height:1.3; } .vt-tw-who b { font-size:14px; font-weight:600; } .vt-tw-who small { font-size:12px; color:var(--text-muted); }
+  .vt-tw-cell { cursor:pointer; min-height:64px; } .vt-tw-cell:hover { background:var(--surface-2); }
+  .vt-tw-today { background:color-mix(in srgb, var(--primary) 6%, var(--surface)); } th.vt-tw-today { background:color-mix(in srgb, var(--primary) 10%, var(--surface-2)); color:var(--primary); box-shadow:none; }
+  .vt-tw-item { font-size:13px; line-height:1.4; margin-bottom:7px; color:var(--text); display:flex; flex-wrap:wrap; align-items:baseline; column-gap:2px; } .vt-tw-item b { font-weight:600; }
+  .vt-tw-act { flex-basis:100%; color:var(--text-muted); font-size:12px; padding-left:11px; }
+  .vt-tw-empty { color:var(--text-faint); font-size:13px; }
+  .vt-bl { display:flex; align-items:center; justify-content:space-between; gap:12px; width:100%; text-align:left; padding:10px 8px; border-radius:6px; border-top:1px solid var(--border); }
+  .vt-bl:first-of-type { border-top:0; } .vt-bl:not(:disabled):hover { background:var(--surface-2); } .vt-bl:disabled { cursor:default; }
+  .vt-bl-main { min-width:0; display:flex; flex-direction:column; line-height:1.35; } .vt-bl-main b { font-size:13.5px; font-weight:600; color:var(--text); } .vt-bl-main small { font-size:12px; color:var(--text-muted); }
+  /* daily cadence */
+  .cad-colhead { font-size:13px; font-weight:600; background:none; padding:6px 4px; border-radius:0; color:var(--text); }
+  .cad-colhead span, .cad-colhead2 span { color:var(--text-muted); font-weight:400; }
+  .cad-colhead2 { font-size:15px; font-weight:600; }
+  .cad-today { box-shadow:none; background:color-mix(in srgb, var(--primary) 6%, var(--surface)); } .cad-colhead.cad-today { color:var(--primary); border-bottom:2px solid var(--primary); }
+  .cad-today-card { box-shadow:inset 0 0 0 1px var(--primary); }
+  .cad-am { background:none; padding:8px 4px; border-radius:6px; } .cad-am:hover { outline:0; background:var(--surface-2); }
+  .cad-name { font-size:14px; font-weight:600; } .cad-big { font-size:22px; font-weight:600; letter-spacing:-0.015em; }
+  .cad-cell { background:var(--surface-2); border-radius:8px; }
+  .cad-row { border-top:1px solid var(--border); padding-top:8px; margin-top:8px; } .cad-head + .cad-row { border-top:0; margin-top:0; }
+  .tk-bar .toolbar-divider { display:none; }
+
+  .tk-filters { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 16px; }
+  .tk-grp { display:flex; flex-wrap:wrap; gap:8px; }
+  .tk-chip { padding:5px 10px; gap:6px; }
+
+  @media (min-width:768px) {
+    header.app-topbar { padding-right:32px; }
+    header.app-topbar #homeBtn { width:168px; white-space:nowrap; }
+    header.app-topbar #homeBtn span { font-size:13px; }
+  }
+
+  .vt-tw td.vt-tw-cell { border:0; border-top:1px solid var(--border); border-radius:0; background:transparent; min-height:0; }
+  .vt-tw tbody tr:first-child td.vt-tw-cell { border-top:0; }
+  .vt-tw td.vt-tw-cell:hover { background:var(--surface-2); }
+  .vt-tw td.vt-tw-today, .vt-tw td.vt-tw-cell.vt-tw-today { box-shadow:none; background:color-mix(in srgb, var(--primary) 6%, var(--surface)); }
+  .vt-tw td.vt-tw-cell.vt-tw-today:hover { background:color-mix(in srgb, var(--primary) 11%, var(--surface)); }
+
+  @media (max-width:640px) { #vtTabs { flex-wrap:nowrap; overflow-x:auto; overflow-y:hidden; scrollbar-width:none; } #vtTabs::-webkit-scrollbar { display:none; } #vtTabs .vt-tabbtn { flex-shrink:0; } }
 </style>
 <link rel="stylesheet" href="{{ url_for('static', filename='css/tailwind.css') }}?v={{ app_version }}">
 </head>
@@ -868,19 +940,19 @@
       <!-- Metric strip -->
       <h1 id="pageH1" class="sr-only">Dashboard Tracker</h1>
       <div id="metricStripWrap" class="px-8 pt-6">
-        <section class="card elev kpi kpi-compact" aria-label="Revenue overview">
-          <div class="kpi-row">
+        <section class="card elev kpi kb" aria-label="Revenue overview">
+          <div class="kb-head">
             <div><h2 id="metricTargetLabel" class="kpi-title">Full-Year 2026 Target</h2><p id="heroAsOf" class="kpi-sub"></p></div>
-            <div class="kpi-figs">
-              <div class="kpi-fig"><p class="kpi-label"><i class="dot" style="background:var(--border-strong)"></i>FY target</p><p id="metricTarget" class="kpi-value">–</p></div>
-              <div class="kpi-fig"><p class="kpi-label"><i class="dot seg-ach"></i>Achieved (YTD)</p><p id="metricAchieved" class="kpi-value">–</p></div>
-              <div class="kpi-fig"><p class="kpi-label"><i class="dot seg-pipe"></i>Pipeline + recurring</p><p id="metricPipeline" class="kpi-value">–</p></div>
-              <div class="kpi-fig"><p class="kpi-label"><i class="dot" style="background:var(--danger)"></i>Remaining gap</p><p id="metricGap" class="kpi-value">–</p></div>
-            </div>
-            <div class="kpi-cov"><span id="coveragePct" class="kpi-cov-pct">–</span><span class="kpi-cov-cap">of target covered</span></div>
+            <div id="heroContext" class="metric-context-row"></div>
+          </div>
+          <div class="kb-grid">
+            <div class="kb-cell"><p class="kpi-label"><i class="dot" style="background:var(--border-strong)"></i>FY target</p><p id="metricTarget" class="kpi-value">–</p></div>
+            <div class="kb-cell"><p class="kpi-label"><i class="dot seg-ach"></i>Achieved (YTD)</p><p id="metricAchieved" class="kpi-value">–</p></div>
+            <div class="kb-cell"><p class="kpi-label"><i class="dot seg-pipe"></i>Pipeline + recurring</p><p id="metricPipeline" class="kpi-value">–</p></div>
+            <div class="kb-cell"><p class="kpi-label"><i class="dot" style="background:var(--danger)"></i>Remaining gap</p><p id="metricGap" class="kpi-value">–</p></div>
+            <div class="kb-cell"><p class="kpi-label">Covered</p><p id="coveragePct" class="kpi-value">–</p></div>
           </div>
           <div id="coverageBar" class="cov-bar" role="img" aria-label="Share of the full-year target already covered"></div>
-          <div id="heroContext" class="metric-context-row"></div>
         </section>
       </div>
 
@@ -917,10 +989,9 @@
           <button type="button" id="tkViewAccts" class="vt-tabbtn" data-tkview="accounts" role="tab">Accounts</button>
         </div>
 
-        <div id="tkFilters" class="tk-filters" aria-label="Filter by stage"></div>
-        <!-- Filter bar: filtering/sorting only, nothing else -->
-        <div class="card elev tracker-toolbar px-4 py-3.5 mb-4">
-          <div class="select-ico mb-3">
+        <!-- Filter bar: search, owner, pillar, sort; then the stage chips -->
+        <div class="tk-bar">
+          <div class="select-ico tk-search">
             <i class="fa-solid fa-magnifying-glass"></i>
             <input id="searchInput" type="text" placeholder="Search opportunity or customer..." class="field-ico py-2.5 pr-3 text-sm w-full">
           </div>
@@ -953,6 +1024,7 @@
             <button id="clearFilters" class="text-sm px-2.5 py-2 rounded-lg" style="color:var(--text-muted)"><i class="fa-solid fa-xmark mr-1"></i>Clear</button>
           </div>
         </div>
+        <div id="tkFilters" class="tk-filters" aria-label="Filter by stage"></div>
 
         <p id="amFocusNote" class="text-xs mb-2" style="display:none;color:var(--primary)"><i class="fa-solid fa-user-check mr-1"></i>Showing <b>your</b> opportunities by default. Change the Account Manager filter to see the whole team.</p>
         <p class="text-xs mb-2" style="color:var(--text-muted)"><i class="fa-solid fa-circle-info mr-1"></i>Change a stage or progress right in the row. Double-click a row for the full detail. <b>Rev 2026</b> is revenue realizable in the remaining H2 2026.</p>
@@ -2176,8 +2248,8 @@ function renderTkFilters(){
   const stages=stageList().slice(); base.forEach(d=>{ if(!stages.includes(d.stage)) stages.push(d.stage); });
   const nBlocked=base.filter(d=>d.is_blocked).length, nStale=base.filter(d=>anIsOpen(d)&&anDaysSince(d)>=AN_STALE_DAYS).length;
   const chip=(label,n,on,attrs,cls)=>`<button type="button" class="tk-chip ${cls||''} ${on?'on':''}" ${attrs} aria-pressed="${on}">${label}<em>${n}</em></button>`;
-  el.innerHTML=chip('All stages',base.length,!cur,'data-st=""')+stages.map(st=>chip(`<span class="stage-dot" style="background:${stageColor(st)}"></span>${escapeHtml(st)}`,base.filter(d=>d.stage===st).length,cur===st,`data-st="${escapeHtml(st)}"`)).join('')
-    +'<span class="tk-sep"></span>'+chip('Has a blocker',nBlocked,TK_QUICK==='blocked','data-q="blocked"','bad')+chip(`Not updated ${AN_STALE_DAYS}+ days`,nStale,TK_QUICK==='stale','data-q="stale"','warn');
+  el.innerHTML='<div class="tk-grp">'+chip('All stages',base.length,!cur,'data-st=""')+stages.map(st=>chip(`<span class="stage-dot" style="background:${stageColor(st)}"></span>${escapeHtml(st)}`,base.filter(d=>d.stage===st).length,cur===st,`data-st="${escapeHtml(st)}"`)).join('')+'</div>'
+    +'<div class="tk-grp">'+chip('Has a blocker',nBlocked,TK_QUICK==='blocked','data-q="blocked"','bad')+chip(`Not updated ${AN_STALE_DAYS}+ days`,nStale,TK_QUICK==='stale','data-q="stale"','warn')+'</div>';
   el.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{ setSelectValue('filterStage',b.dataset.st); loadDeals(); }));
   el.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{ TK_QUICK=TK_QUICK===b.dataset.q?'':b.dataset.q; renderDealsTable(); }));
 }
@@ -2235,7 +2307,7 @@ function dealsTableColumns(){
         });
         return wrap;
       } },
-    { title:"Value", field:"estimated_value", hozAlign:"right", width:136, responsive:2, formatter:(cell)=>{ const d=cell.getRow().getData();
+    { title:"Value", field:"estimated_value", hozAlign:"right", headerHozAlign:"right", width:136, responsive:2, formatter:(cell)=>{ const d=cell.getRow().getData();
         return `<span class="tk-two r"><b>${fmtIDR(d.estimated_value)}</b><small>2026: <span style="color:var(--primary)">${fmtIDR(d.revenue_2026)}</span></small></span>`; } },
     { title:"Timing", field:"target_quarter", width:118, responsive:3, formatter:(cell)=>{ const d=cell.getRow().getData();
         return `<span class="tk-two"><b style="font-weight:500">${escapeHtml(d.target_quarter||'–')}</b><small>${d.expected_po_date?'PO '+escapeHtml(vtDate?vtDate(d.expected_po_date):d.expected_po_date):'no PO date'}</small></span>`; } },
@@ -3498,9 +3570,9 @@ async function vtWeekly(body){
         <div class="flex flex-wrap gap-2 mt-2 text-[12px]" style="color:var(--text-muted)"><span class="vt-chip" style="background:var(--surface-2)">1 · Did I do what I planned?</span><span class="vt-chip" style="background:var(--surface-2)">2 · What will I achieve this week?</span><span class="vt-chip" style="background:var(--surface-2)">3 · What is stopping me, and who do I need?</span></div></div>
         <div class="text-right"><p class="text-lg font-semibold" style="color:var(--text)">Mon 09:00 · 60 min</p><p class="text-xs" style="color:var(--text-muted)">Attendance is mandatory</p></div></div>
       <div class="flex gap-1 mt-4">${seg(5,"5' Open",'#46627f')}${seg(42,"42' Round-robin: Review · Plan · Blocker (7 min per person)",'#0b5cd5')}${seg(8,"8' Discuss",'#0e7490')}${seg(5,"5' Close",'#0f7b4b')}</div></div>
-    <div class="flex flex-wrap items-center gap-2 mb-3"><button type="button" id="wkPrev" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
-      <button type="button" id="wkThis" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">This week</button>
-      <button type="button" id="wkNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
+    <div class="flex flex-wrap items-center gap-2 mb-3"><button type="button" id="wkPrev" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-left"></i></button>
+      <button type="button" id="wkThis" class="btn-secondary">This week</button>
+      <button type="button" id="wkNext" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-right"></i></button>
       <p class="text-sm font-semibold ml-1" style="color:var(--text)">Week of ${wkWeekLabel()}</p><p class="text-xs" style="color:var(--text-faint)">reviewing ${vtDate(B.last_week_start)} onward</p><div class="flex-1"></div>
       <button type="button" id="wkStart" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-play mr-1.5"></i>Start round-robin</button></div>
     <div class="card elev p-4 mb-4"><p class="text-sm font-medium mb-1" style="color:var(--text)">Who is ready <span class="text-xs font-normal" style="color:var(--text-faint)">— everyone ready by Mon 08:45. Click a name to open their sheet.</span></p>
@@ -3651,25 +3723,29 @@ async function vtCadence(body){
       ${t.not_updated?vtChip('not updated','vt-warn'):(vtBeh(t.status)==='done'?'':vtChip(t.status,vtStatusCls(t.status)))}</div></div>`;
   const cell=(amId,key,day)=>{ const l=mine(amId,day); return l.length?l.map(t=>card(t)).join(''):`<p class="cad-empty ${key==='today'?'':'cad-warn'}">${empty[key]}</p>`; };
   const health=a=>`${vtChip(a.on_track+' on track','vt-ok')} ${a.slipping?vtChip(a.slipping+' slipping','vt-warn'):''} ${a.overdue?vtChip(a.overdue+' overdue','vt-bad'):''} ${a.no_plan?vtChip(a.no_plan+' no visit planned','vt-warn'):''} ${a.open_blockers?vtChip(a.open_blockers+' blocker'+(a.open_blockers>1?'s':''),'vt-bad'):''}`;
-  const ctrl=`<div class="flex flex-wrap items-center gap-2 mb-3 vt-nopresent-hide-no">
+  const dayList=tasks.filter(t=>t.task_date===CAD.day);
+  const dDone=dayList.filter(t=>vtBeh(t.status)==='done').length, dPlan=dayList.filter(t=>vtBeh(t.status)==='planned').length;
+  const notLogged=ams.filter(a=>!a.logged_today).length;
+  const cverdict=CAD.mode==='team'?`<div class="card an-verdict cad-verdict" style="margin-top:0;margin-bottom:16px"><p class="an-verdict-text" style="font-size:22px">${dayList.length?`<b>${dDone}</b> done and <b>${dPlan}</b> planned for ${vtLong(CAD.day)}.`:`Nothing logged or planned for ${vtLong(CAD.day)} yet.`} ${CAD.day===D.today&&notLogged?`<b style="color:var(--warning)">${notLogged}</b> of ${ams.length} account manager${notLogged>1?'s have':' has'} not logged today.`:''}</p></div>`:'';
+  const ctrl=cverdict+`<div class="flex flex-wrap items-center gap-2 mb-3 vt-nopresent-hide-no">
       <div class="flex items-center gap-1 card p-1" style="width:fit-content"><button type="button" class="vt-tabbtn ${CAD.mode==='team'?'active':''}" data-cm="team">Whole team</button><button type="button" class="vt-tabbtn ${CAD.mode==='am'?'active':''}" data-cm="am">One by one</button></div>
-      <button type="button" id="cadPrevDay" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+      <button type="button" id="cadPrevDay" class="btn-secondary vt-nav-btn" aria-label="Previous day"><i class="fa-solid fa-angle-left"></i></button>
       <p class="text-sm font-semibold" style="color:var(--text)">${vtLong(CAD.day)}${CAD.day===D.today?' · today':''}</p>
-      <button type="button" id="cadNextDay" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
-      ${CAD.day!==D.today?'<button type="button" id="cadToday" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">Back to today</button>':''}
+      <button type="button" id="cadNextDay" class="btn-secondary vt-nav-btn" aria-label="Next day"><i class="fa-solid fa-angle-right"></i></button>
+      ${CAD.day!==D.today?'<button type="button" id="cadToday" class="btn-secondary">Back to today</button>':''}
       <div class="flex-1"></div>
-      <button type="button" id="cadPresent" class="btn-primary text-sm px-4 py-2 rounded-lg"><i class="fa-solid fa-display mr-1.5"></i>Present full screen</button></div>`;
+      <button type="button" id="cadPresent" class="btn-primary"><i class="fa-solid fa-display mr-1.5"></i>Present full screen</button></div>`;
   let main;
   if(CAD.mode==='team'){
-    main=`<div class="cad-wrap card elev p-3"><div class="cad-head"><div></div>${cols.map(([l,d,k])=>`<div class="cad-colhead ${k==='today'?'cad-today':''}">${l}<span>${vtDate(d)}</span></div>`).join('')}</div>
-      ${ams.map((a,i)=>`<div class="cad-row"><div class="cad-am clickable" data-i="${i}" title="Open ${escapeHtml(a.name)} one by one"><p class="cad-name">${escapeHtml(a.name)}</p><div class="cad-chips">${health(a)}</div></div>
+    main=`<div class="cad-wrap card an-card" style="padding:14px"><div class="cad-head"><div></div>${cols.map(([l,d,k])=>`<div class="cad-colhead ${k==='today'?'cad-today':''}">${l}<span>${vtDate(d)}</span></div>`).join('')}</div>
+      ${ams.map((a,i)=>`<div class="cad-row"><div class="cad-am clickable" data-i="${i}" title="Open ${escapeHtml(a.name)} one by one"><p class="cad-name"><span class="tk-owner">${avHtml(a.name)}${escapeHtml(a.name)}</span></p><div class="cad-chips">${health(a)}</div></div>
         ${cols.map(([l,d,k])=>`<div class="cad-cell ${k==='today'?'cad-today':''}">${cell(a.id,k,d)}</div>`).join('')}</div>`).join('')}</div>`;
   } else {
     const a=ams[CAD.amIdx], p=pri(a.id), b=openB(a.id);
     const stale=tasks.filter(t=>t.am_id===a.id&&t.not_updated).length;
-    main=`<div class="flex flex-wrap items-center gap-3 mb-3"><button type="button" id="cadPrevAm" class="px-3 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+    main=`<div class="flex flex-wrap items-center gap-3 mb-3"><button type="button" id="cadPrevAm" class="btn-secondary vt-nav-btn" aria-label="Previous account manager"><i class="fa-solid fa-angle-left"></i></button>
         <div><p class="cad-big">${escapeHtml(a.name)}</p><div class="cad-chips mt-1">${health(a)} ${a.logged_today?vtChip('logged today','vt-ok'):vtChip('not logged today','vt-warn')} ${stale?vtChip(stale+' planned task'+(stale>1?'s':'')+' not updated','vt-warn'):''}</div></div>
-        <button type="button" id="cadNextAm" class="px-3 py-2 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
+        <button type="button" id="cadNextAm" class="btn-secondary vt-nav-btn" aria-label="Next account manager"><i class="fa-solid fa-angle-right"></i></button>
         <span class="text-xs" style="color:var(--text-faint)">${CAD.amIdx+1} of ${ams.length} · ← → keys to switch</span></div>
       <div class="grid lg:grid-cols-3 gap-4 mb-4">${cols.map(([l,d,k])=>`<div class="card elev p-4 ${k==='today'?'cad-today-card':''}"><p class="cad-colhead2">${l} <span>${vtDate(d)}</span></p><div class="space-y-2 mt-3">${cell(a.id,k,d)}</div></div>`).join('')}</div>
       <div class="grid lg:grid-cols-3 gap-4"><div class="card elev p-4 lg:col-span-2"><p class="cad-colhead2">Priority accounts <span>${p.length}</span></p>
@@ -3717,21 +3793,23 @@ async function vtTeamWeek(body){
   const actBeh=a=>((D.enums.activity_opts.find(x=>x.label===a)||{}).behavior);
   const dot=st=>({done:'var(--success)',planned:'var(--warning)'})[vtBeh(st)]||'var(--text-faint)';
   const by={}; tasks.forEach(t=>((by[t.am_id]=by[t.am_id]||{})[t.task_date]=by[t.am_id][t.task_date]||[]).push(t));
-  const rangeLabel=`${vtDate(days[0])} – ${vtDate(days[6])}`;
   const stat=list=>({done:list.filter(t=>actBeh(t.activity)==='visit'&&vtBeh(t.status)==='done').length, planned:list.filter(t=>actBeh(t.activity)==='visit'&&vtBeh(t.status)==='planned').length, total:list.length});
   const colTotals=cols.map(d=>stat(tasks.filter(t=>t.task_date===d)));
+  const team=stat(tasks), isThisWeek=cols.includes(D.today), past=days[6]<D.today;
+  const idle=D.ams.filter(a=>!(by[a.id]&&Object.keys(by[a.id]).some(d=>cols.includes(d)&&(past||d>=D.today))));
+  const verdict=!tasks.length
+    ? `Nothing is logged or planned for this week yet.`
+    : `<b>${team.done}</b> visit${team.done===1?'':'s'} done${past?'':` and <b>${team.planned}</b> planned`} ${isThisWeek?'so far this week':'in the week'}. ${idle.length&&!past?`<b style="color:var(--warning)">${idle.length}</b> account manager${idle.length>1?'s have':' has'} nothing ${isThisWeek?'planned from today':'planned'}: ${idle.map(a=>escapeHtml(a.name.split(' ')[0])).join(', ')}.`:(!past?'Everyone has something on the calendar.':'')}`;
+  const rangeLabel=`${vtDate(days[0])} to ${vtDate(days[6])}`;
   body.innerHTML=`
-    <div class="flex flex-wrap items-center gap-2 mb-3">
-      <button type="button" id="vtWkPrev" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
-      <button type="button" id="vtWkToday" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">This week</button>
-      <button type="button" id="vtWkNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button>
-      <p class="text-sm font-semibold ml-1" style="color:var(--text)">${rangeLabel}</p><div class="flex-1"></div>
-      <p class="text-xs" style="color:var(--text-faint)"><span class="vt-dot" style="background:var(--success)"></span>done &nbsp;<span class="vt-dot" style="background:var(--warning)"></span>planned &nbsp;click a cell to open that AM's day</p></div>
-    <div class="card elev p-3"><div class="overflow-x-auto"><table class="vt-tw"><thead><tr><th style="min-width:150px">Account manager</th>${cols.map((d,i)=>`<th class="${d===D.today?'vt-tw-today':''}">${vtLong(d)}<div class="vt-tw-sub">${colTotals[i].total?`${colTotals[i].done} visit${colTotals[i].done===1?'':'s'} done · ${colTotals[i].planned} planned`:'&nbsp;'}</div></th>`).join('')}</tr></thead><tbody>
-    ${D.ams.map(a=>{ const mine=by[a.id]||{}, all=Object.values(mine).flat(), s=stat(all);
-      return `<tr><td class="vt-tw-am"><p class="font-medium" style="color:var(--text)">${escapeHtml(a.name)}</p><p class="text-[10px]" style="color:var(--text-muted)">${s.done} visit${s.done===1?'':'s'} done · ${s.planned} planned · ${all.length} task${all.length===1?'':'s'}</p></td>
-      ${cols.map(d=>{ const list=mine[d]||[]; return `<td class="vt-tw-cell ${d===D.today?'vt-tw-today':''}" data-am="${a.id}" data-d="${d}">${list.map(t=>`<div class="vt-tw-item" title="${escapeHtml((t.topic||'')+(t.outcome?' → '+t.outcome:''))}"><span class="vt-dot" style="background:${dot(t.status)}"></span><b>${escapeHtml(vtShort(t.account_name))}</b><span class="vt-tw-act">${escapeHtml(t.activity)}${t.topic?' · '+escapeHtml(t.topic):''}</span>${t.not_updated?' <i class="fa-solid fa-circle-exclamation text-[9px]" style="color:var(--warning)" title="Planned task not updated"></i>':''}</div>`).join('')||'<span class="vt-tw-empty">—</span>'}</td>`; }).join('')}</tr>`; }).join('')}
-    </tbody></table></div></div>`;
+    <div class="card an-verdict" style="margin-top:0"><p class="an-verdict-text" style="font-size:22px">${verdict}</p></div>
+    <section class="an-sec" style="margin-top:24px"><div class="an-sec-head vt-head"><div><h2>Who is doing what this week?</h2><p class="an-answer">Click a cell to open that account manager's day. <span class="vt-dot" style="background:var(--success)"></span>done <span class="vt-dot" style="background:var(--warning)"></span>planned</p></div>
+      <div class="vt-nav"><button type="button" id="vtWkPrev" class="btn-secondary vt-nav-btn" aria-label="Previous week"><i class="fa-solid fa-angle-left"></i></button><button type="button" id="vtWkToday" class="btn-secondary">This week</button><button type="button" id="vtWkNext" class="btn-secondary vt-nav-btn" aria-label="Next week"><i class="fa-solid fa-angle-right"></i></button><span class="vt-range">${rangeLabel}</span></div></div>
+      <div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-tw"><thead><tr><th class="vt-tw-amh">Account manager</th>${cols.map((d,i)=>`<th class="${d===D.today?'vt-tw-today':''}">${vtLong(d)}<span class="vt-tw-sub">${colTotals[i].total?`${colTotals[i].done} done · ${colTotals[i].planned} planned`:'nothing'}</span></th>`).join('')}</tr></thead><tbody>
+      ${D.ams.map(a=>{ const mine=by[a.id]||{}, all=Object.values(mine).flat(), st=stat(all);
+        return `<tr><td class="vt-tw-am"><span class="tk-owner">${avHtml(a.name)}<span class="vt-tw-who"><b>${escapeHtml(a.name)}</b><small>${st.done} visit${st.done===1?'':'s'} done · ${st.planned} planned</small></span></span></td>
+        ${cols.map(d=>{ const list=mine[d]||[]; return `<td class="vt-tw-cell ${d===D.today?'vt-tw-today':''}" data-am="${a.id}" data-d="${d}">${list.map(t=>`<div class="vt-tw-item" title="${escapeHtml((t.topic||'')+(t.outcome?' → '+t.outcome:''))}"><span class="vt-dot" style="background:${dot(t.status)}"></span><b>${escapeHtml(vtShort(t.account_name))}</b><span class="vt-tw-act">${escapeHtml(t.activity)}</span></div>`).join('')||'<span class="vt-tw-empty">–</span>'}</td>`; }).join('')}</tr>`; }).join('')}
+      </tbody></table></div></div></section>`;
   const go=n=>{ const x=new Date(mon); x.setDate(mon.getDate()+7*n); VT.weekStart=vtIso(x); vtTeamWeek(body); };
   document.getElementById('vtWkPrev').addEventListener('click',()=>go(-1));
   document.getElementById('vtWkNext').addEventListener('click',()=>go(1));
@@ -3786,10 +3864,10 @@ function vtCalendar(){
   document.getElementById('vtCal').innerHTML=`
     <div class="grid lg:grid-cols-3 gap-4">
       <div class="card elev p-4 lg:col-span-2">
-        <div class="flex items-center gap-2 mb-3"><button type="button" id="vtPrev" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-left"></i></button>
+        <div class="flex items-center gap-2 mb-3"><button type="button" id="vtPrev" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-left"></i></button>
           <p class="text-sm font-semibold flex-1 text-center" style="color:var(--text)">${title}</p>
-          <button type="button" id="vtToday" class="text-xs px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)">Today</button>
-          <button type="button" id="vtNext" class="px-2.5 py-1 rounded-lg" style="border:1px solid var(--border);color:var(--text)"><i class="fa-solid fa-angle-right"></i></button></div>
+          <button type="button" id="vtToday" class="btn-secondary">Today</button>
+          <button type="button" id="vtNext" class="btn-secondary vt-nav-btn"><i class="fa-solid fa-angle-right"></i></button></div>
         <div class="grid grid-cols-7 gap-1 mb-1">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="text-[10px] text-center font-medium" style="color:var(--text-muted)">${x}</div>`).join('')}</div>
         <div class="grid grid-cols-7 gap-1">${cells.map(k=>{
           if(!k) return '<div></div>';
@@ -3969,16 +4047,36 @@ async function vtLoadOptsCard(){
 
 /* ---------------- Blockers ---------------- */
 async function vtBlockers(body){
-  const d=VT.data, me=d.me;
+  const d=VT.data, me=d.me, today=d.today;
   VT.blockers = await api('/api/visit/blockers');
-  body.innerHTML=`<div class="card elev p-5"><div class="flex items-center gap-3 mb-3"><p class="text-sm font-medium" style="color:var(--text)">Blockers needing escalation</p><div class="flex-1"></div>
-    ${me.can_write?`<button type="button" id="vtAddBlocker" class="btn-primary text-xs px-3 py-1.5 rounded-lg"><i class="fa-solid fa-plus mr-1"></i>Raise blocker</button>`:''}</div>
-    <div class="overflow-x-auto"><table class="vt-table"><thead><tr><th>Date raised</th><th>AM</th><th>Blocker</th><th>Escalate to</th><th>Due date</th><th>Status</th><th>Overdue?</th><th></th></tr></thead><tbody>
-    ${VT.blockers.map(b=>`<tr><td class="whitespace-nowrap">${vtDate(b.date_raised)}</td><td>${escapeHtml(b.am_name)}</td><td>${escapeHtml(b.text)}</td><td>${escapeHtml(b.escalate_to)}</td><td>${vtDate(b.due_date)}</td>
-      <td>${vtChip(b.status,b.status==='Resolved'?'vt-ok':(b.status==='Escalated'?'vt-warn':''))}</td><td>${b.overdue?vtChip('Overdue','vt-bad'):'—'}</td>
-      <td>${vtCanEdit(b.am_id)?`<button type="button" class="vt-b-edit text-xs" data-id="${b.id}" style="color:var(--primary)"><i class="fa-solid fa-pen"></i></button>`:''}</td></tr>`).join('')||'<tr><td colspan="8" style="color:var(--text-faint)">No blockers raised.</td></tr>'}</tbody></table></div></div>`;
+  const open=VT.blockers.filter(b=>b.status!=='Resolved'), done=VT.blockers.filter(b=>b.status==='Resolved');
+  const late=open.filter(b=>b.overdue), esc=open.filter(b=>b.status==='Escalated');
+  const dayDiff=(x,y)=>Math.round((Date.parse(y)-Date.parse(x))/864e5);
+  const dueChip=b=>{ if(!b.due_date) return vtChip('no date','vt-warn'); const n=dayDiff(today,b.due_date);
+    return b.overdue?vtChip(`Overdue ${Math.abs(n)}d`,'vt-bad'):(n<=3?vtChip(n===0?'Due today':`Due in ${n}d`,'vt-warn'):vtChip('Due '+vtDate(b.due_date),'')); };
+  const verdict=!open.length?`No open blockers. ${done.length?`${done.length} resolved so far.`:''}`
+    :`<b>${open.length}</b> open blocker${open.length>1?'s':''}${late.length?`, <b style="color:var(--danger)">${late.length}</b> overdue`:''}.${esc.length?` <b>${esc.length}</b> already escalated.`:''} ${late.length?'Chase the overdue ones before Monday.':'Nothing is past its due date.'}`;
+  const stat=(l,v,h,c)=>`<div class="an-stat"><p class="an-stat-label">${l}</p><p class="an-stat-val" style="color:${c||'var(--text)'}">${v}</p><p class="an-stat-hint">${h}</p></div>`;
+  const groups={}; open.forEach(b=>(groups[b.escalate_to||'Unassigned']=groups[b.escalate_to||'Unassigned']||[]).push(b));
+  const gOrder=Object.entries(groups).sort((a,b)=>b[1].filter(x=>x.overdue).length-a[1].filter(x=>x.overdue).length||b[1].length-a[1].length);
+  const item=b=>`<button type="button" class="vt-bl" data-id="${b.id}" ${vtCanEdit(b.am_id)?'':'disabled'}><span class="vt-bl-main"><b>${escapeHtml(b.text)}</b><small>${escapeHtml(b.am_name)} · raised ${vtDate(b.date_raised)}${b.status==='Escalated'?' · escalated':''}</small></span>${dueChip(b)}</button>`;
+  const queues=gOrder.length?`<div class="an-queues">${gOrder.map(([who,l])=>`<div class="card an-card"><div class="an-queue-head"><span class="an-queue-ico" style="color:var(--primary);background:var(--primary-soft)"><i class="fa-solid fa-user-tie"></i></span><div><p class="an-card-title" style="margin:0">${escapeHtml(who)}</p><p class="an-note" style="margin:0">needs to answer ${l.length} blocker${l.length>1?'s':''}</p></div><span class="vt-chip ${l.some(x=>x.overdue)?'vt-bad':'vt-warn'}">${l.length}</span></div>${l.sort((a,b)=>(a.due_date||'9').localeCompare(b.due_date||'9')).map(item).join('')}</div>`).join('')}</div>`
+    :`<div class="card empty-state"><p class="empty-state-title">Nothing is blocked</p><p class="empty-state-body">When an account manager needs help, they raise a blocker with an owner and a due date and it shows up here.</p></div>`;
+  const showAll=!!VT.blAll, rows=(showAll?VT.blockers:open);
+  body.innerHTML=`<div class="card an-verdict" style="margin-top:0"><p class="an-verdict-text" style="font-size:22px">${verdict}</p>
+      <div class="an-stats four">${stat('Open',open.length,'not resolved yet')}${stat('Overdue',late.length,late.length?'past the due date':'none',late.length?'var(--danger)':'')}${stat('Escalated',esc.length,'with the owner')}${stat('Resolved',done.length,'closed')}</div></div>
+    <section class="an-sec" style="margin-top:24px"><div class="an-sec-head vt-head"><div><h2>Who needs to answer?</h2><p class="an-answer">Open blockers grouped by who they were escalated to, most overdue first.</p></div>
+      ${me.can_write?`<button type="button" id="vtAddBlocker" class="btn-primary"><i class="fa-solid fa-plus mr-1.5"></i>Raise blocker</button>`:''}</div>${queues}</section>
+    <section class="an-sec"><div class="an-sec-head vt-head"><div><h2>All blockers</h2><p class="an-answer">${showAll?'Including resolved.':'Open only.'}</p></div><button type="button" id="vtBlAll" class="btn-secondary">${showAll?'Hide resolved':'Show resolved'}</button></div>
+      <div class="card an-card" style="padding:0;overflow:hidden"><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th style="padding-left:16px">Raised</th><th>Account manager</th><th>Blocker</th><th>Escalate to</th><th>Due</th><th>Status</th><th></th></tr></thead><tbody>
+      ${rows.map(b=>`<tr><td style="padding-left:16px;white-space:nowrap">${vtDate(b.date_raised)}</td><td><span class="tk-owner">${avHtml(b.am_name)}${escapeHtml(b.am_name.split(' ')[0])}</span></td><td style="max-width:360px">${escapeHtml(b.text)}</td><td>${escapeHtml(b.escalate_to)}</td><td>${b.status==='Resolved'?'–':dueChip(b)}</td>
+        <td>${vtChip(b.status,b.status==='Resolved'?'vt-ok':(b.status==='Escalated'?'vt-warn':''))}</td>
+        <td>${vtCanEdit(b.am_id)?`<button type="button" class="vt-b-edit edit-btn" data-id="${b.id}" aria-label="Edit blocker" style="color:var(--primary)"><i class="fa-solid fa-pen text-xs"></i></button>`:''}</td></tr>`).join('')||'<tr><td colspan="7" class="an-empty" style="padding:14px 16px">No blockers to show.</td></tr>'}</tbody></table></div></div></section>`;
   const add=document.getElementById('vtAddBlocker'); if(add) add.addEventListener('click',()=>vtOpenBlocker(null));
-  body.querySelectorAll('.vt-b-edit').forEach(b=>b.addEventListener('click',()=>vtOpenBlocker(VT.blockers.find(x=>String(x.id)===b.dataset.id))));
+  document.getElementById('vtBlAll').addEventListener('click',()=>{ VT.blAll=!VT.blAll; vtBlockers(body); });
+  const edit=id=>vtOpenBlocker(VT.blockers.find(x=>String(x.id)===String(id)));
+  body.querySelectorAll('.vt-b-edit').forEach(b=>b.addEventListener('click',()=>edit(b.dataset.id)));
+  body.querySelectorAll('.vt-bl').forEach(b=>b.addEventListener('click',()=>edit(b.dataset.id)));
 }
 
 /* ---- task modal (edit) ---- */

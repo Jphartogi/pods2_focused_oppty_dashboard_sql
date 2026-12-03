@@ -6,6 +6,13 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.24.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Changed
+- **Tracker aligned on one grid.** The coverage band, page header, tabs, filter bar, stage chips and table all start and end at the same edges. The coverage band is now five equal columns (FY target, achieved, pipeline + recurring, remaining gap, covered) with the bar underneath. Search, owner, pillar and sort sit in one 36px-high row with the stage chips below, split into stage chips on the left and the "Has a blocker" and "Not updated" quick filters on the right. Table headers sit exactly over their columns (they were about 7px left), and the Value header is right-aligned over its numbers. The stray scrollbar next to the tabs is gone. The search box in the top bar now lines up with the page content.
+- **Team week** opens with a verdict ("9 visits done and 4 planned so far this week. 3 account managers have nothing planned from today: ...") and shows the week as a clean table: one row per account manager with avatar and counts, one column per day with done and planned totals, today highlighted.
+- **Daily cadence** opens with a verdict (done and planned for the day, who has not logged), with calmer headings, avatars and consistent buttons. Presentation mode is unchanged.
+- **Blockers** opens with a verdict and four figures (open, overdue, escalated, resolved), then groups open blockers by who has to answer ("PODS Lead needs to answer 3 blockers"), most overdue first, with due-date chips (Overdue 6d, Due in 2d). The full list below can include resolved items. Raise and edit work as before.
+
 ## [2.23.0] - 2026-12-03 (branch: design/impeccable-pass)
 ### Fixed
 - **Phone navigation**: the menu button now opens the navigation as a slide-over below 768px (it did nothing before, so pages were only reachable through search). It closes when you pick a page, tap outside, or press Escape, and reports its open state to screen readers.
