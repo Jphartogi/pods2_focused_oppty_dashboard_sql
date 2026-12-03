@@ -22,3 +22,6 @@ Colored side stripes, gradient text, decorative blur, hero-metric ring, uppercas
 
 ## Analytics briefing
 One scrolling page, not tabs. Order: verdict sentence and five headline figures, coverage bars per account manager, stage strip, timing, attention queues, team table. Each section is titled with the question it answers and carries a one-line computed answer. Bars are HTML/CSS (no chart library); gap is a hatched remainder.
+
+## Tracker, Management, Performance
+Same briefing grammar as Analytics: a verdict sentence first, then sections that each answer one question. Tracker is built for entry: coverage in one line, stage chips with counts, quick filters for blockers and stale deals, two-line rows with inline stage and progress. Management View lists people worst first with a one-line reason. Performance reads forecast against target per account manager before the detail.

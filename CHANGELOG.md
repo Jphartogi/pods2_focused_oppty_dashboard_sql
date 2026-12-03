@@ -6,6 +6,14 @@ MAJOR for breaking changes, MINOR for new backward-compatible features, PATCH
 for fixes. The current version is shown in the app (bottom of the left nav,
 and the sign-in screen) and via `GET /api/version`.
 
+## [2.22.0] - 2026-12-03 (branch: design/impeccable-pass)
+### Changed
+- **Tracker redesigned for fast updating.** A one-line coverage band replaces the large overview panel. Stage is now a row of chips with counts (All, Lead, Prospecting, ...) plus quick filters for deals that **have a blocker** or are **not updated in 14+ days**. The table has two-line rows (opportunity with customer and pillar, owner with avatar, value with the 2026 revenue underneath, target quarter with PO date, and **when the deal was last updated**). Stage and progress still change in the row; 25 rows per page.
+- **Management View redesigned** as a team command centre: a one-sentence verdict, the five figures with a coverage bar, account managers listed worst first (each with a plain explanation of why they are short, e.g. blocked deals or just no pipeline), then blocked deals and action points side by side. Click an account manager to focus on them.
+- **Performance redesigned as a briefing**, like Analytics: a verdict sentence, forecast vs target per account manager, month-by-month target vs actual and forecast, pipeline cover for the gap (3x rule), recurring run-rate with churn and growth, and top revenue accounts with a pipeline check. Upload moved into an Admin panel at the bottom.
+### Fixed
+- "Blocked" no longer appears twice in the Tracker filters (stage and blocker filter are labelled separately).
+
 ## [2.21.0] - 2026-12-03 (branch: design/impeccable-pass)
 ### Changed
 - **Pipeline analytics redesigned as a weekly briefing** (one scrolling page instead of five numbered tabs). It answers four questions in order, each with a one-line answer at the top:

@@ -570,7 +570,7 @@
   .an-card-title { font-size:13.5px; font-weight:600; color:var(--text); margin-bottom:10px; }
   .an-note { font-size:12px; color:var(--text-muted); margin-top:10px; }
   .an-empty { font-size:13px; color:var(--text-faint); padding:10px 0; }
-  .an-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; }
+  .an-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin-top:16px; align-items:start; }
   @media (max-width:900px) { .an-two { grid-template-columns:1fr; } .an-bar { position:static; margin:0 -16px 4px; padding:10px 16px 12px; } }
 
   .an-verdict { padding:24px 28px; margin-top:16px; }
@@ -623,6 +623,58 @@
   .an-queue-ico { width:34px; height:34px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:14px; flex-shrink:0; }
   .an-table th.r, .an-table td.r { text-align:right; font-variant-numeric:tabular-nums; } .an-table td { vertical-align:middle; }
   .an-covcell { display:flex; align-items:center; gap:10px; } .an-covcell .an-mini { max-width:120px; }
+  /* ===================== Tracker, Management, Performance ===================== */
+  /* Compact coverage band (Tracker) */
+  .kpi.kpi-compact { padding:16px 20px; }
+  .kpi-row { display:grid; grid-template-columns:minmax(150px,220px) 1fr auto; align-items:center; gap:12px 24px; }
+  .kpi-figs { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px 20px; }
+  .kpi-fig .kpi-label { font-size:12px; } .kpi-fig .kpi-value { font-size:17px; margin-top:1px; }
+  .kpi-compact .cov-bar { margin-top:14px; } .kpi-compact .metric-context-row { margin-top:12px; padding-top:12px; }
+  @media (max-width:900px) { .kpi-row { grid-template-columns:1fr auto; } .kpi-figs { grid-column:1 / -1; grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+  /* Tracker: stage filter chips + quick filters */
+  .tk-filters { display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:12px; }
+  .tk-chip { display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:500; color:var(--text-muted); background:var(--surface); border:1px solid var(--border-strong); border-radius:6px; padding:5px 11px; }
+  .tk-chip em { font-style:normal; font-size:12px; font-weight:600; color:var(--text-muted); background:var(--surface-3); border-radius:9999px; padding:0 7px; }
+  .tk-chip:hover { border-color:var(--text-faint); color:var(--text); }
+  .tk-chip.on { background:var(--primary-soft); border-color:var(--primary); color:var(--primary); font-weight:600; } .tk-chip.on em { background:var(--surface); color:var(--primary); }
+  .tk-chip.warn.on { background:var(--warning-soft); border-color:var(--warning); color:var(--warning); } .tk-chip.bad.on { background:var(--danger-soft); border-color:var(--danger); color:var(--danger); }
+  @media (max-width:640px) { .tk-filters { flex-wrap:nowrap; overflow-x:auto; padding-bottom:6px; margin-right:-16px; } .tk-chip { white-space:nowrap; flex-shrink:0; } }
+  .tk-sep { width:1px; height:22px; background:var(--border-strong); margin:0 4px; }
+  .tk-name { display:flex; flex-direction:column; min-width:0; line-height:1.3; }
+  .tk-name b { font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .tk-name small, .tk-two small { font-size:12px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .tk-two { display:flex; flex-direction:column; line-height:1.3; } .tk-two.r { align-items:flex-end; } .tk-two b { font-weight:600; color:var(--text); font-variant-numeric:tabular-nums; }
+  .av { width:26px; height:26px; border-radius:9999px; display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; flex-shrink:0; color:var(--text); background:color-mix(in srgb, var(--avc, var(--primary)) 18%, var(--surface)); border:1px solid color-mix(in srgb, var(--avc, var(--primary)) 40%, var(--border)); }
+  .tk-owner { display:flex; align-items:center; gap:8px; font-size:13px; color:var(--text); }
+  .tabulator .tabulator-row .tabulator-cell { padding-top:11px; padding-bottom:11px; }
+
+  /* Management */
+  .mg-grid { display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); gap:16px; margin-top:20px; align-items:start; }
+  @media (max-width:1000px) { .mg-grid { grid-template-columns:1fr; } }
+  .mg-am { display:grid; grid-template-columns:34px minmax(0,1fr) minmax(90px,170px) 84px; align-items:center; gap:14px; width:100%; text-align:left; padding:12px 8px; border-radius:6px; border-top:1px solid var(--border); }
+  .mg-am:first-of-type { border-top:0; } .mg-am:hover { background:var(--surface-2); }
+  .mg-am-main { min-width:0; display:flex; flex-direction:column; line-height:1.35; } .mg-am-main b { font-size:14px; font-weight:600; color:var(--text); } .mg-am-main small { font-size:12.5px; color:var(--text-muted); }
+  .mg-am-pct { text-align:right; } .mg-am-pct b { display:block; font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .mg-am .av { width:34px; height:34px; font-size:12px; }
+  .mg-act { display:grid; grid-template-columns:78px minmax(0,1fr); gap:12px; align-items:start; width:100%; text-align:left; padding:9px 6px; border-radius:6px; border-top:1px solid var(--border); }
+  .mg-act:first-of-type { border-top:0; } .mg-act:hover { background:var(--surface-2); }
+  .mg-date { font-size:12px; font-weight:600; border-radius:6px; padding:3px 0; text-align:center; background:var(--surface-3); color:var(--text-muted); } .mg-date.late { background:var(--danger-soft); color:var(--danger); }
+  .mg-filter { display:inline-flex; align-items:center; gap:8px; font-size:13px; background:var(--primary-soft); color:var(--primary); border-radius:6px; padding:5px 10px; font-weight:600; margin-top:12px; }
+
+  /* Performance */
+  .pf-months { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; align-items:end; height:190px; padding-top:8px; }
+  .pf-m { display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%; min-width:0; }
+  .pf-bars { display:flex; align-items:flex-end; gap:3px; width:100%; flex:1; justify-content:center; }
+  .pf-bars span { display:block; width:42%; max-width:22px; border-radius:3px 3px 0 0; min-height:2px; }
+  .pf-t { background:var(--surface-3); border:1px solid var(--border-strong); border-bottom:0; } .pf-a { background:var(--success); } .pf-f { background:color-mix(in srgb, var(--primary) 55%, var(--surface)); }
+  .pf-m small { font-size:12px; color:var(--text-muted); margin-top:6px; } .pf-m.fc small { color:var(--primary); font-weight:600; }
+  .pf-proj { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin-top:12px; }
+  .pf-proj > div { background:var(--surface-2); border:1px solid var(--border); border-radius:8px; padding:10px 12px; } .pf-proj small { font-size:12px; color:var(--text-muted); display:block; } .pf-proj b { font-size:16px; font-weight:600; font-variant-numeric:tabular-nums; }
+  .pf-delta { display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:10px; align-items:center; padding:8px 6px; border-top:1px solid var(--border); font-size:13px; }
+  .pf-delta:first-of-type { border-top:0; } .pf-delta .n { min-width:0; } .pf-delta .n b { font-weight:600; display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .pf-delta .n small { font-size:12px; color:var(--text-muted); }
+  .pf-delta .v { text-align:right; font-variant-numeric:tabular-nums; color:var(--text-muted); font-size:12.5px; } .pf-delta .d { text-align:right; font-weight:600; font-variant-numeric:tabular-nums; min-width:84px; }
+  .pf-card-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:6px; } .pf-card-head .an-card-title { margin:0; }
+  .pf-snap { font-size:12.5px; color:var(--text-muted); }
 </style>
 </head>
 <body>
@@ -777,16 +829,16 @@
       <!-- Metric strip -->
       <h1 id="pageH1" class="sr-only">Dashboard Tracker</h1>
       <div id="metricStripWrap" class="px-8 pt-6">
-        <section class="card elev kpi" aria-label="Revenue overview">
-          <div class="kpi-top">
+        <section class="card elev kpi kpi-compact" aria-label="Revenue overview">
+          <div class="kpi-row">
             <div><h2 id="metricTargetLabel" class="kpi-title">Full-Year 2026 Target</h2><p id="heroAsOf" class="kpi-sub"></p></div>
+            <div class="kpi-figs">
+              <div class="kpi-fig"><p class="kpi-label"><i class="dot" style="background:var(--border-strong)"></i>FY target</p><p id="metricTarget" class="kpi-value">–</p></div>
+              <div class="kpi-fig"><p class="kpi-label"><i class="dot seg-ach"></i>Achieved (YTD)</p><p id="metricAchieved" class="kpi-value">–</p></div>
+              <div class="kpi-fig"><p class="kpi-label"><i class="dot seg-pipe"></i>Pipeline + recurring</p><p id="metricPipeline" class="kpi-value">–</p></div>
+              <div class="kpi-fig"><p class="kpi-label"><i class="dot" style="background:var(--danger)"></i>Remaining gap</p><p id="metricGap" class="kpi-value">–</p></div>
+            </div>
             <div class="kpi-cov"><span id="coveragePct" class="kpi-cov-pct">–</span><span class="kpi-cov-cap">of target covered</span></div>
-          </div>
-          <div class="kpi-grid">
-            <div class="kpi-cell"><p class="kpi-label"><i class="dot" style="background:var(--border-strong)"></i>FY target</p><p id="metricTarget" class="kpi-value">–</p></div>
-            <div class="kpi-cell"><p class="kpi-label"><i class="dot seg-ach"></i>Achieved (YTD)</p><p id="metricAchieved" class="kpi-value">–</p></div>
-            <div class="kpi-cell"><p class="kpi-label"><i class="dot seg-pipe"></i>2026 pipeline + recurring</p><p id="metricPipeline" class="kpi-value">–</p></div>
-            <div class="kpi-cell"><p class="kpi-label"><i class="dot" style="background:var(--danger)"></i>Remaining gap</p><p id="metricGap" class="kpi-value">–</p></div>
           </div>
           <div id="coverageBar" class="cov-bar" role="img" aria-label="Share of the full-year target already covered"></div>
           <div id="heroContext" class="metric-context-row"></div>
@@ -795,76 +847,14 @@
 
       <!-- ============ MANAGEMENT VIEW ============ -->
       <section id="tab-management" class="tab-panel px-8 py-7">
-        <div class="flex flex-wrap items-end justify-between gap-3 mb-5">
-          <div><p class="page-title">Management View</p><p class="page-sub">Team pipeline, coverage and where attention is needed.</p></div>
-          <div class="flex flex-wrap items-center gap-2.5">
-            <div class="select-ico">
-              <i class="fa-solid fa-user-tie"></i>
-              <select id="mgmtFilterAM" class="field-ico text-sm py-2"><option value="">All Account Managers</option></select>
-            </div>
-            <span class="text-xs" style="color:var(--text-faint)"><i class="fa-solid fa-arrow-pointer mr-1"></i>Double-click any item to open the full opportunity</span>
+        <div class="page-head">
+          <div><p class="page-title">Management View</p><p class="page-sub">Who needs a conversation this week, and what is blocking the team.</p></div>
+          <div class="select-ico">
+            <i class="fa-solid fa-user-tie"></i>
+            <select id="mgmtFilterAM" class="field-ico text-sm py-2" aria-label="Account manager"><option value="">All Account Managers</option></select>
           </div>
         </div>
-
-        <!-- At-a-glance status banner: the one line management needs before digging in -->
-        <div id="mgHeadline" class="card elev exec-banner mb-4"></div>
-
-        <!-- Financial summary -->
-        <div class="mg-kpi-grid mb-4">
-          <div class="metric-tile" style="--tile-accent:var(--text-muted)"><div class="metric-tile-icon"><i class="fa-solid fa-bullseye"></i></div><div class="min-w-0"><p class="metric-tile-label">FY2026 Target</p><p id="mgTarget" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:var(--success)"><div class="metric-tile-icon"><i class="fa-solid fa-circle-check"></i></div><div class="min-w-0"><p class="metric-tile-label">Achieved YTD</p><p id="mgAchieved" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:#0e8aa0"><div class="metric-tile-icon"><i class="fa-solid fa-arrows-rotate"></i></div><div class="min-w-0"><p class="metric-tile-label">Recurring</p><p id="mgRecurring" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:var(--primary)"><div class="metric-tile-icon"><i class="fa-solid fa-layer-group"></i></div><div class="min-w-0"><p class="metric-tile-label">2026 Pipeline</p><p id="mgPipeline" class="metric-tile-value">–</p></div></div>
-          <div class="metric-tile" style="--tile-accent:var(--danger)"><div class="metric-tile-icon"><i class="fa-solid fa-arrow-trend-down"></i></div><div class="min-w-0"><p class="metric-tile-label">Remaining Gap</p><p id="mgGap" class="metric-tile-value">–</p></div></div>
-        </div>
-
-        <!-- One continuous report panel: Blockers / Action points / AM performance read as
-             sections of a single analysis instead of three separate floating cards. -->
-        <p class="section-label mb-2">Deep Dive</p>
-        <div class="card elev exec-detail-panel mb-4">
-          <details class="widget exec-detail-section" id="mgBlockersWidget">
-            <summary class="p-4 flex items-center gap-3">
-              <i class="fa-solid fa-chevron-right chev text-xs" style="color:var(--text-faint)"></i>
-              <div class="section-icon-badge" style="--badge-accent:var(--danger)"><i class="fa-solid fa-triangle-exclamation"></i></div>
-              <span class="text-sm font-medium" style="color:var(--text)">Blockers</span>
-              <span id="mgBlockerSummary" class="text-xs" style="color:var(--text-muted)"></span>
-              <span class="flex-1"></span>
-              <span id="mgBlockerCount" class="chip" style="color:var(--text-muted)">0</span>
-            </summary>
-            <div class="px-4 pb-4"><div id="mgBlockers" class="space-y-2"></div></div>
-          </details>
-
-          <details class="widget exec-detail-section" id="mgActionsWidget">
-            <summary class="p-4 flex items-center gap-3">
-              <i class="fa-solid fa-chevron-right chev text-xs" style="color:var(--text-faint)"></i>
-              <div class="section-icon-badge" style="--badge-accent:var(--primary)"><i class="fa-solid fa-list-check"></i></div>
-              <span class="text-sm font-medium" style="color:var(--text)">Action points</span>
-              <span id="mgActionSummary" class="text-xs" style="color:var(--text-muted)"></span>
-              <span class="flex-1"></span>
-              <span id="mgActionCount" class="chip" style="color:var(--text-muted)">0</span>
-            </summary>
-            <div class="px-4 pb-4"><div id="mgActions" class="space-y-2"></div></div>
-          </details>
-
-          <details class="widget exec-detail-section" id="mgAmPerfWidget" open>
-            <summary class="p-4 flex items-center gap-3">
-              <i class="fa-solid fa-chevron-right chev text-xs" style="color:var(--text-faint)"></i>
-              <div class="section-icon-badge" style="--badge-accent:var(--primary)"><i class="fa-solid fa-user-tie"></i></div>
-              <span class="text-sm font-medium" style="color:var(--text)">Account Manager performance</span>
-              <span id="mgAmPerfSummary" class="text-xs" style="color:var(--text-muted)"></span>
-              <span class="flex-1"></span>
-              <span id="mgAmPerfCount" class="chip" style="color:var(--text-muted)">0</span>
-            </summary>
-            <div class="px-4 pb-4">
-              <div id="mgAmChart" class="mb-4"></div>
-              <div id="mgAmPerf" class="space-y-2 mb-4"></div>
-              <div class="rounded-lg p-3" style="background:var(--surface-2)">
-                <p class="text-xs font-medium mb-2" style="color:var(--text-muted)"><i class="fa-solid fa-lightbulb mr-1.5" style="color:var(--warning)"></i>Insight — why is the gap not covered?</p>
-                <div id="mgGapInsights" class="space-y-1.5"></div>
-              </div>
-            </div>
-          </details>
-        </div>
+        <div id="mgBody"></div>
       </section>
 
       <!-- ============ WEEKLY FOLLOW-UPS (admin + management) ============ -->
@@ -888,6 +878,7 @@
           <button type="button" id="tkViewAccts" class="vt-tabbtn" data-tkview="accounts" role="tab">Accounts</button>
         </div>
 
+        <div id="tkFilters" class="tk-filters" aria-label="Filter by stage"></div>
         <!-- Filter bar: filtering/sorting only, nothing else -->
         <div class="card elev tracker-toolbar px-4 py-3.5 mb-4">
           <div class="select-ico mb-3">
@@ -903,7 +894,7 @@
               <i class="fa-solid fa-layer-group"></i>
               <select id="filterPillar" class="field-ico text-sm py-2"><option value="">All Pillars</option></select>
             </div>
-            <div class="select-ico" style="width:150px">
+            <div class="select-ico" style="width:150px;display:none">
               <i class="fa-solid fa-flag"></i>
               <select id="filterStage" class="field-ico text-sm py-2"><option value="">All Stages</option></select>
             </div>
@@ -1370,17 +1361,13 @@
 
       <!-- ============ PERFORMANCE (actuals from the monthly ACH workbook) ============ -->
       <section id="tab-performance" class="tab-panel px-8 py-7">
-        <div class="card elev px-4 py-3 mb-4 flex flex-wrap items-center gap-2">
-          <span class="text-xs font-medium" style="color:var(--text-muted)"><i class="fa-solid fa-gauge-high mr-1" style="color:var(--primary)"></i>Actual performance</span>
-          <span id="perfSnapshot" class="chip" style="color:var(--text-muted)">no data</span>
-          <select id="perfFilterAM" class="field text-sm px-3 py-1.5"><option value="">All Account Managers</option></select>
-          <div class="flex-1"></div>
-          <button id="perfExportPdfBtn" class="text-sm card px-3 py-1.5" style="color:var(--text)" title="Export the performance summary as a PDF report"><i class="fa-solid fa-file-pdf mr-1.5" style="color:var(--danger)"></i>Export PDF</button>
-          <span id="perfUploadWrap" class="flex items-center gap-2" style="display:none">
-            <input id="perfFile" type="file" accept=".xlsx" class="text-xs" style="color:var(--text-muted)">
-            <input id="perfLabel" type="text" placeholder="Label e.g. Jul 2026" class="field text-xs px-2 py-1" style="width:130px">
-            <button id="perfImportBtn" class="btn-primary text-sm px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-arrow-up mr-1"></i>Upload monthly file</button>
-          </span>
+        <div class="page-head">
+          <div><p class="page-title">Performance</p><p class="page-sub">Actual revenue against target, from the monthly workbook of the performance team.</p></div>
+          <div class="page-actions"><button id="perfExportPdfBtn" class="btn-secondary" title="Export the performance summary as a PDF report"><i class="fa-solid fa-file-pdf mr-1.5" style="color:var(--danger)"></i>Export PDF</button></div>
+        </div>
+        <div class="an-bar">
+          <nav class="an-nav" id="pfNav" aria-label="Sections"><button type="button" data-go="pf-target" class="on">Target</button><button type="button" data-go="pf-cover">Pipeline cover</button><button type="button" data-go="pf-recurring">Recurring</button><button type="button" data-go="pf-accounts">Accounts</button></nav>
+          <div class="an-filters"><span id="perfSnapshot" class="pf-snap">no data</span><select id="perfFilterAM" class="field" aria-label="Account manager"><option value="">All account managers</option></select></div>
         </div>
         <div id="perfEmpty" class="card elev empty-state">
           <svg viewBox="0 0 132 96" fill="none" aria-hidden="true">
@@ -1395,102 +1382,23 @@
           <button id="perfEmptyUpload" type="button" class="btn-primary text-sm px-4 py-2 rounded-lg mt-3" style="display:none"><i class="fa-solid fa-file-arrow-up mr-1.5"></i>Choose workbook</button>
         </div>
 
+        
         <div id="perfBody" style="display:none">
-          <!-- Team scorecard -->
-          <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 mb-4">
-            <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Target FY26</p><p id="pfTarget" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:var(--success)"><p class="stat-label">Actual YTD</p><p id="pfActual" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:#0e8aa0"><p class="stat-label">MRC (rest of yr)</p><p id="pfMrc" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">PO on Hand</p><p id="pfPo" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:var(--primary)"><p class="stat-label">Total Forecast</p><p id="pfForecast" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:var(--danger)"><p class="stat-label">Gap to Target</p><p id="pfGap" class="stat-value tabular">–</p></div>
-            <div class="stat-card" style="--stat-accent:var(--text-muted)"><p class="stat-label">Attainment</p><p id="pfAttain" class="stat-value tabular">–</p></div>
-          </div>
-
-          <!-- Pipeline coverage vs required -->
-          <div class="card elev p-5 mb-4">
-            <div class="flex items-center justify-between mb-1">
-              <p class="text-sm font-medium">Pipeline cover for the gap</p>
-              <span class="text-xs" style="color:var(--text-faint)">conservative rule: 3&times; the gap needs to be in pipeline</span>
-            </div>
-            <p id="pfCoverSummary" class="text-xs mb-3" style="color:var(--text-muted)"></p>
-            <div id="pfCoverBars" class="space-y-2"></div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-1">Monthly target vs actual / forecast</p>
-              <p class="text-xs mb-3" style="color:var(--text-muted)">Solid = booked actuals, hatched = forecast months.</p>
-              <div id="pfMonthlyChart"></div>
-            </div>
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-1">MRC run-rate &amp; forward projection</p>
-              <p class="text-xs mb-3" style="color:var(--text-muted)">Recurring revenue trend, and what the latest month implies for the next quarter and full year assuming no churn.</p>
-              <div id="pfMrcChart"></div>
-              <div id="pfMrcProjection" class="mt-3 grid grid-cols-3 gap-2"></div>
-            </div>
-          </div>
-
-          <!-- Per-AM performance table -->
-          <div class="card elev p-5 mb-4">
-            <p class="text-sm font-medium mb-3">Account Manager performance</p>
-            <div class="overflow-x-auto"><table class="w-full text-sm tabular">
-              <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
-                <th class="text-left py-2">Account Manager</th><th class="text-right py-2">Target FY26</th>
-                <th class="text-right py-2">Actual YTD</th><th class="text-right py-2">% Ach</th>
-                <th class="text-right py-2">Forecast</th><th class="text-right py-2">Gap</th>
-                <th class="text-right py-2">Pipeline</th><th class="text-right py-2">Needed (3&times;)</th>
-                <th class="text-left py-2 w-32">Cover</th>
-              </tr></thead>
-              <tbody id="pfAmBody"></tbody>
-            </table></div>
-          </div>
-
-          <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-4">
-            <!-- Churn watch -->
-            <div class="card elev p-5">
-              <div class="flex items-center justify-between mb-1">
-                <p class="text-sm font-medium"><i class="fa-solid fa-arrow-trend-down mr-1.5" style="color:var(--danger)"></i>Churn watch</p>
-                <select id="pfChurnBasis" class="field text-xs px-2 py-1">
-                  <option value="month">vs previous month</option>
-                  <option value="quarter">vs previous quarter</option>
-                </select>
-              </div>
-              <p id="pfChurnSummary" class="text-xs mb-3" style="color:var(--text-muted)"></p>
-              <div id="pfChurnList" class="space-y-1.5"></div>
-            </div>
-            <!-- Growth -->
-            <div class="card elev p-5">
-              <p class="text-sm font-medium mb-1"><i class="fa-solid fa-arrow-trend-up mr-1.5" style="color:var(--success)"></i>Growing accounts</p>
-              <p class="text-xs mb-3" style="color:var(--text-muted)">Biggest increases on the same basis — worth doubling down on.</p>
-              <div id="pfGrowthList" class="space-y-1.5"></div>
-            </div>
-          </div>
-
-          <!-- Top accounts vs pipeline coverage -->
-          <div class="card elev p-5 mb-4">
-            <div class="flex items-center justify-between mb-1">
-              <p class="text-sm font-medium"><i class="fa-solid fa-crown mr-1.5" style="color:var(--warning)"></i>Top revenue accounts &mdash; do we have pipeline there?</p>
-              <span id="pfTouchSummary" class="text-xs" style="color:var(--text-faint)"></span>
-            </div>
-            <p class="text-xs mb-3" style="color:var(--text-muted)">Your biggest earners cross-checked against opportunities in this dashboard. Accounts with no pipeline are your upsell blind spots.</p>
-            <div class="overflow-x-auto"><table class="w-full text-sm tabular">
-              <thead style="color:var(--text-muted)"><tr class="text-xs uppercase" style="border-bottom:1px solid var(--border)">
-                <th class="text-left py-2">Account</th><th class="text-left py-2">AM</th>
-                <th class="text-right py-2">Revenue YTD</th><th class="text-right py-2">Latest month</th>
-                <th class="text-right py-2">Trend</th><th class="text-left py-2">Pipeline in dashboard</th>
-              </tr></thead>
-              <tbody id="pfTopBody"></tbody>
-            </table></div>
-          </div>
-
-          <!-- Product mix -->
-          <div class="card elev p-5">
-            <p class="text-sm font-medium mb-1">Revenue by product pillar</p>
-            <p class="text-xs mb-3" style="color:var(--text-muted)">Where the recurring base actually comes from (MRC vs one-off).</p>
-            <div id="pfPillarChart"></div>
-          </div>
+          <div id="pfVerdict"></div>
+          <section class="an-sec" id="pf-target" aria-labelledby="pf-target-h"><div class="an-sec-head"><h2 id="pf-target-h">Are we on track to the full-year target?</h2><p class="an-answer" id="pfAns-target"></p></div><div class="card an-card" id="pfPosition"></div><div class="card an-card" style="margin-top:16px"><div class="pf-card-head"><p class="an-card-title">Month by month</p><span class="an-note" style="margin:0" id="pfMonthNote"></span></div><div id="pfMonthly"></div></div></section>
+          <section class="an-sec" id="pf-cover" aria-labelledby="pf-cover-h"><div class="an-sec-head"><h2 id="pf-cover-h">Is there enough pipeline to close the gap?</h2><p class="an-answer" id="pfAns-cover"></p></div><div class="card an-card" id="pfCover"></div></section>
+          <section class="an-sec" id="pf-recurring" aria-labelledby="pf-recurring-h"><div class="an-sec-head"><h2 id="pf-recurring-h">Is the recurring base holding?</h2><p class="an-answer" id="pfAns-recurring"></p></div><div class="an-two"><div class="card an-card"><p class="an-card-title">Recurring revenue (MRC) run-rate</p><div id="pfMrc"></div><div id="pfMrcProjection" class="pf-proj"></div></div>
+            <div class="card an-card"><div class="pf-card-head"><p class="an-card-title">Accounts moving</p><select id="pfChurnBasis" class="field" aria-label="Compare against" style="font-size:13px;padding:4px 10px"><option value="month">vs previous month</option><option value="quarter">vs previous quarter</option></select></div>
+              <p id="pfChurnSummary" class="an-note" style="margin:0 0 6px"></p><p class="an-card-title" style="margin:10px 0 2px;color:var(--danger)">Down</p><div id="pfChurnList"></div><p class="an-card-title" style="margin:14px 0 2px;color:var(--success)">Up</p><div id="pfGrowthList"></div></div></div></section>
+          <section class="an-sec" id="pf-accounts" aria-labelledby="pf-accounts-h"><div class="an-sec-head"><h2 id="pf-accounts-h">Where does the revenue come from?</h2><p class="an-answer" id="pfAns-accounts"></p></div><div class="card an-card" style="padding:0;overflow:hidden"><div class="pf-card-head" style="padding:16px 20px 8px"><p class="an-card-title">Top revenue accounts and whether we have pipeline there</p><span id="pfTouchSummary" class="an-note" style="margin:0"></span></div><div class="overflow-x-auto"><table class="vt-table an-table"><thead><tr><th>Account</th><th>AM</th><th class="r">Revenue YTD</th><th class="r">Latest month</th><th class="r">Trend</th><th>Pipeline in the dashboard</th></tr></thead><tbody id="pfTopBody"></tbody></table></div></div>
+            <div class="card an-card" style="margin-top:16px"><p class="an-card-title">Revenue by product pillar</p><div id="pfPillarChart"></div></div></section>
         </div>
+        <details id="perfAdmin" class="card an-card mt-8" style="display:none"><summary class="clickable text-sm font-semibold" style="color:var(--text)">Admin: upload the monthly workbook</summary>
+          <div class="mt-3"><span id="perfUploadWrap" class="flex items-center gap-2" style="display:none">
+            <input id="perfFile" type="file" accept=".xlsx" class="text-xs" style="color:var(--text-muted)">
+            <input id="perfLabel" type="text" placeholder="Label e.g. Jul 2026" class="field text-xs px-2 py-1" style="width:130px">
+            <button id="perfImportBtn" class="btn-primary text-sm px-3 py-1.5 rounded-lg"><i class="fa-solid fa-file-arrow-up mr-1"></i>Upload monthly file</button>
+          </span></div></details>
       </section>
 
       <!-- ============ CONFIGURATION ============ -->
@@ -1913,6 +1821,7 @@ async function enterApp(){
   document.getElementById('quickSettingsBtn').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('quickConfigBtn').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('perfUploadWrap').style.display = ROLE==='admin' ? '' : 'none';
+  document.getElementById('perfAdmin').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('perfEmptyUpload').style.display = ROLE==='admin' ? '' : 'none';
   document.getElementById('perfEmptyUpload').onclick=()=>document.getElementById('perfFile').click();
   document.getElementById('amTargetsImportWrap').style.display = ROLE==='admin' ? '' : 'none';
@@ -2181,7 +2090,7 @@ document.getElementById('searchInput').addEventListener('input',()=>{ markTracke
 document.getElementById('sortSelect').addEventListener('change',renderDealsTable);
 document.getElementById('clearFilters').addEventListener('click',()=>{
   ['filterAM','filterPillar','filterStage'].forEach(id=>setSelectValue(id,''));
-  document.getElementById('searchInput').value=''; loadDeals();
+  document.getElementById('searchInput').value=''; TK_QUICK=''; loadDeals();
 });
 
 async function loadDeals(){
@@ -2196,10 +2105,30 @@ async function loadDeals(){
   renderDealsTable(); updateMetrics();
 }
 
+let TK_QUICK='';
 function filteredBySearch(){
   const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();
-  if(!q) return DEALS;
-  return DEALS.filter(d=>(d.deal_name+' '+d.customer+' '+d.assigned_am).toLowerCase().includes(q));
+  let rows=DEALS;
+  if(q) rows=rows.filter(d=>(d.deal_name+' '+d.customer+' '+d.assigned_am).toLowerCase().includes(q));
+  if(TK_QUICK==='blocked') rows=rows.filter(d=>d.is_blocked);
+  if(TK_QUICK==='stale') rows=rows.filter(d=>anIsOpen(d)&&anDaysSince(d)>=AN_STALE_DAYS);
+  return rows;
+}
+const avColor=n=>{ let h=0; for(const c of String(n||'')) h=(h*31+c.charCodeAt(0))>>>0; return CHART_COLORS[h%CHART_COLORS.length]; };
+const avInitials=n=>String(n||'?').trim().split(/\s+/).slice(0,2).map(w=>w[0]).join('').toUpperCase();
+const avHtml=n=>`<span class="av" style="--avc:${avColor(n)}" aria-hidden="true">${escapeHtml(avInitials(n))}</span>`;
+function renderTkFilters(){
+  const el=document.getElementById('tkFilters'); if(!el) return;
+  const am=document.getElementById('filterAM').value, pl=document.getElementById('filterPillar').value, cur=document.getElementById('filterStage').value;
+  const q=(document.getElementById('searchInput').value||'').toLowerCase().trim();
+  const base=(ALL_DEALS||[]).filter(d=>(!am||d.assigned_am===am)&&(!pl||d.strategic_pillar===pl)&&(!q||(d.deal_name+' '+d.customer+' '+d.assigned_am).toLowerCase().includes(q)));
+  const stages=stageList().slice(); base.forEach(d=>{ if(!stages.includes(d.stage)) stages.push(d.stage); });
+  const nBlocked=base.filter(d=>d.is_blocked).length, nStale=base.filter(d=>anIsOpen(d)&&anDaysSince(d)>=AN_STALE_DAYS).length;
+  const chip=(label,n,on,attrs,cls)=>`<button type="button" class="tk-chip ${cls||''} ${on?'on':''}" ${attrs} aria-pressed="${on}">${label}<em>${n}</em></button>`;
+  el.innerHTML=chip('All stages',base.length,!cur,'data-st=""')+stages.map(st=>chip(`<span class="stage-dot" style="background:${stageColor(st)}"></span>${escapeHtml(st)}`,base.filter(d=>d.stage===st).length,cur===st,`data-st="${escapeHtml(st)}"`)).join('')
+    +'<span class="tk-sep"></span>'+chip('Has a blocker',nBlocked,TK_QUICK==='blocked','data-q="blocked"','bad')+chip(`Not updated ${AN_STALE_DAYS}+ days`,nStale,TK_QUICK==='stale','data-q="stale"','warn');
+  el.querySelectorAll('[data-st]').forEach(b=>b.addEventListener('click',()=>{ setSelectValue('filterStage',b.dataset.st); loadDeals(); }));
+  el.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{ TK_QUICK=TK_QUICK===b.dataset.q?'':b.dataset.q; renderDealsTable(); }));
 }
 
 function sortRows(rows){
@@ -2219,19 +2148,16 @@ function sortRows(rows){
 let dealsTabulator = null;
 
 function dealsTableColumns(){
+  const ago=d=>{ const n=anDaysSince(d); const stale=anIsOpen(d)&&n>=AN_STALE_DAYS;
+    return `<span class="tk-two"><b style="font-weight:500;color:${stale?'var(--warning)':'var(--text)'}">${n===0?'Today':n===1?'Yesterday':n+' days ago'}</b>${stale?'<small style="color:var(--warning)">needs an update</small>':''}</span>`; };
   return [
     { formatter:"responsiveCollapse", width:30, minWidth:30, hozAlign:"center", resizable:false, headerSort:false },
-    { title:"Opportunity", field:"deal_name", widthGrow:3, minWidth:170, responsive:0, formatter:(cell)=>{
+    { title:"Opportunity", field:"deal_name", widthGrow:4, minWidth:220, responsive:0, formatter:(cell)=>{
         const d=cell.getRow().getData();
-        return escapeHtml(d.deal_name)+(d.is_blocked?' <i class="fa-solid fa-triangle-exclamation ml-1" style="color:var(--danger)"></i>':'');
-      }, cssClass:"font-medium" },
-    { title:"Customer", field:"customer", widthGrow:2, minWidth:130, responsive:1, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
-    { title:"AM", field:"assigned_am", width:96, responsive:0, formatter:(cell)=>`<span class="chip" style="color:var(--text-muted)">${escapeHtml((cell.getValue()||'').split(' ')[0])}</span>` },
-    { title:"Pillar", field:"strategic_pillar", widthGrow:1.4, minWidth:110, responsive:4, formatter:(cell)=>escapeHtml(cell.getValue()||'') },
-    { title:"TCV", field:"estimated_value", hozAlign:"right", width:104, responsive:2, cssClass:"font-medium", formatter:(cell)=>fmtIDR(cell.getValue()) },
-    { title:"Rev 2026", field:"revenue_2026", hozAlign:"right", width:104, responsive:3, cssClass:"font-medium",
-      formatter:(cell)=>`<span style="color:var(--primary)">${fmtIDR(cell.getValue())}</span>` },
-    { title:"Stage", field:"stage", width:150, responsive:1, formatter:(cell)=>{
+        return `<span class="tk-name"><b>${escapeHtml(d.deal_name)}${d.is_blocked?' <i class="fa-solid fa-triangle-exclamation" style="color:var(--danger)" title="Blocked"></i>':''}</b><small>${escapeHtml(d.customer||'')}${d.strategic_pillar?' · '+escapeHtml(d.strategic_pillar):''}</small></span>`;
+      } },
+    { title:"Owner", field:"assigned_am", width:128, responsive:0, formatter:(cell)=>{ const n=cell.getValue()||''; return `<span class="tk-owner">${avHtml(n)}${escapeHtml(n.split(' ')[0])}</span>`; } },
+    { title:"Stage", field:"stage", width:156, responsive:1, formatter:(cell)=>{
         const d=cell.getRow().getData(), s=d.stage;
         if(!canEditDeal(d)) return `<span class="stage-pill" style="--sc:${stageColor(s)}">${escapeHtml(s)}</span>`;
         const sel=document.createElement('select'); sel.className='stage-select'; sel.setAttribute('aria-label','Stage for '+d.deal_name);
@@ -2242,12 +2168,12 @@ function dealsTableColumns(){
         sel.addEventListener('change',()=>moveDealStage(d.id,sel.value));
         return sel;
       } },
-    { title:"Progress", field:"progress", width:128, headerSort:false, responsive:2, formatter:(cell)=>{
+    { title:"Progress", field:"progress", width:150, responsive:2, formatter:(cell)=>{
         const d=cell.getRow().getData();
         const editable=canEditDeal(d);
         const wrap=document.createElement('div'); wrap.className='flex items-center gap-2';
-        wrap.innerHTML=`<input type="range" min="0" max="100" value="${d.progress}" class="progress-slider w-16" ${editable?'':'disabled'}>
-          <span class="text-xs" style="color:var(--text-muted)">${d.progress}%</span>`;
+        wrap.innerHTML=`<input type="range" min="0" max="100" value="${d.progress}" class="progress-slider w-20" aria-label="Progress for ${escapeHtml(d.deal_name)}" ${editable?'':'disabled'}>
+          <span class="text-xs tabular" style="color:var(--text-muted);min-width:32px">${d.progress}%</span>`;
         const slider=wrap.querySelector('input'), label=wrap.querySelector('span');
         wrap.addEventListener('click', e=>e.stopPropagation());
         wrap.addEventListener('dblclick', e=>e.stopPropagation());
@@ -2258,16 +2184,20 @@ function dealsTableColumns(){
         });
         return wrap;
       } },
-    { title:"Qtr", field:"target_quarter", width:84, responsive:5, formatter:(cell)=>`<span class="text-xs" style="color:var(--text-muted)">${escapeHtml(cell.getValue()||'')}</span>` },
-    { title:"", field:"id", width:76, hozAlign:"right", headerSort:false, responsive:0, formatter:(cell)=>{
+    { title:"Value", field:"estimated_value", hozAlign:"right", width:136, responsive:2, formatter:(cell)=>{ const d=cell.getRow().getData();
+        return `<span class="tk-two r"><b>${fmtIDR(d.estimated_value)}</b><small>2026: <span style="color:var(--primary)">${fmtIDR(d.revenue_2026)}</span></small></span>`; } },
+    { title:"Timing", field:"target_quarter", width:118, responsive:3, formatter:(cell)=>{ const d=cell.getRow().getData();
+        return `<span class="tk-two"><b style="font-weight:500">${escapeHtml(d.target_quarter||'–')}</b><small>${d.expected_po_date?'PO '+escapeHtml(vtDate?vtDate(d.expected_po_date):d.expected_po_date):'no PO date'}</small></span>`; } },
+    { title:"Updated", field:"updated_at", width:122, responsive:4, formatter:(cell)=>ago(cell.getRow().getData()) },
+    { title:"", field:"id", width:78, hozAlign:"right", headerSort:false, responsive:0, formatter:(cell)=>{
         const d=cell.getRow().getData();
         const editable=canEditDeal(d);
         const wrap=document.createElement('div'); wrap.className='text-right whitespace-nowrap';
         wrap.addEventListener('click', e=>e.stopPropagation());
         wrap.addEventListener('dblclick', e=>e.stopPropagation());
         if(editable){
-          wrap.innerHTML=`<button class="edit-btn" style="color:var(--primary)"><i class="fa-solid fa-pen text-xs"></i></button>
-            <button class="del-btn ml-3" style="color:var(--danger)"><i class="fa-solid fa-trash text-xs"></i></button>`;
+          wrap.innerHTML=`<button class="edit-btn" style="color:var(--primary)" aria-label="Edit ${escapeHtml(d.deal_name)}"><i class="fa-solid fa-pen text-xs"></i></button>
+            <button class="del-btn" style="color:var(--danger)" aria-label="Delete ${escapeHtml(d.deal_name)}"><i class="fa-solid fa-trash text-xs"></i></button>`;
           wrap.querySelector('.edit-btn').addEventListener('click',()=>openDealModal(d.id));
           wrap.querySelector('.del-btn').addEventListener('click',()=>confirmDeleteDeal(d.id));
         } else {
@@ -2279,6 +2209,7 @@ function dealsTableColumns(){
 }
 
 function renderDealsTable(){
+  renderTkFilters();
   if(TK_VIEW==='accounts'){ renderAccountsView(); return; }
   if(TK_VIEW==='board'){ renderDealBoard(); return; }
   const rows=sortRows(filteredBySearch());
@@ -2289,7 +2220,7 @@ function renderDealsTable(){
       responsiveLayout: "collapse",
       responsiveLayoutCollapseStartOpen: false,
       pagination: true,
-      paginationSize: 10,
+      paginationSize: 25,
       paginationSizeSelector: [10, 25, 50, 100],
       placeholder: "No opportunities match the current filters.",
       columns: dealsTableColumns(),
@@ -2312,6 +2243,7 @@ async function moveDealStage(id,stage){
   catch(err){ showToast(err.message,true); await loadDeals(); }
 }
 function renderDealBoard(){
+  renderTkFilters();
   const el=document.getElementById('dealsBoard');
   const rows=sortRows(filteredBySearch());
   const stages=stageList().slice(); rows.forEach(d=>{ if(!stages.includes(d.stage)) stages.push(d.stage); });
@@ -2703,175 +2635,84 @@ document.getElementById('confirmOkBtn').addEventListener('click',async()=>{ if(c
 /* ================= MANAGEMENT VIEW (admin + management only) ================= */
 document.getElementById('mgmtFilterAM').addEventListener('change',()=>{ renderManagement(); updateMetrics(); });
 function renderManagement(){
+  const body=document.getElementById('mgBody'); if(!body) return;
   const amFilter=document.getElementById('mgmtFilterAM').value;
   const deals=(ALL_DEALS||[]).filter(d=>!amFilter||d.assigned_am===amFilter);
   const today=todayStr();
-
-  // --- Financial summary ---
   const target = amFilter ? (CONFIG.am_targets||{})[amFilter]||0 : CONFIG.target_amount||0;
   const achieved = amFilter ? (CONFIG.am_achievements||{})[amFilter]||0 : CONFIG.current_achievement||0;
   const recurring = amFilter ? (CONFIG.am_recurring||{})[amFilter]||0 : CONFIG.recurring_revenue||0;
-  const pipeline = deals.reduce((s,d)=>s+(d.revenue_2026||0),0);
-  const gap = Math.max(target-(achieved+recurring+pipeline),0);
-  document.getElementById('mgTarget').textContent=fmtIDR(target);
-  document.getElementById('mgAchieved').textContent=fmtIDR(achieved);
-  document.getElementById('mgRecurring').textContent=fmtIDR(recurring);
-  document.getElementById('mgPipeline').textContent=fmtIDR(pipeline);
-  document.getElementById('mgGap').textContent=fmtIDR(gap);
+  const pipeline = deals.filter(d=>d.stage!=='Lead').reduce((s,d)=>s+(d.revenue_2026||0),0);
+  const covered=achieved+recurring+pipeline, gap=Math.max(target-covered,0);
 
-  // --- Blockers ---
   const blocked=deals.filter(d=>d.is_blocked).sort((a,b)=>b.estimated_value-a.estimated_value);
-  document.getElementById('mgBlockerCount').textContent=blocked.length;
   const blockedValue=blocked.reduce((s,d)=>s+d.estimated_value,0);
-  document.getElementById('mgBlockerSummary').innerHTML = blocked.length
-    ? `<span style="color:var(--danger)">${blocked.length} stuck · ${fmtIDR(blockedValue)} at risk</span> — expand to see`
-    : `<span style="color:var(--success)">All clear, nothing blocked</span>`;
-  document.getElementById('mgBlockers').innerHTML=blocked.map(d=>`
-    <div class="mg-row clickable rounded-lg p-3" data-deal="${d.id}" style="background:var(--danger-soft)">
-      <div class="flex items-center gap-2">
-        <span class="text-sm font-medium flex-1" style="color:var(--text)">${escapeHtml(d.deal_name)}</span>
-        <span class="chip" style="color:var(--text-muted)">${escapeHtml((d.assigned_am||'').split(' ')[0])}</span>
-        <span class="text-xs" style="color:var(--text-muted)">${fmtIDR(d.estimated_value)}</span>
-      </div>
-      <p class="text-xs mt-1" style="color:var(--danger)">${escapeHtml(d.blocker_description||'Blocked — no detail given')}</p>
-    </div>`).join('')||`<p class="text-xs" style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>No blockers right now.</p>`;
-
-  // --- Action points: overdue + next 30 days, from each deal's timeline items ---
-  const horizon=new Date(); horizon.setDate(horizon.getDate()+30);
-  const hStr=ymd(horizon);
+  const horizon=new Date(); horizon.setDate(horizon.getDate()+30); const hStr=ymd(horizon);
   const items=[];
-  deals.forEach(d=>{
-    normalizeTimelineItems(d.next_actions).forEach(a=>{ if(a.status==='done'||!a.date) return;
-      if(a.date<=hStr) items.push({due:a.date,label:a.text,deal:d,proof:false}); });
-  });
+  deals.forEach(d=>normalizeTimelineItems(d.next_actions).forEach(a=>{ if(a.status==='done'||!a.date) return; if(a.date<=hStr) items.push({due:a.date,label:a.text,deal:d}); }));
   items.sort((a,b)=>a.due.localeCompare(b.due));
-  document.getElementById('mgActionCount').textContent=items.length;
-  const overdueCount=items.filter(x=>x.due<today).length;
-  document.getElementById('mgActionSummary').innerHTML = items.length
-    ? (overdueCount?`<span style="color:var(--danger)">${overdueCount} overdue</span> · ${items.length-overdueCount} due within 30 days`
-                   :`<span style="color:var(--success)">Nothing overdue</span> · ${items.length} due within 30 days`)
-    : 'No dated actions in the next 30 days';
-  document.getElementById('mgActions').innerHTML=items.slice(0,12).map(x=>{
-    const overdue=x.due<today;
-    return `<div class="mg-row clickable flex items-center gap-2 rounded-lg px-3 py-2" data-deal="${x.deal.id}" style="background:var(--surface-2)">
-      <span class="chip" style="min-width:100px;text-align:center;color:${overdue?'var(--danger)':'var(--text-muted)'};border-color:${overdue?'var(--danger)':'var(--border)'}">${overdue?'⚠ ':''}${x.due}</span>
-      <span class="text-xs flex-1" style="color:var(--text)">${x.proof?'<i class="fa-solid fa-list-check mr-1" style="color:var(--primary)"></i>':''}${escapeHtml(x.label)}</span>
-      <span class="text-xs" style="color:var(--text-muted)">${escapeHtml(x.deal.deal_name)}</span>
-      <span class="chip" style="color:var(--text-muted)">${escapeHtml((x.deal.assigned_am||'').split(' ')[0])}</span>
-    </div>`;
-  }).join('')||`<p class="text-xs" style="color:var(--text-faint)">No dated actions in the next 30 days.</p>`;
-  if(items.length>12) document.getElementById('mgActions').insertAdjacentHTML('beforeend',
-    `<p class="text-xs mt-1" style="color:var(--text-faint)">+${items.length-12} more</p>`);
+  const overdue=items.filter(x=>x.due<today);
 
-  // --- Account Manager performance: target vs covered (achieved + recurring + pipeline),
-  // mirroring the Gap = Target − YTD actual − FY26 recurring − 2026 pipeline rule used on Analytics ---
-  const amList = amFilter ? [amFilter] : AMS.slice();
-  const amPerf = amList.map(am=>{
-    const amDeals = (ALL_DEALS||[]).filter(d=>d.assigned_am===am);
-    const amTarget = (CONFIG.am_targets||{})[am]||0;
-    const amAchieved = (CONFIG.am_achievements||{})[am]||0;
-    const amRecurring = (CONFIG.am_recurring||{})[am]||0;
-    const amPipeline = amDeals.reduce((s,d)=>s+(d.revenue_2026||0),0);
-    const covered = amAchieved+amRecurring+amPipeline;
-    const amGap = Math.max(amTarget-covered,0);
-    const pct = amTarget?Math.round(covered/amTarget*100):null;
-    const amBlocked = amDeals.filter(d=>d.is_blocked);
-    return {am, amTarget, covered, amGap, pct, amBlocked};
+  const amList=amFilter?[amFilter]:AMS.slice();
+  const amPerf=amList.map(am=>{
+    const amDeals=(ALL_DEALS||[]).filter(d=>d.assigned_am===am);
+    const t=(CONFIG.am_targets||{})[am]||0, y=(CONFIG.am_achievements||{})[am]||0, r=(CONFIG.am_recurring||{})[am]||0;
+    const p=amDeals.filter(d=>d.stage!=='Lead').reduce((s,d)=>s+(d.revenue_2026||0),0);
+    const cov=y+r+p;
+    return {am,t,y,r,p,cov,gap:Math.max(t-cov,0),pct:t?Math.round(cov/t*100):null,
+      blocked:amDeals.filter(d=>d.is_blocked), late:overdue.filter(x=>x.deal.assigned_am===am).length};
   });
-  const behind = amPerf.filter(x=>x.pct!==null && x.pct<100);
-  renderMgAmChart(amPerf);
-  document.getElementById('mgAmPerfCount').textContent=amPerf.length;
-  document.getElementById('mgAmPerfSummary').innerHTML = amPerf.length
-    ? (behind.length ? `<span style="color:var(--warning)">${behind.length}/${amPerf.length} behind target</span>` : `<span style="color:var(--success)">Everyone covering their target</span>`)
-    : 'No Account Managers';
-  document.getElementById('mgAmPerf').innerHTML = amPerf.map(x=>{
-    if(x.pct===null) return `<div class="rounded-lg p-3" style="background:var(--surface-2)">
-      <span class="text-sm font-medium" style="color:var(--text)">${escapeHtml(x.am)}</span>
-      <span class="chip ml-2" style="color:var(--text-muted)">No target set</span>
-    </div>`;
-    const color=x.pct>=100?'var(--success)':x.pct>=60?'var(--warning)':'var(--danger)';
-    const badge=x.pct>=100?`<span class="chip" style="color:var(--success)">On target</span>`
-      :x.pct>=60?`<span class="chip" style="color:var(--warning)"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Behind target</span>`
-      :`<span class="chip" style="color:var(--danger)"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Significantly behind</span>`;
-    return `<div class="rounded-lg p-3" style="background:var(--surface-2)">
-      <div class="flex items-center gap-2 mb-1.5">
-        <span class="text-sm font-medium flex-1" style="color:var(--text)">${escapeHtml(x.am)}</span>
-        ${badge}
-        <span class="text-xs" style="color:var(--text-muted)">${fmtIDR(x.covered)} / ${fmtIDR(x.amTarget)}</span>
-      </div>
-      <div class="w-full rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${Math.min(x.pct,100)}%;background:${color}"></div></div>
-      <div class="flex items-center gap-3 mt-1 text-xs" style="color:var(--text-muted)">
-        <span>Attainment ${x.pct}%</span><span>Gap ${fmtIDR(x.amGap)}</span>
-        ${x.amBlocked.length?`<span style="color:var(--danger)">${x.amBlocked.length} blocked deal(s)</span>`:''}
-      </div>
-    </div>`;
-  }).join('')||`<p class="text-xs" style="color:var(--text-faint)">No Account Managers to show.</p>`;
+  const withT=amPerf.filter(x=>x.pct!==null), behind=withT.filter(x=>x.pct<100);
 
-  // --- Insight: for AMs short of target, is a blocker plausibly contributing? ---
-  const shortfalls=amPerf.filter(x=>x.amGap>0).sort((a,b)=>b.amGap-a.amGap).slice(0,8);
-  document.getElementById('mgGapInsights').innerHTML = shortfalls.length ? shortfalls.map(x=>{
-    if(x.amBlocked.length){
-      const bv=x.amBlocked.reduce((s,d)=>s+d.estimated_value,0);
-      return `<p class="text-xs" style="color:var(--text-muted)"><b style="color:var(--text)">${escapeHtml(x.am)}</b> is ${fmtIDR(x.amGap)} short of target —
-        <span style="color:var(--danger)">${x.amBlocked.length} blocked deal(s) worth ${fmtIDR(bv)}</span> may be contributing. See Blockers above.</p>`;
-    }
-    return `<p class="text-xs" style="color:var(--text-muted)"><b style="color:var(--text)">${escapeHtml(x.am)}</b> is ${fmtIDR(x.amGap)} short of target —
-      no blockers on file for them, so the gap likely needs more pipeline generation rather than escalation.</p>`;
-  }).join('') : `<p class="text-xs" style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>No gaps to explain — every AM with a target is covering it.</p>`;
+  const parts=[];
+  if(withT.length) parts.push(behind.length?`<b>${behind.length} of ${withT.length}</b> account manager${withT.length>1?'s are':' is'} behind target`:`Every account manager with a target is covered`);
+  if(blocked.length) parts.push(`<b style="color:var(--danger)">${blocked.length} deal${blocked.length>1?'s':''}</b> worth ${fmtIDR(blockedValue)} ${blocked.length>1?'are':'is'} blocked`);
+  if(overdue.length) parts.push(`<b style="color:var(--danger)">${overdue.length} action${overdue.length>1?'s are':' is'}</b> overdue`);
+  const allClear=!blocked.length&&!overdue.length&&!behind.length;
+  const verdict=allClear?`All clear. Nothing is blocked or overdue${withT.length?', and every account manager with a target is covered':''}.`
+    :parts.join(', ').replace(/, ([^,]*)$/,' and $1')+'.';
+  const stat=(l,v,h)=>`<div class="an-stat"><p class="an-stat-label">${l}</p><p class="an-stat-val">${v}</p><p class="an-stat-hint">${h}</p></div>`;
+  const pctOf=v=>target>0?Math.min(100,v/target*100):0;
+  const head=`<div class="card an-verdict" style="margin-top:0">
+    <p class="an-verdict-text">${verdict}</p>
+    ${amFilter?`<span class="mg-filter"><i class="fa-solid fa-user"></i>Showing ${escapeHtml(amFilter)}<button type="button" id="mgClear" style="text-decoration:underline;font-weight:500">Show the whole team</button></span>`:''}
+    <div class="an-stats">
+      ${stat('FY target',fmtIDR(target),amFilter?'for this account manager':'full year 2026')}
+      ${stat('Achieved YTD',fmtIDR(achieved),target?anPct(achieved,target)+'% of target':'')}
+      ${stat('Recurring',fmtIDR(recurring),'expected this year')}
+      ${stat('2026 pipeline',fmtIDR(pipeline),'leads not counted')}
+      ${stat('Still to find',fmtIDR(gap),target?(gap>0?(100-anPct(covered,target))+'% of target':'fully covered'):'')}
+    </div>
+    <div class="cov-bar" role="img" aria-label="Coverage of the target"><span class="cov-seg seg-ach" style="width:${pctOf(achieved)}%"></span><span class="cov-seg seg-rec" style="width:${pctOf(recurring)}%"></span><span class="cov-seg seg-pipe" style="width:${pctOf(pipeline)}%"></span></div></div>`;
 
-  // --- Headline: one line telling management whether to dig in ---
-  const attention=[];
-  if(blocked.length) attention.push(`<b style="color:var(--danger)">${blocked.length} blocker(s)</b> holding ${fmtIDR(blockedValue)}`);
-  if(overdueCount) attention.push(`<b style="color:var(--danger)">${overdueCount} overdue action(s)</b>`);
-  if(behind.length) attention.push(`<b style="color:var(--warning)">${behind.length} AM(s)</b> behind target`);
-  const mgHeadlineEl=document.getElementById('mgHeadline');
-  mgHeadlineEl.style.setProperty('--banner-accent', attention.length ? 'var(--danger)' : 'var(--success)');
-  mgHeadlineEl.innerHTML = attention.length
-    ? `<div class="exec-banner-icon"><i class="fa-solid fa-circle-exclamation"></i></div>
-       <div><p class="exec-banner-title">Needs your attention</p>
-       <p class="exec-banner-sub">${attention.join(' &nbsp;·&nbsp; ')}. Expand a section below for the detail.</p></div>`
-    : `<div class="exec-banner-icon"><i class="fa-solid fa-circle-check"></i></div>
-       <div><p class="exec-banner-title">All clear</p>
-       <p class="exec-banner-sub">No blockers, nothing overdue, and every AM with a target is covering it. Gap to target ${fmtIDR(gap)}.</p></div>`;
-
-  document.querySelectorAll('#tab-management .mg-row').forEach(r=>{
-    r.addEventListener('dblclick',()=>openDetail(parseInt(r.dataset.deal)));
-    r.addEventListener('click',()=>openDetail(parseInt(r.dataset.deal)));
-  });
-}
-
-// Ranked attainment-% bar, RAG-colored - the "one chart that tells the story"
-// ahead of the per-AM detail rows, the way a consulting deck leads with the visual.
-function renderMgAmChart(amPerf){
-  const containerId='mgAmChart';
-  const el=document.getElementById(containerId);
-  const ranked=amPerf.filter(x=>x.pct!==null).sort((a,b)=>b.pct-a.pct);
-  destroyChart(containerId);
-  if(!ranked.length){ el.innerHTML=`<p class="text-xs py-6 text-center" style="color:var(--text-faint)">No Account Manager targets on file yet.</p>`; return; }
-  el.style.height=(ranked.length*34+30)+'px';
-  const canvas=ensureCanvas(containerId);
-  const tc=cssVar('--chart-text'), grid=cssVar('--chart-grid');
-  const colorFor=p=>p>=100?cssVar('--success'):p>=60?cssVar('--warning'):cssVar('--danger');
-  CHART_INSTANCES[containerId] = new Chart(canvas, {
-    type:'bar',
-    data:{ labels: ranked.map(x=>x.am), datasets:[{ data: ranked.map(x=>x.pct),
-      backgroundColor: ranked.map(x=>colorFor(x.pct)), borderRadius:5, barThickness:16 }]},
-    options:{
-      indexAxis:'y', responsive:true, maintainAspectRatio:false,
-      plugins:{ legend:{display:false}, tooltip:{callbacks:{label:(ctx)=>`${ctx.parsed.x}% of target`}} },
-      scales:{
-        x:{ ticks:{color:tc, font:{size:9}, callback:(v)=>v+'%'}, grid:{color:grid} },
-        y:{ ticks:{color:tc, font:{size:10}}, grid:{display:false} }
-      },
-      onHover:(evt, els)=>{ evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; },
-      onClick:(evt, elements)=>{
-        if(!elements.length) return;
-        const sel=document.getElementById('mgmtFilterAM');
-        sel.value=ranked[elements[0].index].am;
-        sel.dispatchEvent(new Event('change'));
-      }
-    }
-  });
+  const sorted=amPerf.slice().sort((a,b)=>(a.pct===null?999:a.pct)-(b.pct===null?999:b.pct));
+  const amRow=x=>{
+    const st=anStatus(x.pct||0,x.pct!==null), w=v=>x.t>0?Math.min(100,v/x.t*100):0;
+    const bv=x.blocked.reduce((s,d)=>s+d.estimated_value,0);
+    const bits=[];
+    if(x.pct===null) bits.push('No target set');
+    else if(x.gap>0) bits.push(`${fmtIDR(x.gap)} short`+(x.blocked.length?` · ${x.blocked.length} blocked (${fmtIDR(bv)})`:' · no blockers, needs more pipeline'));
+    else bits.push('Covered');
+    if(x.late) bits.push(`${x.late} overdue`);
+    return `<button type="button" class="mg-am" data-am="${escapeHtml(x.am)}" aria-label="Open ${escapeHtml(x.am)}">${avHtml(x.am)}
+      <span class="mg-am-main"><b>${escapeHtml(x.am)}</b><small>${bits.join(' · ')}</small></span>
+      <span class="an-cov-bar" style="height:10px"><span class="seg-ach" style="width:${w(x.y)}%"></span><span class="seg-rec" style="width:${w(x.r)}%"></span><span class="seg-pipe" style="width:${w(x.p)}%"></span></span>
+      <span class="mg-am-pct"><b>${x.pct===null?'–':x.pct+'%'}</b><span class="vt-chip ${st.cls}">${st.label}</span></span></button>`;
+  };
+  const blockedCard=`<div class="card an-card"><div class="an-queue-head"><span class="an-queue-ico" style="color:var(--danger);background:var(--danger-soft)"><i class="fa-solid fa-ban"></i></span><div><p class="an-card-title" style="margin:0">Blocked deals</p><p class="an-note" style="margin:0">${blocked.length?fmtIDR(blockedValue)+' at risk':'Nothing blocked'}</p></div><span class="vt-chip ${blocked.length?'vt-bad':'vt-ok'}">${blocked.length}</span></div>
+    ${blocked.slice(0,6).map(d=>`<button type="button" class="an-deal an-deal-s" data-deal="${d.id}"><span class="an-deal-main"><b>${escapeHtml(d.deal_name)}</b><small>${anAmShort(d.assigned_am)} · ${escapeHtml((d.blocker_description||'Blocked, no detail given').slice(0,70))}</small></span><span class="an-deal-side"><b>${fmtIDR(d.estimated_value)}</b></span></button>`).join('')}
+    ${blocked.length>6?`<p class="an-note">+ ${blocked.length-6} more in the Tracker.</p>`:''}</div>`;
+  const actCard=`<div class="card an-card"><div class="an-queue-head"><span class="an-queue-ico" style="color:var(--primary);background:var(--primary-soft)"><i class="fa-solid fa-list-check"></i></span><div><p class="an-card-title" style="margin:0">Action points</p><p class="an-note" style="margin:0">${items.length?(overdue.length?`${overdue.length} overdue, ${items.length-overdue.length} due within 30 days`:`${items.length} due within 30 days`):'Nothing dated in the next 30 days'}</p></div><span class="vt-chip ${overdue.length?'vt-bad':'vt-ok'}">${items.length}</span></div>
+    ${items.slice(0,8).map(x=>`<button type="button" class="mg-act" data-deal="${x.deal.id}"><span class="mg-date ${x.due<today?'late':''}">${escapeHtml(vtDate?vtDate(x.due):x.due)}</span><span class="an-deal-main"><b>${escapeHtml(x.label)}</b><small>${escapeHtml(x.deal.deal_name)} · ${anAmShort(x.deal.assigned_am)}</small></span></button>`).join('')}
+    ${items.length>8?`<p class="an-note">+ ${items.length-8} more.</p>`:''}</div>`;
+  body.innerHTML=head+`<div class="mg-grid">
+      <div class="card an-card"><p class="an-card-title">${amFilter?'Account manager':'Account managers, worst first'}</p>
+        <div class="an-legend"><span><i class="seg-ach"></i>Achieved</span><span><i class="seg-rec"></i>Recurring</span><span><i class="seg-pipe"></i>2026 pipeline</span></div>
+        ${sorted.map(amRow).join('')||'<p class="an-empty">No account managers</p>'}</div>
+      <div class="space-y-4">${blockedCard}${actCard}</div></div>`;
+  body.querySelectorAll('[data-deal]').forEach(b=>b.addEventListener('click',()=>openDetail(parseInt(b.dataset.deal))));
+  body.querySelectorAll('.mg-am').forEach(b=>b.addEventListener('click',()=>{ const sel=document.getElementById('mgmtFilterAM'); sel.value=b.dataset.am; sel.dispatchEvent(new Event('change')); }));
+  const clr=document.getElementById('mgClear'); if(clr) clr.addEventListener('click',()=>{ const sel=document.getElementById('mgmtFilterAM'); sel.value=''; sel.dispatchEvent(new Event('change')); });
 }
 
 /* ================= PERFORMANCE (monthly ACH workbook) ================= */
@@ -2969,87 +2810,74 @@ function monthKeys(){
 }
 
 function renderPerformance(){
-  const body=document.getElementById('perfBody'), empty=document.getElementById('perfEmpty');
-  if(!PERF||!PERF.available){ body.style.display='none'; empty.style.display=''; document.getElementById('perfSnapshot').textContent='no data'; return; }
-  empty.style.display='none'; body.style.display='';
-  document.getElementById('perfSnapshot').textContent=`${PERF.label||'snapshot'} · uploaded ${(PERF.uploaded_at||'').split(' ')[0]}`;
-
-  // AM filter options come from the snapshot itself
+  const body=document.getElementById('perfBody'), empty=document.getElementById('perfEmpty'), nav=document.getElementById('pfNav');
+  if(!PERF||!PERF.available){ body.style.display='none'; empty.style.display=''; nav.style.display='none'; document.getElementById('perfSnapshot').textContent='No snapshot yet'; return; }
+  empty.style.display='none'; body.style.display=''; nav.style.display='';
+  document.getElementById('perfSnapshot').textContent=`${PERF.label||'Snapshot'}, uploaded ${(PERF.uploaded_at||'').split(' ')[0]}`;
   const sel=document.getElementById('perfFilterAM'), keep=sel.value;
-  sel.innerHTML='<option value="">All Account Managers</option>'+PERF.am_summary.map(a=>`<option>${escapeHtml(a.am)}</option>`).join('');
+  sel.innerHTML='<option value="">All account managers</option>'+PERF.am_summary.map(a=>`<option>${escapeHtml(a.am)}</option>`).join('');
   sel.value=keep;
 
   const rows=perfAMRows();
   const sum=k=>rows.reduce((s,a)=>s+perfNum(a[k]),0);
-  const target=sum('target_fy'), actual=sum('actual_ytd'), mrc=sum('mrc_rest'),
-        po=sum('po_hand'), forecast=sum('forecast_fy'), gap=sum('gap'),
-        need=sum('conservative_pipeline'), pipe=sum('current_pipeline');
-  const attain=target?actual/target*100:0;
-  document.getElementById('pfTarget').textContent=fmtIDR(target);
-  document.getElementById('pfActual').textContent=fmtIDR(actual);
-  document.getElementById('pfMrc').textContent=fmtIDR(mrc);
-  document.getElementById('pfPo').textContent=fmtIDR(po);
-  document.getElementById('pfForecast').textContent=fmtIDR(forecast);
-  document.getElementById('pfGap').textContent=fmtIDR(gap);
-  const at=document.getElementById('pfAttain');
-  at.textContent=attain.toFixed(1)+'%';
-  at.style.color=attain>=60?'var(--success)':attain>=30?'var(--warning)':'var(--danger)';
+  const target=sum('target_fy'), actual=sum('actual_ytd'), mrc=sum('mrc_rest'), po=sum('po_hand'), forecast=sum('forecast_fy'), gap=sum('gap'), need=sum('conservative_pipeline'), pipe=sum('current_pipeline');
+  const attain=anPct(actual,target), fPct=anPct(forecast,target);
+  const tone=fPct>=100?'var(--success)':fPct>=70?'var(--warning)':'var(--danger)';
+  const stat=(l,v,h)=>`<div class="an-stat"><p class="an-stat-label">${l}</p><p class="an-stat-val">${v}</p><p class="an-stat-hint">${h}</p></div>`;
+  document.getElementById('pfVerdict').innerHTML=`<div class="card an-verdict" style="margin-top:16px">
+    <p class="an-verdict-text"><b style="color:${tone}">${attain}%</b> of the full-year target is booked (${fmtIDR(actual)} of ${fmtIDR(target)}). The forecast reaches <b style="color:${tone}">${fPct}%</b>${gap>0?`, leaving <b>${fmtIDR(gap)}</b> to find.`:', so the target is covered.'}</p>
+    <div class="an-stats">${stat('Actual YTD',fmtIDR(actual),attain+'% of target')}${stat('Recurring (MRC)',fmtIDR(mrc),'rest of the year')}${stat('PO on hand',fmtIDR(po),'rest of the year')}${stat('Total forecast',fmtIDR(forecast),fPct+'% of target')}${stat('Gap to target',fmtIDR(gap),gap>0?'still to find':'covered')}</div></div>`;
 
-  // ---- pipeline cover ----
-  const coverPct=need?Math.min(pipe/need*100,100):0;
-  document.getElementById('pfCoverSummary').innerHTML=
-    `Gap of <b>${fmtIDR(gap)}</b> needs <b>${fmtIDR(need)}</b> of pipeline (3&times;). Current pipeline <b>${fmtIDR(pipe)}</b> — ` +
-    (pipe>=need?`<b style="color:var(--success)">covered</b>.`
-              :`<b style="color:var(--danger)">short by ${fmtIDR(need-pipe)}</b>.`);
-  document.getElementById('pfCoverBars').innerHTML=rows.map(a=>{
-    const n=perfNum(a.conservative_pipeline), p=perfNum(a.current_pipeline);
-    const pct=n?Math.min(p/n*100,100):0;
-    const color=pct>=100?'var(--success)':pct>=50?'var(--warning)':'var(--danger)';
-    return `<div class="flex items-center gap-3">
-      <span class="text-xs" style="color:var(--text);width:150px">${escapeHtml(a.am)}</span>
-      <div class="flex-1 rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${pct}%;background:${color}"></div></div>
-      <span class="text-xs tabular" style="color:var(--text-muted);width:190px;text-align:right">${fmtIDR(p)} / ${fmtIDR(n)} <b style="color:${color}">${n?Math.round(p/n*100):0}%</b></span>
-    </div>`;
-  }).join('');
+  // position per AM
+  const prow=(name,t,ac,m,p,g,total)=>{
+    const f=ac+m+p, pct=anPct(f,t), st=anStatus(pct,t>0), w=v=>t>0?Math.min(100,v/t*100):0;
+    return `<div class="an-cov-row${total?' an-cov-total':''}"><div class="an-cov-name">${total?'Team':escapeHtml(name)}</div>
+      <div class="an-cov-bar" role="img" aria-label="${escapeHtml(name)} forecast ${pct}% of target"><span class="seg-ach" style="width:${w(ac)}%" title="Actual YTD: ${fmtIDR(ac)}"></span><span class="seg-rec" style="width:${w(m)}%" title="MRC: ${fmtIDR(m)}"></span><span class="seg-pipe" style="width:${w(p)}%" title="PO on hand: ${fmtIDR(p)}"></span></div>
+      <div class="an-cov-num"><b>${t>0?pct+'%':'–'}</b><span>forecast of ${fmtIDR(t)}</span></div>
+      <div class="an-cov-gap">${t>0?(g>0?`<span style="color:${st.color}">${fmtIDR(g)}</span> to find`:'<span style="color:var(--success)">Covered</span>'):''}</div>
+      <div class="an-cov-st"><span class="vt-chip ${st.cls}">${st.label}</span></div></div>`;
+  };
+  const sortedR=rows.slice().sort((a,b)=>anPct(perfNum(a.actual_ytd)+perfNum(a.mrc_rest)+perfNum(a.po_hand),perfNum(a.target_fy))-anPct(perfNum(b.actual_ytd)+perfNum(b.mrc_rest)+perfNum(b.po_hand),perfNum(b.target_fy)));
+  document.getElementById('pfPosition').innerHTML=`<div class="an-legend"><span><i class="seg-ach"></i>Actual YTD</span><span><i class="seg-rec"></i>Recurring (MRC)</span><span><i class="seg-pipe"></i>PO on hand</span><span><i class="an-gapdot"></i>Still to find</span></div>`
+    +prow('Team',target,actual,mrc,po,gap,true)+sortedR.map(a=>prow(a.am,perfNum(a.target_fy),perfNum(a.actual_ytd),perfNum(a.mrc_rest),perfNum(a.po_hand),perfNum(a.gap),false)).join('');
+  const behind=rows.filter(a=>perfNum(a.target_fy)>0&&perfNum(a.gap)>0).length;
+  document.getElementById('pfAns-target').textContent=rows.length?`${behind} of ${rows.length} account managers have a gap. Worst first.`:'No account managers in this snapshot.';
 
-  // ---- monthly target vs actual/forecast ----
-  const months=MONTH_NAMES.map((m,i)=>{
-    let t=0,v=0,fc=false;
-    rows.forEach(a=>{ const mm=(a.monthly||[])[i]; if(mm){ t+=perfNum(mm.target); v+=perfNum(mm.value); fc=fc||mm.is_forecast; } });
-    return {month:m,target:t,value:v,is_forecast:fc};
-  });
-  document.getElementById('pfMonthlyChart').innerHTML=monthlyChart(months);
+  // monthly
+  const months=MONTH_NAMES.map((m,i)=>{ let t=0,v=0,fc=false; rows.forEach(a=>{ const mm=(a.monthly||[])[i]; if(mm){ t+=perfNum(mm.target); v+=perfNum(mm.value); fc=fc||mm.is_forecast; } }); return {month:m,target:t,value:v,is_forecast:fc}; });
+  const mmax=Math.max(1,...months.map(d=>Math.max(d.target,d.value)));
+  document.getElementById('pfMonthNote').textContent=`Tallest bar: ${fmtIDR(mmax)}`;
+  document.getElementById('pfMonthly').innerHTML=`<div class="an-legend"><span><i style="background:var(--surface-3);border:1px solid var(--border-strong)"></i>Target</span><span><i class="seg-ach"></i>Actual</span><span><i class="seg-rec"></i>Forecast</span></div>
+    <div class="pf-months">${months.map(d=>`<div class="pf-m ${d.is_forecast?'fc':''}"><div class="pf-bars"><span class="pf-t" style="height:${d.target/mmax*100}%" title="${d.month} target ${fmtIDR(d.target)}"></span><span class="${d.is_forecast?'pf-f':'pf-a'}" style="height:${d.value/mmax*100}%" title="${d.month} ${d.is_forecast?'forecast':'actual'} ${fmtIDR(d.value)}"></span></div><small>${d.month}</small></div>`).join('')}</div>`;
 
-  // ---- MRC trend + projection ----
+  // cover
+  const cRows=rows.slice().sort((a,b)=>anPct(perfNum(a.current_pipeline),perfNum(a.conservative_pipeline))-anPct(perfNum(b.current_pipeline),perfNum(b.conservative_pipeline)));
+  const crow=(name,n,p,total)=>{ const pct=anPct(p,n), st=pct>=100?{cls:'vt-ok',label:'Covered',color:'var(--success)'}:pct>=50?{cls:'vt-warn',label:'Short',color:'var(--warning)'}:{cls:'vt-bad',label:'Far short',color:'var(--danger)'};
+    return `<div class="an-cov-row${total?' an-cov-total':''}"><div class="an-cov-name">${total?'Team':escapeHtml(name)}</div><div class="an-cov-bar"><span style="width:${Math.min(100,pct)}%;background:${st.color}"></span></div>
+      <div class="an-cov-num"><b>${n>0?pct+'%':'–'}</b><span>of what is needed</span></div><div class="an-cov-gap">${fmtIDR(p)} <span style="color:var(--text-muted);font-weight:400">of ${fmtIDR(n)}</span></div><div class="an-cov-st"><span class="vt-chip ${st.cls}">${n>0?st.label:'No gap'}</span></div></div>`; };
+  document.getElementById('pfCover').innerHTML=crow('Team',need,pipe,true)+cRows.map(a=>crow(a.am,perfNum(a.conservative_pipeline),perfNum(a.current_pipeline),false)).join('');
+  document.getElementById('pfAns-cover').innerHTML=need>0?(pipe>=need?`Current pipeline of ${fmtIDR(pipe)} covers the ${fmtIDR(need)} required (3 times the gap).`:`Pipeline of ${fmtIDR(pipe)} is ${fmtIDR(need-pipe)} short of the ${fmtIDR(need)} required (3 times the gap).`):'There is no gap to cover.';
+
+  // recurring
   const mrcSeries=MONTH_NAMES.map((m,i)=>({month:m,value:rows.reduce((s,a)=>s+perfNum((a.mrc_monthly||[])[i]),0)}));
-  document.getElementById('pfMrcChart').innerHTML=lineChart(mrcSeries);
-  const live=mrcSeries.filter(x=>x.value>0);
-  const latest=live.length?live[live.length-1].value:0;
-  const proj=[['Latest month',latest],['Next quarter (3×)',latest*3],['Full year (12×)',latest*12]];
-  document.getElementById('pfMrcProjection').innerHTML=proj.map(([l,v])=>
-    `<div class="card p-2 text-center"><p class="text-[10px]" style="color:var(--text-muted)">${l}</p><p class="text-sm font-semibold mt-0.5 tabular" style="color:#0e8aa0">${fmtIDR(v)}</p></div>`).join('');
-
-  // ---- per-AM table ----
-  document.getElementById('pfAmBody').innerHTML=rows.map(a=>{
-    const t=perfNum(a.target_fy), ac=perfNum(a.actual_ytd), n=perfNum(a.conservative_pipeline), p=perfNum(a.current_pipeline);
-    const pctA=t?ac/t*100:0, cover=n?Math.min(p/n*100,100):0;
-    const cc=cover>=100?'var(--success)':cover>=50?'var(--warning)':'var(--danger)';
-    return `<tr style="border-top:1px solid var(--border)">
-      <td class="py-2 font-medium" style="color:var(--text)">${escapeHtml(a.am)}</td>
-      <td class="py-2 text-right">${fmtIDR(t)}</td>
-      <td class="py-2 text-right" style="color:var(--success)">${fmtIDR(ac)}</td>
-      <td class="py-2 text-right" style="color:${pctA>=60?'var(--success)':pctA>=30?'var(--warning)':'var(--danger)'}">${pctA.toFixed(1)}%</td>
-      <td class="py-2 text-right" style="color:var(--primary)">${fmtIDR(perfNum(a.forecast_fy))}</td>
-      <td class="py-2 text-right" style="color:var(--danger)">${fmtIDR(perfNum(a.gap))}</td>
-      <td class="py-2 text-right">${fmtIDR(p)}</td>
-      <td class="py-2 text-right" style="color:var(--text-muted)">${fmtIDR(n)}</td>
-      <td class="py-2 pl-3"><div class="rounded-full h-2" style="background:var(--surface-3)"><div class="h-2 rounded-full" style="width:${cover}%;background:${cc}"></div></div></td>
-    </tr>`;
-  }).join('')||`<tr><td colspan="9" class="py-3 text-xs" style="color:var(--text-faint)">No data</td></tr>`;
-
+  document.getElementById('pfMrc').innerHTML=perfLine(mrcSeries);
+  const live=mrcSeries.filter(x=>x.value>0), latest=live.length?live[live.length-1].value:0;
+  document.getElementById('pfMrcProjection').innerHTML=[['Latest month',latest],['Next quarter',latest*3],['Full year',latest*12]].map(([l,v])=>`<div><small>${l}</small><b>${fmtIDR(v)}</b></div>`).join('');
   renderChurn();
   renderTopAccounts();
   renderPillarMix();
+}
+function perfLine(data){
+  const W=520,H=190,L=8,R=8,T=14,B=26; const max=Math.max(...data.map(d=>d.value),1);
+  const step=(W-L-R)/Math.max(data.length-1,1); const tc=cssVar('--chart-text'), grid=cssVar('--chart-grid'), col=cssVar('--primary');
+  const pts=data.map((d,i)=>[L+i*step,T+(1-d.value/max)*(H-T-B)]);
+  const line=pts.map(p=>p.join(',')).join(' '), area=`${L},${H-B} ${line} ${L+(data.length-1)*step},${H-B}`;
+  const last=data.map((d,i)=>[d,i]).filter(([d])=>d.value>0).pop();
+  return `<svg viewBox="0 0 ${W} ${H}" class="w-full" role="img" aria-label="Recurring revenue by month" style="height:190px">
+    <line x1="${L}" x2="${W-R}" y1="${H-B}" y2="${H-B}" stroke="${grid}"/><line x1="${L}" x2="${W-R}" y1="${T}" y2="${T}" stroke="${grid}" stroke-dasharray="3 4"/>
+    <polygon points="${area}" fill="${col}" opacity=".10"/><polyline points="${line}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>
+    ${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="2.6" fill="${col}"><title>${data[i].month}: ${fmtIDR(data[i].value)}</title></circle><text x="${p[0]}" y="${H-8}" font-size="11" fill="${tc}" text-anchor="middle">${data[i].month.slice(0,1)}</text>`).join('')}
+    ${last?`<text x="${pts[last[1]][0]}" y="${pts[last[1]][1]-8}" font-size="12" font-weight="600" fill="${cssVar('--text')}" text-anchor="end">${fmtIDR(last[0].value)}</text>`:''}</svg>`;
 }
 
 const MONTH_NAMES=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
@@ -3082,21 +2910,12 @@ function renderChurn(){
   const up=all.filter(x=>x.delta>0).sort((a,b)=>b.delta-a.delta);
   const lost=down.filter(x=>x.cur<=0&&x.prev>0);
   const totalDown=down.reduce((s,x)=>s+x.delta,0);
-  document.getElementById('pfChurnSummary').innerHTML=
-    `<b style="color:var(--danger)">${down.length}</b> account(s) down ${basis==='quarter'?'vs last quarter':'vs last month'} ` +
-    `(${fmtIDR(Math.abs(totalDown))} lost)` + (lost.length?` · <b style="color:var(--danger)">${lost.length} dropped to zero</b>`:'');
-  const row=(x,color,sign)=>`<div class="flex items-center gap-2 text-xs rounded-lg px-2.5 py-1.5" style="background:var(--surface-2)">
-      <span class="flex-1 truncate" style="color:var(--text)" title="${escapeHtml(x.account)}">${escapeHtml(x.account)}</span>
-      <span class="chip" style="color:var(--text-muted)">${escapeHtml((x.am||'').split(' ')[0])}</span>
-      <span class="tabular" style="color:var(--text-muted);width:78px;text-align:right">${fmtIDR(x.prev)}</span>
-      <i class="fa-solid fa-arrow-right text-[9px]" style="color:var(--text-faint)"></i>
-      <span class="tabular" style="color:var(--text);width:78px;text-align:right">${fmtIDR(x.cur)}</span>
-      <span class="tabular" style="color:${color};width:74px;text-align:right">${sign}${fmtIDR(Math.abs(x.delta))}</span>
-    </div>`;
-  document.getElementById('pfChurnList').innerHTML=down.slice(0,10).map(x=>row(x,'var(--danger)','−')).join('')
-    ||`<p class="text-xs" style="color:var(--success)">No accounts declined.</p>`;
-  document.getElementById('pfGrowthList').innerHTML=up.slice(0,10).map(x=>row(x,'var(--success)','+')).join('')
-    ||`<p class="text-xs" style="color:var(--text-faint)">No growth recorded.</p>`;
+  document.getElementById('pfChurnSummary').innerHTML=all.length
+    ? `${down.length} account${down.length===1?'':'s'} down ${basis==='quarter'?'vs last quarter':'vs last month'} (${fmtIDR(Math.abs(totalDown))} lost)${lost.length?`, <b style="color:var(--danger)">${lost.length} dropped to zero</b>`:''}.`
+    : 'Not enough months in this snapshot to compare.';
+  const row=(x,color,sign)=>`<div class="pf-delta"><span class="n"><b title="${escapeHtml(x.account)}">${escapeHtml(x.account)}</b><small>${anAmShort(x.am)}</small></span><span class="v">${fmtIDR(x.prev)} → ${fmtIDR(x.cur)}</span><span class="d" style="color:${color}">${sign}${fmtIDR(Math.abs(x.delta))}</span></div>`;
+  document.getElementById('pfChurnList').innerHTML=down.slice(0,6).map(x=>row(x,'var(--danger)','−')).join('')||'<p class="an-empty">No accounts declined.</p>';
+  document.getElementById('pfGrowthList').innerHTML=up.slice(0,6).map(x=>row(x,'var(--success)','+')).join('')||'<p class="an-empty">No growth recorded.</p>';
 }
 
 /* Company-name matcher: strips legal/filler words, then requires a solid overlap so
@@ -3131,19 +2950,19 @@ function renderTopAccounts(){
     const matches=(ALL_DEALS||[]).filter(d=>accountMatches(a.account,d));
     if(matches.length) touched++;
     const pipeVal=matches.reduce((s,d)=>s+d.estimated_value,0);
-    return `<tr style="border-top:1px solid var(--border)">
-      <td class="py-2 font-medium" style="color:var(--text)">${escapeHtml(a.account)}</td>
-      <td class="py-2"><span class="chip" style="color:var(--text-muted)">${escapeHtml((a.am||'').split(' ')[0])}</span></td>
-      <td class="py-2 text-right">${fmtIDR(a.total)}</td>
-      <td class="py-2 text-right" style="color:var(--text-muted)">${fmtIDR(last)}</td>
-      <td class="py-2 text-right" style="color:${trend<0?'var(--danger)':trend>0?'var(--success)':'var(--text-faint)'}">${trend===0?'–':(trend<0?'▼ ':'▲ ')+fmtIDR(Math.abs(trend))}</td>
-      <td class="py-2">${matches.length
-        ? `<span style="color:var(--success)"><i class="fa-solid fa-circle-check mr-1"></i>${matches.length} opp · ${fmtIDR(pipeVal)}</span>`
-        : `<span style="color:var(--danger)"><i class="fa-solid fa-circle-exclamation mr-1"></i>no pipeline — upsell gap</span>`}</td>
+    return `<tr>
+      <td><b>${escapeHtml(a.account)}</b></td>
+      <td><span class="tk-owner">${avHtml(a.am)}${anAmShort(a.am)}</span></td>
+      <td class="r">${fmtIDR(a.total)}</td>
+      <td class="r" style="color:var(--text-muted)">${fmtIDR(last)}</td>
+      <td class="r" style="color:${trend<0?'var(--danger)':trend>0?'var(--success)':'var(--text-faint)'}">${trend===0?'–':(trend<0?'▼ ':'▲ ')+fmtIDR(Math.abs(trend))}</td>
+      <td>${matches.length
+        ? `<span class="vt-chip vt-ok">${matches.length} opportunit${matches.length>1?'ies':'y'} · ${fmtIDR(pipeVal)}</span>`
+        : `<span class="vt-chip vt-bad">No pipeline: upsell gap</span>`}</td>
     </tr>`;
-  }).join('')||`<tr><td colspan="6" class="py-3 text-xs" style="color:var(--text-faint)">No account data</td></tr>`;
+  }).join('')||`<tr><td colspan="6" class="an-empty" style="padding:14px 20px">No account data in this snapshot.</td></tr>`;
   document.getElementById('pfTouchSummary').innerHTML=
-    `${touched}/${top.length} of the top accounts have live pipeline`;
+    `${touched} of ${top.length} have live pipeline`;
 }
 
 function renderPillarMix(){
@@ -3154,46 +2973,10 @@ function renderPillarMix(){
     byType[r.mrc_type||'—']=(byType[r.mrc_type||'—']||0)+t;
   });
   const entries=Object.entries(byPillar).sort((a,b)=>b[1]-a[1]);
-  const total=entries.reduce((s,[,v])=>s+v,0)||1;
-  const bars=entries.map(([k,v],i)=>`<div class="flex items-center gap-3">
-      <span class="text-xs" style="color:var(--text);width:170px">${escapeHtml(k)}</span>
-      <div class="flex-1 rounded-full h-2.5" style="background:var(--surface-3)"><div class="h-2.5 rounded-full" style="width:${v/total*100}%;background:${CHART_COLORS[i%CHART_COLORS.length]}"></div></div>
-      <span class="text-xs tabular" style="color:var(--text-muted);width:110px;text-align:right">${fmtIDR(v)} · ${Math.round(v/total*100)}%</span>
-    </div>`).join('');
-  const typeChips=Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v])=>
-    `<span class="chip" style="color:var(--text-muted)">${escapeHtml(k)}: <b style="color:var(--text)">${fmtIDR(v)}</b></span>`).join(' ');
-  document.getElementById('pfPillarChart').innerHTML=
-    `<div class="space-y-2 mb-3">${bars||'<p class="text-xs" style="color:var(--text-faint)">No data</p>'}</div>
-     <div class="flex flex-wrap gap-2">${typeChips}</div>`;
-}
-
-/* --- small charts for the performance tab --- */
-function monthlyChart(data){
-  const W=520,H=200,pad=26; const max=Math.max(...data.map(d=>Math.max(d.target,d.value)),1);
-  const bw=(W-pad*2)/data.length; const tc=cssVar('--chart-text'); let s='';
-  data.forEach((d,i)=>{
-    const x=pad+i*bw, th=d.target/max*130, vh=d.value/max*130;
-    s+=`<rect x="${x+bw*0.12}" y="${H-30-th}" width="${bw*0.34}" height="${th}" rx="2" fill="${cssVar('--surface-3')}"><title>${d.month} target ${fmtIDR(d.target)}</title></rect>`;
-    s+=`<rect x="${x+bw*0.5}" y="${H-30-vh}" width="${bw*0.34}" height="${vh}" rx="2" fill="${d.is_forecast?'var(--primary)':'var(--success)'}" opacity="${d.is_forecast?0.55:1}"><title>${d.month} ${d.is_forecast?'forecast':'actual'} ${fmtIDR(d.value)}</title></rect>`;
-    s+=`<text x="${x+bw/2}" y="${H-14}" font-size="9" fill="${tc}" text-anchor="middle">${d.month}</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" class="w-full" style="height:200px">${s}</svg>
-    <div class="flex gap-3 mt-1 text-[10px]" style="color:var(--text-muted)">
-      <span><span style="display:inline-block;width:8px;height:8px;background:${cssVar('--surface-3')}"></span> Target</span>
-      <span><span style="display:inline-block;width:8px;height:8px;background:var(--success)"></span> Actual</span>
-      <span><span style="display:inline-block;width:8px;height:8px;background:var(--primary);opacity:.55"></span> Forecast</span>
-    </div>`;
-}
-function lineChart(data){
-  const W=520,H=170,pad=30; const max=Math.max(...data.map(d=>d.value),1);
-  const step=(W-pad*2)/Math.max(data.length-1,1); const tc=cssVar('--chart-text');
-  let pts='',circles='',labels='';
-  data.forEach((d,i)=>{ const x=pad+i*step, y=H-30-(d.value/max)*110;
-    pts+=`${x},${y} `; circles+=`<circle cx="${x}" cy="${y}" r="3" fill="#0e8aa0"><title>${d.month}: ${fmtIDR(d.value)}</title></circle>`;
-    if(i%2===0) labels+=`<text x="${x}" y="${H-12}" font-size="9" fill="${tc}" text-anchor="middle">${d.month}</text>`;
-  });
-  return `<svg viewBox="0 0 ${W} ${H}" class="w-full" style="height:170px">
-    <polyline points="${pts}" fill="none" stroke="#0e8aa0" stroke-width="2"/>${circles}${labels}</svg>`;
+  const total=entries.reduce((s,[,v])=>s+v,0)||1, mx=Math.max(1,...entries.map(e=>e[1]));
+  const bars=entries.map(([k,v])=>`<div class="an-rank"><span class="an-rank-name">${escapeHtml(k)}</span>${anBar(v/mx*100,'var(--primary)')}<span class="an-rank-val">${fmtIDR(v)} <small>· ${Math.round(v/total*100)}%</small></span></div>`).join('');
+  const typeChips=Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip">${escapeHtml(k)}: <b style="color:var(--text)">${fmtIDR(v)}</b></span>`).join(' ');
+  document.getElementById('pfPillarChart').innerHTML=(bars||'<p class="an-empty">No data in this snapshot.</p>')+(typeChips?`<div class="flex flex-wrap gap-2" style="margin-top:12px">${typeChips}</div>`:'');
 }
 
 /* ================= DATE HELPERS ================= */
@@ -4421,17 +4204,18 @@ function renderAnalytics(){
   syncAnalyticsFilterSelects();
 }
 function anGo(id){
-  const el=document.getElementById('an-'+id); if(!el) return;
+  const el=document.getElementById(id.includes('-')?id:'an-'+id); if(!el) return;
   el.scrollIntoView({behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
 }
 document.querySelectorAll('.an-nav [data-go]').forEach(b=>b.addEventListener('click',()=>anGo(b.dataset.go)));
 (function(){
   const main=document.getElementById('mainContent'); let q=false;
   main.addEventListener('scroll',()=>{ if(q) return; q=true; requestAnimationFrame(()=>{ q=false;
-    if(!document.getElementById('tab-analytics').classList.contains('active')) return;
-    let cur='coverage'; document.querySelectorAll('#anBody .an-sec').forEach(s=>{ if(s.getBoundingClientRect().top<170) cur=s.id.replace('an-',''); });
-    if(main.scrollTop+main.clientHeight>=main.scrollHeight-6) cur='team';
-    document.querySelectorAll('.an-nav [data-go]').forEach(b=>b.classList.toggle('on',b.dataset.go===cur)); }); },{passive:true});
+    const tab=document.querySelector('.tab-panel.active'); if(!tab||!tab.querySelector('.an-nav')) return;
+    const secs=[...tab.querySelectorAll('.an-sec')]; if(!secs.length) return;
+    let cur=secs[0].id; secs.forEach(s=>{ if(s.getBoundingClientRect().top<170) cur=s.id; });
+    if(main.scrollTop+main.clientHeight>=main.scrollHeight-6) cur=secs[secs.length-1].id;
+    tab.querySelectorAll('.an-nav [data-go]').forEach(b=>b.classList.toggle('on',(b.dataset.go.includes('-')?b.dataset.go:'an-'+b.dataset.go)===cur)); }); },{passive:true});
 })();
 
 
